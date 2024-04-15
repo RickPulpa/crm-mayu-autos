@@ -7,7 +7,7 @@
 node_modules/
 .angular
 dist/
-environment.ts
+src/environments/environment.ts
 
 # Compiled Java class files
 *.class
