@@ -1,0 +1,27 @@
+.table-leads {
+    thead {
+        background-color: #ed1c24;
+
+        tr {
+            th {
+                color: white;
+                vertical-align: middle;
+                text-align: center;
+            }
+        }
+    }
+
+    tbody {
+        tr {
+            th {
+                vertical-align: middle;
+                text-align: center;
+
+                .badge {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+}

@@ -1,0 +1,40 @@
+.container {
+    padding: 20px 30px;
+
+    .filtros {
+        .btn {
+            transform: scale(0.95);
+
+            .checkbox {
+                .label-pulpa {
+                    font-family: Rubik, sans-serif;
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+            }
+
+        }
+    }
+
+    .switch {
+        float: left;
+    }
+
+    .buttons {
+        margin-top: 25px;
+    }
+
+    ul {
+        li {
+            button {
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+
+            span {
+                position: relative;
+                top: -5px;
+            }
+        }
+    }
+}

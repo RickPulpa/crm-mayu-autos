@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="form-group">
+        <h2>Enviar cotización</h2>
+    </div>
+    <div class="form-group">
+        <label for="subject">Asunto: </label>
+        <input id="subject" class="form-control" type="text" [(ngModel)]="subject">
+    </div>
+    <div class="form-group">
+        <label id="message" for="message">Mensaje: </label>
+        <textarea id="message" cols="30" rows="10" class="form-control" [(ngModel)]="message"></textarea>
+    </div>
+    <div class="form-group">
+        <ngx-dropzone (change)="onSelect($event)" [multiple]="false">
+            <ngx-dropzone-label>
+                <div class="dz-message needsclick">
+                    <i class="icon-cloud-up"></i>
+                    <h6>Arrastre aquí el archivo que desea enviar.</h6>
+                    <span>El archivo se enviará al correo electrónico del cliente</span>
+                    <span class="bold">(Límite: 5MB)</span>
+                </div>
+            </ngx-dropzone-label>
+            <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
+                <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+            </ngx-dropzone-preview>
+        </ngx-dropzone>
+    </div>
+
+    <div class="form-group buttons">
+        <button class="btn btn-primary" (click)="onSubmit()">Enviar</button>
+        <button class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    </div>
+
+</div>

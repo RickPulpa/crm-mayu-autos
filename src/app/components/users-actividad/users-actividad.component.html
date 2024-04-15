@@ -1,0 +1,96 @@
+<app-breadcrumb [title]="'Historial de actividades'" [items]="['Usuarios']" [active_item]="'Historial'">
+</app-breadcrumb>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <h6>Usuario : {{usuario.name}} {{usuario.last_name}}</h6>
+                    <div class="form-group m-t-20">
+                        <label for="fecha">Ingrese la fecha a analizar</label>
+                        <input id="fecha" type="date" class="form-control" [(ngModel)]="date">
+                    </div>
+                    <div class="form-group buttons-opciones">
+                        <button (click)="buscar()" class="btn btn-primary">¡Buscar!</button>
+                        <button class="btn btn-success">¡Exportar!</button>
+                    </div>
+
+                </div>
+                <div class="card-body" *ngIf="acciones?.length > 0">
+                    <h5 class="f-w-100">Acciones:</h5>
+                    <div class="list-group">
+                        <a class="list-group-item list-group-item-action flex-column align-items-start"
+                            *ngFor="let accion of acciones">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">{{accion.accion}}</h5>
+                                <small>{{accion.created_time.substr(11,5)}}</small>
+                            </div>
+                            <!-- <p class="mb-1">Detalle</p> -->
+                            <small>
+                                <code *ngIf="accion.get?.length > 2">{{accion.get}}</code>
+                                <code *ngIf="accion.post?.length > 2">{{accion.post}}</code>
+                            </small>
+                        </a>
+                        <!-- <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads</h5><small>08:12</small>
+                            </div>
+                            <p class="mb-1">El usuario ingresó a la sección "Mis leads"</p><small></small>
+                        </a>
+                        <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads (filtro)</h5><small>08:14</small>
+                            </div>
+                            <p class="mb-1">El usuario realizó el filtro con estos criterios:</p>
+                            <small>
+                                <code><br>fecha_inicio : 2022-12-01<br>fecha_fin : 2022-12-15
+                                </code>
+                            </small>
+                        </a>
+                        <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads (detalle)</h5><small>08:20</small>
+                            </div>
+                            <p class="mb-1">El usuario ingresó al lead 8934</p>
+                            <small>Cliente: Juan Perez</small>
+                        </a>
+                        <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads (detalle)</h5><small>08:26</small>
+                            </div>
+                            <p class="mb-1">El usuario llamó al cliente</p>
+                            <small>Cliente: Juan Perez</small>
+                        </a>
+                        <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads (detalle)</h5><small>08:30</small>
+                            </div>
+                            <p class="mb-1">El usuario mandó un correo electrónico</p>
+                            <small>Cliente: Juan Perez</small>
+                        </a>
+                        <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads (detalle)</h5><small>08:33</small>
+                            </div>
+                            <p class="mb-1">El usuario actualizó el lead</p>
+                            <small>
+                                <code>estado_cliente : Tibio</code>
+                            </small>
+                        </a>
+                        <a class="list-group-item list-group-item-action flex-column align-items-start">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Mis leads</h5><small>08:35</small>
+                            </div>
+                            <p class="mb-1">El usuario ingresó a la sección "Mis leads"</p><small></small>
+                        </a> -->
+
+                    </div>
+                </div>
+                <div class="card-body" *ngIf="acciones?.length == 0">
+                    <h5 class="f-w-100">No se encontraron acciones para la fecha : {{date}}</h5>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

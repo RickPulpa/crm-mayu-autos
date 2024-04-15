@@ -1,0 +1,316 @@
+<app-breadcrumb [title]="'Detalle Lead'" [items]="['Registros']" [active_item]="'Leads Comerciales'"></app-breadcrumb>
+<div class="go-back">
+    <a (click)="go_back()"><i class="fa fa-arrow-circle-left"></i></a>
+</div>
+<div class="container-fluid">
+    <div class="user-profile">
+        <div class="row">
+            <!-- user profile first-style start-->
+            <div class="col-12 col-sm-12 col-md-12 col-xl-7 col-lg-12">
+                <div class="card ribbon-wrapper hovercard text-center">
+                    <div class="ribbon ribbon-primary {{lead.bg_class}}">{{lead.estado_cliente}}</div>
+                    <div *ngIf="lead.moto_imagen">
+                        <div class="cardheader card-imagen"
+                            style="background: url('{{lead.moto_imagen}}');">
+                        </div>
+                    </div>
+                    <div class="info">
+                        <div class="row">
+                            <div class="col-sm-6 col-lg-6 order-sm-1 order-lg-1 order-xl-1">
+                                <div class="row">
+                                    <div class="col-md-12" *ngIf="user_type_id != 2">
+                                        <div class="ttl-info text-center lead-info">
+                                            <h6><i class="fa fa-envelope"></i> Email</h6>
+                                            <span title="{{lead.correo_electronico}}"
+                                                class="lead-info__text">{{lead.correo_electronico}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="ttl-info text-center lead-info">
+                                            <h6><i class="fa fa-calendar"></i> Fecha</h6>
+                                            <span title="{{lead.created_time}}"
+                                                class="lead-info__text">{{lead.created_time}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-lg-12 order-sm-0 order-lg-0 order-xl-0">
+                                <div class="user-designation">
+                                    <div class="title"><a>{{lead.nombres}}</a>
+                                    </div>
+                                    <div class="desc mt-2"><b>{{lead.modelo}}</b></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-6 order-sm-2 order-lg-2 order-xl-2">
+                                <div class="row">
+                                    <div class="col-md-12" *ngIf="user_type_id != 2">
+                                        <div class="ttl-info text-center lead-info">
+                                            <h6><i class="fa fa-phone"></i> Teléfono</h6><span title="{{lead.celular}}"
+                                                class="lead-info__text">{{lead.celular}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="ttl-info text-center lead-info">
+                                            <h6><i class="fa fa-user"></i> DNI</h6><span title="{{lead.dni}}"
+                                                class="lead-info__text">{{lead.dni}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="acciones_asesor" *ngIf="user_type_id == 2">
+                            <hr>
+                            <div class="contactarse">
+                                <div class="row">
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="telefono">
+                                        <span>
+                                            <button [innerHTML]="texto_button_call" (click)="make_call()" class="btn"
+                                                [ngClass]="{'btn-info':!on_call == true, 'btn-danger':on_call == true}"></button>
+                                        </span>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="telefono">
+                                        <span>
+                                            <a [routerLink]="'whatsapp'" class="btn btn-success">Whatsapp<br><i
+                                                    class="icofont icofont-brand-whatsapp"></i></a>
+                                        </span>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="sendMail">
+                                        <span>
+                                            <a [routerLink]="'mail'" class="btn btn-secondary">Email <i
+                                                    class="icofont icofont-send-mail"></i></a>
+                                        </span>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="sendMail">
+                                        <span>
+                                            <button (click)="send_cotizacion()" class="btn btn-warning">
+                                                Enviar cotización
+                                                <i class="icofont icofont-file-pdf"></i>
+                                            </button>
+                                        </span>
+                                    </div>
+                                    <div class="col-12 opciones">
+                                        <span>
+                                            <a [routerLink]="'history'" class="btn btn-danger">Historial de
+                                                comunicación<br><i class="icofont icofont-history"></i></a>
+
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="acciones_jefe" *ngIf="user_type_id != 2">
+                            <hr>
+                            <div class="contactarse">
+                                <div class="row">
+                                    <div class="col-12 opciones">
+                                        <!-- <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones"> -->
+                                        <button (click)="see_history()" class="btn btn-danger">
+                                            Historial de comunicación
+                                            <i class="icofont icofont-history"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-12 opciones">
+                                        <button (click)="reasignar()" class="btn btn-success">
+                                            Reasignar
+                                            <i class="icofont icofont-ui-edit"></i>
+                                        </button>
+                                    </div>
+                                    <!-- <div class="col-12 opciones">
+                                        <button (click)="info()" class="btn btn-warning">
+                                            Información del lead
+                                            <i class="icofont icofont-ui-zoom-in"></i>
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-12 col-xl-5 col-lg-12 box-col-5">
+                <div class="card info-right">
+                    <div class="card-header py-4">
+                        <h5>Información</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="theme-form row">
+                            <div class="formulario-edit">
+                                <div class="form-group col-12" *ngIf="user_type_id != 2">
+                                    <label for="">Concesionario:</label>
+                                    <input class="form-control" type="text" placeholder="{{lead.nombre_concesionario}}"
+                                        disabled>
+                                </div>
+                                <div class="form-group col-12" *ngIf="user_type_id != 2">
+                                    <label for="">Vendedor:</label>
+                                    <input class="form-control" type="text" placeholder="{{lead.nombre_vendedor}}"
+                                        disabled>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-group col-12">
+                                        <label class="col-form-label">¿Respondió llamada?</label>
+                                        <ng-select placeholder="" [items]="payloadForm.respondio_llamada" disabled
+                                            class="js-example-basic-multiple"
+                                            [(ngModel)]="lead_to_update.respondio_llamada">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group col-12">
+                                        <label class="col-form-label">¿Envió cotización?</label>
+                                        <ng-select placeholder="" [items]="payloadForm.envio_cotizacion" disabled
+                                            class="js-example-basic-multiple"
+                                            [(ngModel)]="lead_to_update.envio_cotizacion">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="form-group col-12">
+                                    <label for="">Estado del cliente</label>
+                                    <ng-select [items]="payloadForm.estado_cliente" [disabled]="user_type_id != 2"
+                                        [(ngModel)]="lead_to_update.estado_cliente" class="js-example-basic-multiple">
+                                    </ng-select>
+                                </div>
+                                <div class="form-group col-12">
+                                    <label for="">Respuesta genérica</label>
+                                    <ng-select [items]="payloadForm.respuestas_genericas" [disabled]="user_type_id != 2"
+                                        [(ngModel)]="lead_to_update.respuesta_generica" bindValue="id" bindLabel="name"
+                                        class="js-example-basic-multiple">
+                                    </ng-select>
+                                </div>
+                                <div class="form-group" *ngIf="user_type_id != 2">
+                                    <label for="primera_apertura"><u>Tiempo de primera apertura:</u></label>
+                                    <!-- <input id="primera_apertura" type="text" class="form-control text-center"
+                                        [(ngModel)]="tiempos.primera_apertura" disabled> -->
+                                    <p>{{tiempos.primera_apertura ? tiempos.primera_apertura : '-' }}</p>
+                                </div>
+                                <div class="form-group" *ngIf="user_type_id != 2">
+                                    <label for="primera_atencion"><u>Tiempo de primera atención:</u></label>
+                                    <!-- <input id="primera_atencion" type="text" class="form-control text-center"
+                                        [(ngModel)]="tiempos.primera_atencion" disabled> -->
+                                    <p>{{tiempos.primera_atencion ? tiempos.primera_atencion : '-'}}</p>
+                                </div>
+                                <div class="form-group" *ngIf="user_type_id != 2">
+                                    <label for="ultimo_click"><u>Último click:</u></label>
+                                    <!-- <input id="ultimo_click" type="text" class="form-control text-center"
+                                        [(ngModel)]="tiempos.ultimo_click" disabled> -->
+                                    <p>{{tiempos.ultimo_click ? tiempos.ultimo_click : '-'}}</p>
+                                </div>
+                                <div class="form-group" *ngIf="user_type_id != 2">
+                                    <label for="last_edit"><u>Última edición:</u></label>
+                                    <!-- <input id="last_edit" type="text" class="form-control text-center"
+                                        [(ngModel)]="tiempos.last_edit" disabled> -->
+                                    <p>{{tiempos.last_edit ? tiempos.last_edit : '-'}}</p>
+                                </div>
+                                <div class="form-group col-12">
+                                    <label for="comentarios">Comentarios</label>
+                                    <textarea [disabled]="user_type_id != 2" [(ngModel)]="lead_to_update.comentarios"
+                                        class="form-control" name="" id="comentarios" cols="30" rows="10"></textarea>
+                                </div>
+                                <div class="form-group button-options col-12 m-b-15" *ngIf="user_type_id == 2">
+                                    <button class="btn btn-primary" (click)="actualizar()">Guardar <i
+                                            class="icofont icofont-save"></i></button>
+                                    <button class="btn btn-success" (click)="programar_llamada()">Ver mi
+                                        calendario <i class="icofont icofont-ui-calendar"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="col-12" *ngIf="lead.utms">
+                                <h4><u>UTMS:</u></h4>
+                                <div class="row container_utms">
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <h6>UTM SOURCE</h6>
+
+                                        <ng-container *ngIf="lead.utms.utm_source == 'GOOGLE'; then thenGoogle">
+                                        </ng-container>
+                                        <ng-container *ngIf="lead.utms.utm_source == 'FACEBOOK'; then thenFacebook">
+                                        </ng-container>
+                                        <ng-container *ngIf="lead.utms.utm_source == 'INSTAGRAM'; then thenInstagram">
+                                        </ng-container>
+
+                                        <ng-container
+                                            *ngIf="lead.utms.utm_source !== 'INSTAGRAM' && lead.utms.utm_source !== 'GOOGLE' && lead.utms.utm_source !== 'FACEBOOK'; then thenDefault">
+                                        </ng-container>
+
+
+                                        <label for="">
+                                            <ng-template #thenGoogle>
+                                                <div class="p-b-15 icon_utm">
+                                                    <i class="fa fa-google display-3 text-danger opacity-05"
+                                                        aria-hidden="true"></i>
+                                                </div>
+                                            </ng-template>
+
+                                            <ng-template #thenFacebook>
+                                                <div class="p-b-15 icon_utm">
+                                                    <i class="fa fa-facebook display-3 text-danger opacity-05"
+                                                        aria-hidden="true"></i>
+                                                </div>
+                                            </ng-template>
+
+                                            <ng-template #thenInstagram>
+                                                <div class="p-b-15 icon_utm">
+                                                    <i class="fa fa-instagram display-3 text-danger opacity-05"
+                                                        aria-hidden="true"></i>
+                                                </div>
+                                            </ng-template>
+
+                                            <ng-template #thenDefault>
+                                                <div class="p-b-15 icon_utm">
+                                                    <i class="icofont icofont-speech-comments display-3 text-danger opacity-05"
+                                                        aria-hidden="true"></i>
+                                                </div>
+                                            </ng-template>
+
+
+                                            <span class="badge rounded-pill badge-primary">
+                                                {{lead.utms.utm_source | uppercase}} </span>
+
+                                        </label>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <h6>UTM MEDIUM</h6>
+                                        <div class="p-b-15 icon_utm">
+                                            <i class="icofont icofont-comment display-3 text-dark opacity-05"></i>
+                                        </div>
+                                        <label for="">
+                                            <span class="badge rounded-pill badge-secondary">
+                                                {{lead.utms.utm_medium | uppercase}} </span>
+                                        </label>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <h6>UTM CAMPAIGN</h6>
+                                        <div class="p-b-15 icon_utm">
+                                            <i class="icofont icofont-anchor display-3 text-warning opacity-05"></i>
+                                        </div>
+                                        <label for=""><span class="badge rounded-pill badge-warning">
+                                                {{lead.utms.utm_campaign | uppercase}} </span></label>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <h6>UTM TERM</h6>
+                                        <div class="p-b-15 icon_utm">
+                                            <i class="fa fa-align-left display-3 text-success opacity-05"
+                                                aria-hidden="true"></i>
+                                        </div>
+                                        <label for=""><span class="badge rounded-pill badge-success">
+                                                {{lead.utms.utm_content | uppercase}} </span></label>
+                                    </div>
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center mt-5">
+                                        <button (click)="ver_historial()" class="btn btn-danger">Ver historial <i
+                                                class="icofont icofont-history"></i> </button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <!-- <div class="col-12">
+                                <button class="btn btn-primary d-block w-100" type="button" title="">Submit</button>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

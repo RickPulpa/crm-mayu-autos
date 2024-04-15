@@ -1,0 +1,64 @@
+<app-breadcrumb [title]="'Campañas'" [items]="['Campañas']"></app-breadcrumb>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="text-first">
+                        <small>Aca se muestra todo el listado de campañas generados por el sistema.</small>
+                    </div>
+                    <div class="media-body text-end">
+                        <a [routerLink]="'add'" class="btn btn-primary me-2">Crear campaña +</a>
+                        <a (click)="load_campaigns()" role="button" class="btn btn-secondary">Actualizar</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table class="table table-concesionarios">
+                        <thead>
+                            <tr>
+                                <th class="text-center" scope="col">Nombre de la campaña</th>
+                                <th class="text-center" scope="col">Fecha</th>
+                                <th class="text-center" scope="col">Tipo de campaña</th>
+                                <th class="text-center" scope="col">Audiencia (Personas)</th>
+                                <th class="text-center" scope="col">Estado</th>
+                                <th class="text-center" scope="col">Reporte</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let c of campaigns">
+                                <td>{{c.name}}</td>
+                                <td class="text-center">{{c.created_time}}</td>
+                                <td class="text-center">
+                                    <span class="badge badge-{{c.type_color}}">{{c.type_name}}</span>
+                                </td>
+                                <td class="text-center">{{c.cantidadPersonas}}</td>
+                                <td class="text-center">
+
+                                    <span *ngIf="c.status != 'Cargando'">
+                                        {{c.status}}
+                                    </span>
+                                    <div class="loader-box" *ngIf="c.status == 'Cargando'">
+                                        <div class="loader-7"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div *ngIf="c.status == 'Enviada'">
+                                        <a *ngIf="c.type == 3" target="_blank"
+                                            href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte/{{c.id}}"><i
+                                                class="fa fa-file-excel-o text-green"></i></a>
+                                        <a *ngIf="c.type != 3" target="_blank"
+                                            href="https://leads.pulpa.digital/Audiencia_Reporte/generar_reporte/{{c.audienceID}}/{{c.campaignID}}"><i
+                                                class="fa fa-file-excel-o text-green"></i></a>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

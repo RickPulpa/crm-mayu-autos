@@ -1,0 +1,122 @@
+#mailing_template {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 100%;
+    text-align: center;
+}
+
+.table {
+    thead {
+        background-color: #ed1c24;
+
+        tr {
+            th {
+                color: white;
+                vertical-align: middle;
+                text-align: center;
+            }
+        }
+    }
+
+    tbody {
+        tr {
+            th {
+                vertical-align: middle;
+                text-align: center;
+
+                .badge {
+                    width: 100%;
+                    transition: all 0.4s;
+
+                    &:hover {
+                        transform: scale(1.15);
+
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+
+
+.th-hide {
+    display: none;
+}
+
+
+.table-responsive {
+    overflow-x: hidden !important;
+
+    @media only screen and (max-width: 768px) {
+
+        table {
+            width: 100%;
+            text-align: center;
+            table-layout: fixed;
+            margin: 0 auto;
+
+            thead {
+                display: none;
+            }
+
+            tbody {
+                margin-top: 35px;
+
+                tr {
+                    display: block;
+                    border: 1px solid black;
+                    margin-bottom: 25px;
+                    padding-top: 15px;
+                    padding-bottom: 15px;
+
+                    td {
+                        display: block;
+
+                        button {
+                            margin: 0 auto;
+                            width: 75%;
+                        }
+
+                        .th-hide {
+                            background-color: #ccc;
+                            color: white;
+                            padding: 5px 10px;
+                            display: inline-block;
+                            border-radius: 5px;
+                            width: 50%;
+                            margin: 0 auto;
+                            margin-bottom: 5px;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}
+
+.taskadd table tr td:nth-child(2) {
+    min-width: 100%;
+}
+
+.taskadd table tr td:last-child {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.go-back {
+    font-size: 30px;
+    color: red;
+
+    a {
+        cursor: pointer;
+    }
+}
+
+.botones {
+    button {
+        margin-right: 20px;
+    }
+}

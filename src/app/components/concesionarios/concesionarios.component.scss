@@ -1,0 +1,27 @@
+table{
+    *{
+        text-align: center;
+        vertical-align: middle;
+    }
+}
+
+
+.card-temporal {
+    .row {
+        padding-bottom: 15px;
+        div:first-child {
+            font-weight: bold;
+        }
+
+        .badge{
+            font-size: 15px;
+        }
+    }
+}
+
+.acciones{
+    button{
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+}

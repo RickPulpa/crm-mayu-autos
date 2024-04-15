@@ -1,0 +1,8 @@
+<h3>Horas de actividad de usuarios</h3>
+<div class="row" id="filtros">
+    <label for="semana">Se está analizando la primera semana del filtro seleccionado</label>
+    <input disabled (change)="make_filter()" [(ngModel)]="semana" id="semana" class="form-control digits" type="week">
+</div>
+<ngx-charts-heat-map [results]="heatMapData" [scheme]="colorScheme" [legend]="true" [legendTitle]="'HOLAAA'"
+    [xAxis]="true" [yAxis]="true">
+</ngx-charts-heat-map>

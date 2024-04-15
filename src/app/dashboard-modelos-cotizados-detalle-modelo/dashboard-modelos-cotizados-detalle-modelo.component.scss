@@ -1,0 +1,17 @@
+.container{
+    .row{
+        padding: 15px 25px;
+        h2{
+            img{
+                display: inline-block;
+                max-width: 100px;
+                float: right;
+            }
+        }
+
+        h3{
+            margin-top: 25px;
+        }
+    }
+
+}

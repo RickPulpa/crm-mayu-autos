@@ -1,0 +1,66 @@
+.table {
+    margin-top: 25px;
+    text-align: center;
+
+
+    &.pulpa-datatable-responsive {
+        thead {
+            background-color: red;
+
+            tr {
+
+                th {
+                    color: white;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                td {
+                    vertical-align: middle !important;
+
+                    img {
+                        width: 100%;
+                        max-width: 100px;
+                        display: block;
+                        margin: 0 auto;
+
+                        @media screen and (max-width: 768px) {
+                            display: none;
+                        }
+                    }
+
+                    span {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.imagen-container {
+    display: none;
+
+    @media screen and (max-width: 768px) {
+        display: block;
+    }
+}
+
+.imagen-moto-desktop {
+    width: 100%;
+    display: block;
+    max-width: 100px;
+    text-align: center;
+    margin: 0 auto;
+
+    @media screen and (max-width: 768px) {
+        display: none;
+    }
+}
+
+
+.table td {
+    vertical-align: middle !important;
+}

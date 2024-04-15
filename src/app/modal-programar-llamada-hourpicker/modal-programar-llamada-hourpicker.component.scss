@@ -1,0 +1,44 @@
+.container {
+    text-align: center;
+
+    div {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .picker {
+        margin-top: 15px;
+        margin-bottom: 15px;
+
+        button {
+            transform: scale(0.95);
+        }
+
+        .btn-form{
+            font-size: 22px;
+        }
+
+        .container-buttons {
+            .btn-group {
+                button {
+                    padding-top: 15px;
+
+                    .description {
+                        font-size: 18px;
+                        display: block;
+                        padding-top: 5px;
+
+                        &-icon {
+                            font-size: 25px;
+                        }
+                    }
+                }
+
+            }
+        }
+
+
+
+
+    }
+}

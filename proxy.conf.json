@@ -1,0 +1,7 @@
+{
+    "/api/*": {
+        "target": "https://app-leads-moto.pulpa.digital/",
+        "secure": true,
+        "logLevel": "debug"
+    }
+}

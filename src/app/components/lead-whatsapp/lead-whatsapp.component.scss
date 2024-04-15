@@ -1,0 +1,58 @@
+@media only screen and (max-width: 1366px) {
+    .chat-right-aside {
+        flex: 0 0 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .chat-box .chat-right-aside .chat .chat-msg-box .message {
+        width: 50%;
+    }
+}
+
+.chat-box .chat-right-aside .chat .chat-msg-box .other-message {
+    background-color: #e3f1ff;
+}
+
+.chat-box {
+    height: auto !important;
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+    .about {
+        padding-left: 20px;
+
+        .name {
+            font-size: 25px;
+        }
+
+        .status {
+            font-size: 20px;
+        }
+    }
+
+    .chat-right-aside {
+        .chat {
+            .chat-header {
+                img {
+                    width: 100px;
+                    height: auto;
+                    border-radius: 0 !important;
+                }
+            }
+
+            .chat-message {
+                width: calc(100% - 25px);
+            }
+        }
+    }
+}
+
+.go-back {
+    font-size: 30px;
+    color: red;
+
+    a {
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,71 @@
+.container {
+    padding: 20px 30px;
+
+    .buttons {}
+}
+
+
+span {
+    display: block;
+
+    &.bold {
+        font-weight: bold;
+    }
+}
+
+
+.messages-whatsapp {
+    background-color: #177817;
+    width: 50%;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: white;
+
+    &.left {
+        text-align: left;
+    }
+
+    &.right {
+        text-align: right;
+        margin-left: auto;
+    }
+}
+
+.detail-call {
+    div {
+        background-color: #b50c0c;
+        /* font-weight: bold; */
+        text-align: center;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-radius: 25px;
+        margin-bottom: 20px;
+
+        b {
+            font-weight: bold;
+        }
+    }
+}
+.detail-mail{
+    div {
+        background-color: #121f64;
+        /* font-weight: bold; */
+        text-align: center;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-radius: 25px;
+        margin-bottom: 20px;
+
+        b {
+            font-weight: bold;
+        }
+    }
+}
+
+.no-margin {
+    margin: 0;
+}

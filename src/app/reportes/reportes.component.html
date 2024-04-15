@@ -1,0 +1,167 @@
+<app-breadcrumb [title]="'Reportes'" [items]="['Inicio']" [active_item]="''"></app-breadcrumb>
+<div class="content">
+    <div [ngSwitch]="user_type_id">
+        <ng-template [ngSwitchCase]="'8'">
+            <div class="col-12 grafico">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Filtros</h5>
+                        <div class="row">
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="fecha_inicio">Fecha de inicio</label>
+                                    <input id="fecha_inicio" [(ngModel)]="filtros.fechas.fecha_inicio" type="date"
+                                        class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="fecha_fin">Fecha de fin</label>
+                                    <input id="fecha_fin" [(ngModel)]="filtros.fechas.fecha_fin" type="date"
+                                        class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6" *ngIf="user_type_id == 8">
+                                <div class="form-group">
+                                    <label for="concesionarios">Seleccione concesionario</label>
+                                    <button class="btn btn-secondary d-block">Concesionarios
+                                        <b>({{campus_length}})</b></button>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-12">
+                                <div class="form-group">
+                                    <button (click)="make_filter()" class="btn btn-primary">¡Filtrar!</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" *ngIf="user_type_id == 8">
+                    <div class="row dashboards-container">
+                        <div class="col-12">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-user-comparativa></app-dashboard-user-comparativa>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-leads-por-concesionario [data]="data.leads_por_concesionario">
+                                        </app-dashboard-leads-por-concesionario>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-usuarios-hora-actividad [semana]="filtros.fechas.semana_format"
+                                            [heatMapData]="data.data_usuarios_horas_actividad">
+                                        </app-dashboard-usuarios-hora-actividad>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-usuarios-dias-conexion
+                                            [single]="data.dias_de_conexion.dias_de_conexion"
+                                            [designatedTotal]="data.dias_de_conexion.cantidad_dias">
+                                        </app-dashboard-usuarios-dias-conexion>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                    <app-dashboard-historial-usuario-actividades [data]="data.historial_de_acciones">
+                                    </app-dashboard-historial-usuario-actividades>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                    <app-dashboard-usuario-tiempo-promedio [data]="data.tiempos_promedios">
+                                    </app-dashboard-usuario-tiempo-promedio>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                    <app-dashboard-usuario-porcentajes [data]="data.porcentajes">
+                                    </app-dashboard-usuario-porcentajes>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                    <app-dashboard-usuario-cantidades-lead [data]="data.leads_atendidos">
+                                    </app-dashboard-usuario-cantidades-lead>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-cantidad-lead-por-status [data]="data.lead_por_status.data"
+                                            [designatedTotal]="data.lead_por_status.cantidad">
+                                        </app-dashboard-cantidad-lead-por-status>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 m-t-30">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-cantidad-lead-por-fuente [single]="data.lead_por_fuente.data">
+                                        </app-dashboard-cantidad-lead-por-fuente>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template [ngSwitchCase]="'2'">
+            <div class="col-12 grafico">
+                <div class="card">
+                    <div class="row dashboards-container">
+                        <div class="col-12">
+                            <div class="card-body">
+                                <div class="flot-chart-container">
+                                    <div class="flot-chart-placeholder ngx-chart-direction chart-pulpa">
+                                        <app-dashboard-modelos-cotizados [single]="data.leads_por_modelo">
+                                        </app-dashboard-modelos-cotizados>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+
+</div>
