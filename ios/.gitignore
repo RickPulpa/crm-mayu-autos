@@ -1,4 +1,4 @@
-App/build
+git update-index --skip-worktree src/environments/environment.tsApp/build
 App/Pods
 App/Podfile.lock
 App/App/public

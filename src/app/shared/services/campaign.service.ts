@@ -11,6 +11,14 @@ export class CampaignService {
 
     constructor(private http: HttpClient) { }
 
+    async campaign_service_init_general() {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_payload_init_general`, data))
+        return response
+      }
+
     async get_all_campaign() {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)

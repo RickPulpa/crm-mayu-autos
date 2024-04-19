@@ -3,6 +3,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
+
                 <div class="card-header">
                     <div class="text-first">
                         <small>En este módulo, podrás crear encuestas</small>
@@ -11,7 +12,30 @@
                         <a [routerLink]="'add'" class="btn btn-primary me-2">Crear encuesta +</a>
                     </div>
                 </div>
+
+           
+                  
                 <div class="card-body">
+
+                    <div class="container m-5">
+                        <button type="button" 
+                                class="btn" 
+                                [class.btn-outline-primary]="mostrar !== 'habiles'" 
+                                [class.btn-primary]="mostrar === 'habiles'"
+                                style="margin-right: 10px;" 
+                                (click)="mostrar_encuestas('habiles')" 
+                                [disabled]="mostrar === 'habiles'">Ver Encuestas </button>
+                        <button type="button" 
+                                class="btn" 
+                                [class.btn-outline-danger]="mostrar !== 'no habiles'" 
+                                [class.btn-danger]="mostrar === 'no habiles'"
+                                (click)="mostrar_encuestas('no habiles')" 
+                                [disabled]="mostrar === 'no habiles'">Papelera <i  class="fa fa-trash-o" ></i> </button>
+                    </div>
+                    
+                    
+                    
+
                     <table class="table table-concesionarios">
                         <thead>
                             <tr>
@@ -24,20 +48,52 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let e of encuestas">
-                                <td>{{e.name}}</td>
+                                <td>{{e.name_server}}</td>
                                 <td class="text-center">{{e.created_time}}</td>
                                 <td class="text-center">
                                     <span class="badge badge-secondary">Luis Miguel</span>
                                 </td>
                                 <td class="text-center">
-                                    <a target="_blank" href="https://autos.honda.com.pe/encuesta/{{e.id}}/prueba"> <i
+                                    <a *ngIf="e.status == '1'" target="_blank" href="https://autos.honda.com.pe/encuesta/{{e.id}}/prueba"> <i
                                             class="fa fa-arrow-right"></i></a>
                                 </td>
                                 <td class="text-center">
-                                    <a target="_blank" style="color:green; font-weight: bold;"
-                                        href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_by_encuesta_id/{{e.id}}">
-                                        <i class="fa fa-file-excel-o"></i></a>
-                                </td>
+
+
+                                    <a *ngIf="e.status == '1'" target="_blank" style="color:green; font-weight: bold;" href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_by_encuesta_id/{{e.id}}">
+                                        <i class="fa fa-file-excel-o"></i>
+                                    </a>
+
+                                    <ng-container *ngIf="e.veces_cumplidas != 0 && e.status == '1' ">
+
+
+                                        <span style="margin: 0 5px;">|</span>
+
+                                        <i *ngIf="e.status == '1'" class="fa fa-trash-o" (click)="openDeleteConfirmationModal(e.id)" style="color:red; font-weight: bold;"></i>
+                                      
+                                        
+                                    </ng-container>
+
+                                    <ng-container *ngIf="e.status == '0' ">
+
+                                        <p *ngIf="e.status == '0' " 
+                                        style="color: rgb(17, 168, 219); font-weight: bold; cursor: pointer;" 
+                                        (click)="openRecuperarConfirmationModal(e.id)">
+                                            <i class="fa fa-undo"></i> Recuperar
+                                        </p>
+
+                                    </ng-container>
+
+                                    
+                                    
+
+                                 
+
+
+                                 </td>
+                                
+
+                              
 
                             </tr>
                         </tbody>

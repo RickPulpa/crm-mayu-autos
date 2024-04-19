@@ -1,4 +1,249 @@
 <app-breadcrumb [title]="'Campañas'" [items]="['Campañas']"></app-breadcrumb>
+
+<div class="row resumen-leads">
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="bg-frio b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'user'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0">Remarketing</span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                           from="0" duration="1">{{detallado_campaign.remarketing}}</h4>
+                        <i class="icon-bg" data-feather="user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="bg-tibio b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'dollar-sign'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0">Recompra</span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                            CountTo="" from="0" duration="1">{{detallado_campaign.recompra}}
+                            </h4>
+                        <i class="icon-bg" data-feather="dollar-sign"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="bg-caliente b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'users'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0">Referidos</span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                            CountTo="" from="0" duration="1">{{detallado_campaign.referido}}</h4>
+                        <i class="icon-bg" data-feather="users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="bg-pendiente b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'loader'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0">Encuesta</span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                            CountTo="" from="0" duration="1">{{detallado_campaign.encuesta}}</h4>
+                        <i class="icon-bg" data-feather="loader"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="bg-venta b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'sun'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0">Bienvenida</span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                            CountTo="" from="0" duration="1">{{detallado_campaign.bienvenida}}
+                            </h4>
+                        <i class="icon-bg" data-feather="sun"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="bg-total b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'star'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0">0tros</span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                            CountTo="" from="0" duration="1">{{detallado_campaign.otros}}</h4>
+                        <i class="icon-bg" data-feather="star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card o-hidden">
+            <div class="bg-reprogramado b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="align-self-center text-center">
+                        <app-feather-icons [icon]="'activity'"></app-feather-icons>
+                    </div>
+                    <div class="media-body"><span
+                            class="nombre-estado-cliente m-0"> Total </span>
+                        <h4 class="number-estado-cliente mb-0 counter"
+                            CountTo="" from="0"
+                            duration="1">{{detallado_campaign.total}}
+                            </h4>
+                        <i class="icon-bg" data-feather="activity"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12">
+    <div class="card-body card-body-filtros">
+        <div class="buttons">
+            <button type="button" class="btn btn-primary-honda button_filter__collapse"
+                (click)="isCollapsed = !isCollapsed" [attr.aria-expanded]="!isCollapsed"
+                aria-controls="collapseExample">
+                <span>Filtros</span>
+                <app-feather-icons [icon]="'filter'"></app-feather-icons>
+
+            </button>
+        </div>
+        <div id="collapseExample" [ngbCollapse]="isCollapsed">
+            <div class="card mb-0">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <h5><u>Filtros </u></h5>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Fecha de
+                                    inicio</label>
+                                <div class="col-sm-9">
+                                    <input class="form-control digits"
+                                        [(ngModel)]="filtros.fecha_inicio"
+                                        id="example-datetime-local-input" type="date">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Fecha fin</label>
+                                <div class="col-sm-9">
+                                    <input class="form-control digits"
+                                        [(ngModel)]="filtros.fecha_fin"
+                                        id="example-datetime-local-input" type="date">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Fecha de
+                                    inicio Lanzamiento</label>
+                                <div class="col-sm-9">
+                                    <input class="form-control digits"
+                                        [(ngModel)]="filtros.fecha_lanzamiento_inicio"
+                                        id="example-datetime-local-input" type="date">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Fecha Fin Lanzamiento </label>
+                                <div class="col-sm-9">
+                                    <input class="form-control digits"
+                                        [(ngModel)]="filtros.fecha_lanzamiento_fin"
+                                        id="example-datetime-local-input" type="date">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Tipo Campaña</div>
+
+                              
+
+                                <ng-select [items]="default_values.type"
+                                    [(ngModel)]="filtros.type"
+                                    class="js-example-basic-multiple" placeholder=""
+                                    [multiple]="true" bindLabel="name" bindValue="id">
+                                </ng-select>
+
+                                
+                            </div>
+                        </div>
+                        
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Tipo de filtro</div>
+                                <ng-select [items]="default_values.tipo_filtro"
+                                    class="js-example-basic-multiple" placeholder=""
+                                    [(ngModel)]="filtros.tipo_filtro" [multiple]="false">
+                                </ng-select>
+                            </div>
+                        </div>
+                   
+
+                        <div class="col-12">
+                            <h5><u>Filtros adicionales</u></h5>
+                   
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="form-group">
+                                        <div class="col-form-label">Por texto</div>
+                                        <input class="form-control" type="text"
+                                            [(ngModel)]="filtros.texto" placeholder="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 div-button_filter">
+                            <button id="make_filter" type="button" class="btn btn-primary"
+                                (click)="rerender()" [attr.aria-expanded]="!isCollapsed"
+                                aria-controls="collapseExample"
+                                [attr.disabled]="buttonFiltrarTexto != 'Filtrar' ? true:null">
+                                <span>{{buttonFiltrarTexto}}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="container-fluid">
     <div class="row">
         <div class="col-12">

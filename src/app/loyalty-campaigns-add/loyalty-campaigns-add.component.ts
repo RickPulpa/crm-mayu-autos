@@ -24,7 +24,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     template: null,
     asunto: '',
     type: 0,
-    encuesta_id: null
+    encuesta_id: null,
+    fecha_lanzamiento: null
   }
 
   type_of_envio = [
@@ -97,8 +98,22 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     this.loadEncuestas()
   }
 
+  minDate(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = this.padNumber(now.getMonth() + 1);
+    const day = this.padNumber(now.getDate());
+    const hours = this.padNumber(now.getHours());
+    const minutes = this.padNumber(now.getMinutes());
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+  }
+
+  padNumber(num: number): string {
+    return num < 10 ? '0' + num : num.toString();
+  }
+
   async loadEncuestas() {
-    const res = await this.encuestaService.get_encuestas()
+    const res = await this.encuestaService.get_encuestas_active()
     if (res.success) {
       this.list_of_encuestas = res.encuestas
     }
@@ -308,6 +323,13 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       return 0
     }
 
+
+    if (!this.campaign.fecha_lanzamiento) {
+      Swal.fire('Debe seleccionar una fecha de lanzamiento para la campaña', '', 'error')
+      return 0
+    }
+
+
     if (!this.campaign.type) {
       Swal.fire('Debe seleccionar el tipo de envio', '', 'error')
       return 0
@@ -354,7 +376,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       template: null,
       asunto: '',
       type: 0,
-      encuesta_id: null
+      encuesta_id: null,
+      fecha_lanzamiento: null
     }
     this.merges = []
     this.person_selected = null

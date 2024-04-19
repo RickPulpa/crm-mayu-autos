@@ -8,6 +8,8 @@ import { Router } from '@angular/router';
 import uniqid from 'uniqid';
 import { Encuesta } from '../interfaces/nps/encuesta.interface'
 import { TipoEncuesta } from '../interfaces/nps/tipo_encuesta.interface'
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+
 
 const Swal = require('sweetalert2')
 
@@ -23,6 +25,9 @@ export class NpsAddComponent implements OnInit {
   encuesta: Encuesta
   tipo_encuesta: TipoEncuesta[]
   tiempo_encuesta: []
+  preview_id
+ 
+  iframeUrl: SafeResourceUrl;
 
 
   tool_tips_tipo_pregunta = [
@@ -92,8 +97,8 @@ export class NpsAddComponent implements OnInit {
     private encuestaService: EncuestaService,
     private cdr: ChangeDetectorRef,
     private modalService: NgbModal,
-    private router: Router
-  ) {
+    private router: Router,
+    private sanitizer: DomSanitizer ) {
     this.tipo_de_opciones = [
       {
         id: 1,
@@ -111,7 +116,6 @@ export class NpsAddComponent implements OnInit {
     //     name: '5 días',
     //   }
     // ]
-
 
 
     this.resetFields()
@@ -258,12 +262,68 @@ export class NpsAddComponent implements OnInit {
   }
 
 
+  async insertar_encuesta_preview(){
+    const res = await this.encuestaService.insertar_preview()
+    if (res.success) {
+      this.preview_id = res.preview_id
+      this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
+
+    }
+  }
+
+  logPreview() {
+    this.update_encuesta_preview();
+
+    this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
+
+
+  }
+
+  sanitizeUrl(url: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
+
+  async update_encuesta_preview(){
+
+
+    var encuesta_subtype = 0
+
+    if (this.encuesta.type == 1) {
+      encuesta_subtype = this.encuesta.sub_type
+    } else if (this.encuesta.type == 2) {
+      encuesta_subtype = 4
+    } else if (this.encuesta.type == 3) {
+      encuesta_subtype = 5
+    }
+
+
+    const encuesta = {
+      id: this.preview_id,
+      nombre: this.encuesta.name,
+      name_server: this.encuesta.name_server,
+      tipo_encuesta: this.encuesta.type,
+      sub_type: encuesta_subtype,
+      preguntas: this.preguntas,
+      preguntas_genericas: this.preguntas_genericas
+    }
+
+
+    const res = await this.encuestaService.update_preview(encuesta)
+    if (res.success) {
+      console.log(res)
+    }
+  }
 
   async ngOnInit() {
 
+
+    this.insertar_encuesta_preview();
+
+
+
     /** PUSHEANDO PREGUNTA */
     this.preguntas.push({
-      texto: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
+      texto: '', titulo: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
       parent: {
         question_id: '',
         option_id: '',
@@ -311,6 +371,8 @@ export class NpsAddComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.preguntas_genericas.splice(index, 1);
+        this.update_encuesta_preview();
+
       }
     })
   }
@@ -328,6 +390,7 @@ export class NpsAddComponent implements OnInit {
       (data) => {
         this.preguntas_genericas[index] = data
         Swal.fire('Se actualizó correctamente', `Se actualizó el dato personal "${data.name}"`, 'success')
+        this.update_encuesta_preview();
       },
       (reason) => {
         console.log('Modal cerrado con motivo:', reason);
@@ -357,6 +420,7 @@ export class NpsAddComponent implements OnInit {
             options: data.options
           })
           Swal.fire('Se agregó correctamente', `Se agregó el dato personal "${data.name}"`, 'success')
+          this.update_encuesta_preview();
         }
       },
       (reason) => {
@@ -380,6 +444,8 @@ export class NpsAddComponent implements OnInit {
     }
 
     this.agregarPregunta(optionID, questionID, value, pregunta_padre_uniqid)
+    this.update_encuesta_preview();
+
   }
 
   agregarPregunta(optionID = null, questionID = null, opcion_value = '', pregunta_padre_uniqid = ''): void {
@@ -387,7 +453,7 @@ export class NpsAddComponent implements OnInit {
     /** PUSHEANDO PREGUNTA */
     if (optionID != null) {
       this.preguntas.push({
-        texto: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
+        texto: '', titulo: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
         parent: {
           question_id: questionID,
           option_id: optionID,
@@ -421,7 +487,7 @@ export class NpsAddComponent implements OnInit {
       })
     } else {
       this.preguntas.push({
-        texto: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
+        texto: '', titulo: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
         parent: {
           question_id: '',
           option_id: '',
@@ -496,11 +562,15 @@ export class NpsAddComponent implements OnInit {
       })
       this.preguntas[index].nuevaOpcion = ''; // Limpiar el campo después de agregar la opción
     }
+
+    this.update_encuesta_preview();
+
   }
 
   eliminarOpcion(preguntaIndex: number, opcionIndex: number, optionID): void {
     this.preguntas[preguntaIndex].opciones.splice(opcionIndex, 1)
     this.eliminarSubPreguntaPorOpcion(optionID)
+    this.update_encuesta_preview();
   }
 
   eliminarSubPreguntaPorOpcion(optionID) {
@@ -666,7 +736,11 @@ export class NpsAddComponent implements OnInit {
   }
 
   onTipoEncuestaChange() {
+
     this.updateSubtypesOptions();
+
+    this.update_encuesta_preview();
+
   }
 
   mostrarHelp(tipo_pregunta) {
@@ -708,6 +782,8 @@ export class NpsAddComponent implements OnInit {
           console.log('this.encuesta', this.encuesta)
           this.encuesta.sub_type = last_id
           Swal.fire('Se registró correctamente', `Se registró : "${name}"`, 'success')
+
+          this.update_encuesta_preview();
         }
       },
       allowOutsideClick: () => !Swal.isLoading()
@@ -725,6 +801,8 @@ export class NpsAddComponent implements OnInit {
       const pregunta = this.preguntas[index];
       this.preguntas.splice(index, 1);
       this.preguntas.splice(index - 1, 0, pregunta);
+
+      this.update_encuesta_preview();
     }
   }
 
@@ -733,6 +811,8 @@ export class NpsAddComponent implements OnInit {
       const pregunta = this.preguntas[index];
       this.preguntas.splice(index, 1);
       this.preguntas.splice(index + 1, 0, pregunta);
+      this.update_encuesta_preview();
+
     }
   }
 }

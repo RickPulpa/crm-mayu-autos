@@ -119,6 +119,7 @@ import { TemplateEditModalComponent } from './template-edit-modal/template-edit-
 import { ModalSelectTemplateComponent } from './modal-select-template/modal-select-template.component';
 import { ModalPreviewTemplateLoyaltyComponent } from './modal-preview-template-loyalty/modal-preview-template-loyalty.component';
 import { ReportesAntiguosComponent } from './reportes-antiguos/reportes-antiguos.component';
+import { NotFoundComponent } from './not-found/not-found.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -191,7 +192,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     TemplateEditModalComponent,
     ModalSelectTemplateComponent,
     ModalPreviewTemplateLoyaltyComponent,
-    ReportesAntiguosComponent
+    ReportesAntiguosComponent,
+    NotFoundComponent
   ],
   imports: [
     BrowserModule,
