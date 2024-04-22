@@ -6,3 +6,17 @@
     color: green;
     font-weight: bold;
 }
+
+.nombre-estado-cliente {
+    font-size: 17px;
+}
+
+.counter {
+    font-size: 25px;
+}
+
+@media only screen and (max-width: 991.98px) {
+    .page-wrapper .card .card-header, .page-wrapper .card .card-body, .page-wrapper .card .card-footer {
+        padding: 10px;
+    }
+}
