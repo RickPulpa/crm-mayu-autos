@@ -274,9 +274,6 @@ export class NpsAddComponent implements OnInit {
   logPreview() {
     this.update_encuesta_preview();
 
-    this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
-
-
   }
 
   sanitizeUrl(url: string): SafeResourceUrl {
@@ -310,7 +307,9 @@ export class NpsAddComponent implements OnInit {
 
     const res = await this.encuestaService.update_preview(encuesta)
     if (res.success) {
-      console.log(res)
+      
+      this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
+
     }
   }
 
@@ -371,7 +370,6 @@ export class NpsAddComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.preguntas_genericas.splice(index, 1);
-        this.update_encuesta_preview();
 
       }
     })
@@ -390,7 +388,7 @@ export class NpsAddComponent implements OnInit {
       (data) => {
         this.preguntas_genericas[index] = data
         Swal.fire('Se actualizó correctamente', `Se actualizó el dato personal "${data.name}"`, 'success')
-        this.update_encuesta_preview();
+   
       },
       (reason) => {
         console.log('Modal cerrado con motivo:', reason);
@@ -420,7 +418,6 @@ export class NpsAddComponent implements OnInit {
             options: data.options
           })
           Swal.fire('Se agregó correctamente', `Se agregó el dato personal "${data.name}"`, 'success')
-          this.update_encuesta_preview();
         }
       },
       (reason) => {
@@ -444,7 +441,6 @@ export class NpsAddComponent implements OnInit {
     }
 
     this.agregarPregunta(optionID, questionID, value, pregunta_padre_uniqid)
-    this.update_encuesta_preview();
 
   }
 
@@ -563,14 +559,14 @@ export class NpsAddComponent implements OnInit {
       this.preguntas[index].nuevaOpcion = ''; // Limpiar el campo después de agregar la opción
     }
 
-    this.update_encuesta_preview();
+
 
   }
 
   eliminarOpcion(preguntaIndex: number, opcionIndex: number, optionID): void {
     this.preguntas[preguntaIndex].opciones.splice(opcionIndex, 1)
     this.eliminarSubPreguntaPorOpcion(optionID)
-    this.update_encuesta_preview();
+
   }
 
   eliminarSubPreguntaPorOpcion(optionID) {
@@ -739,7 +735,6 @@ export class NpsAddComponent implements OnInit {
 
     this.updateSubtypesOptions();
 
-    this.update_encuesta_preview();
 
   }
 
@@ -783,7 +778,6 @@ export class NpsAddComponent implements OnInit {
           this.encuesta.sub_type = last_id
           Swal.fire('Se registró correctamente', `Se registró : "${name}"`, 'success')
 
-          this.update_encuesta_preview();
         }
       },
       allowOutsideClick: () => !Swal.isLoading()
@@ -802,7 +796,6 @@ export class NpsAddComponent implements OnInit {
       this.preguntas.splice(index, 1);
       this.preguntas.splice(index - 1, 0, pregunta);
 
-      this.update_encuesta_preview();
     }
   }
 
@@ -811,7 +804,6 @@ export class NpsAddComponent implements OnInit {
       const pregunta = this.preguntas[index];
       this.preguntas.splice(index, 1);
       this.preguntas.splice(index + 1, 0, pregunta);
-      this.update_encuesta_preview();
 
     }
   }

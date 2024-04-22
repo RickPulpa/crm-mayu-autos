@@ -266,6 +266,7 @@
                                 <th class="text-center" scope="col">Tipo de campaña</th>
                                 <th class="text-center" scope="col">Audiencia (Personas)</th>
                                 <th class="text-center" scope="col">Estado</th>
+                                <th class="text-center" scope="col">Lanzamiento Programado</th>
                                 <th class="text-center" scope="col">Reporte</th>
                             </tr>
                         </thead>
@@ -286,6 +287,8 @@
                                         <div class="loader-7"></div>
                                     </div>
                                 </td>
+                                <td class="text-center">{{c.fecha_lanzamiento}}</td>
+
                                 <td class="text-center">
                                     <div *ngIf="c.status == 'Enviada'">
                                         <a *ngIf="c.type == 3" target="_blank"

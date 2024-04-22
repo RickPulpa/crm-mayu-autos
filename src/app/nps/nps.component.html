@@ -38,13 +38,32 @@
 
                     <table class="table table-concesionarios">
                         <thead>
-                            <tr>
-                                <th class="text-center" scope="col">Nombre de la encuesta</th>
-                                <th class="text-center" scope="col">Fecha de creación</th>
-                                <th class="text-center" scope="col">Creado por</th>
-                                <th class="text-center" scope="col">Ver</th>
-                                <th class="text-center" scope="col">Registros</th>
-                            </tr>
+                            <ng-container *ngIf="mostrar == 'no habiles'" >
+
+                                <tr>
+                                    <th class="text-center" scope="col">Nombre de la encuesta</th>
+                                    <th class="text-center" scope="col">Fecha de creación</th>
+                                    <th class="text-center" scope="col">Creado por</th>
+                                    <th class="text-center" scope="col">Acciones</th>
+    
+                                </tr>
+
+                            </ng-container>
+
+                            <ng-container *ngIf="mostrar == 'habiles'" >
+
+                                <tr>
+                                    <th class="text-center" scope="col">Nombre de la encuesta</th>
+                                    <th class="text-center" scope="col">Fecha de creación</th>
+                                    <th class="text-center" scope="col">Creado por</th>
+                                    <th class="text-center" scope="col">Ver</th>
+                                    <th class="text-center" scope="col">Registros</th>
+                                    <th class="text-center" scope="col">Acciones</th>
+    
+                                </tr>
+
+                            </ng-container>
+
                         </thead>
                         <tbody>
                             <tr *ngFor="let e of encuestas">
@@ -53,24 +72,35 @@
                                 <td class="text-center">
                                     <span class="badge badge-secondary">Luis Miguel</span>
                                 </td>
-                                <td class="text-center">
-                                    <a *ngIf="e.status == '1'" target="_blank" href="https://autos.honda.com.pe/encuesta/{{e.id}}/prueba"> <i
-                                            class="fa fa-arrow-right"></i></a>
-                                </td>
-                                <td class="text-center">
+
+                                <ng-container *ngIf="mostrar == 'habiles'" >
+
+                                    <td class="text-center">
+                                        <a *ngIf="e.status == '1'" target="_blank" href="https://autos.honda.com.pe/encuesta/{{e.id}}/prueba"> <i
+                                                class="fa fa-arrow-right"></i></a>
+                                    </td>
+    
+                                    <td class="text-center">
+    
+                                        <ng-container *ngIf="e.status == '1' ">
+                                            <a  target="_blank" style="color:green; font-weight: bold;" href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_by_encuesta_id/{{e.id}}">
+                                                <i class="fa fa-file-excel-o"></i>
+                                            </a>
+                                        </ng-container>
+                                       
+                                     </td>
+
+                                </ng-container>
+
+                                 <td class="text-center">
 
 
-                                    <a *ngIf="e.status == '1'" target="_blank" style="color:green; font-weight: bold;" href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_by_encuesta_id/{{e.id}}">
-                                        <i class="fa fa-file-excel-o"></i>
-                                    </a>
 
-                                    <ng-container *ngIf="e.veces_cumplidas != 0 && e.status == '1' ">
+                                    <ng-container *ngIf="e.veces_cumplidas == 0 && e.status == '1' ">
+                                        <p (click)="openDeleteConfirmationModal(e.id)"  style="color:red; font-weight: bold;" >
+                                            <i  class="fa fa-trash-o" ></i> 
 
-
-                                        <span style="margin: 0 5px;">|</span>
-
-                                        <i *ngIf="e.status == '1'" class="fa fa-trash-o" (click)="openDeleteConfirmationModal(e.id)" style="color:red; font-weight: bold;"></i>
-                                      
+                                        </p>
                                         
                                     </ng-container>
 
@@ -80,7 +110,7 @@
                                         style="color: rgb(17, 168, 219); font-weight: bold; cursor: pointer;" 
                                         (click)="openRecuperarConfirmationModal(e.id)">
                                             <i class="fa fa-undo"></i> Recuperar
-                                        </p>cd
+                                        </p>
 
                                     </ng-container>
 
@@ -91,7 +121,6 @@
 
 
                                  </td>
-                                
 
                               
 
