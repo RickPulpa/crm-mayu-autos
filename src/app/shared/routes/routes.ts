@@ -31,6 +31,9 @@ import { LoyaltyCampaignsAudienceAddFromExcelComponent } from 'src/app/loyalty-c
 import { NpsComponent } from 'src/app/nps/nps.component';
 import { NpsAddComponent } from 'src/app/nps-add/nps-add.component';
 import { ReportesAntiguosComponent } from 'src/app/reportes-antiguos/reportes-antiguos.component';
+import { TemplatesPickerComponent } from 'src/app/templates-picker/templates-picker.component';
+import { TemplatesMetaComponent } from 'src/app/templates-meta/templates-meta.component';
+
 
 export const content: Routes = [
   // {
@@ -178,6 +181,14 @@ export const content: Routes = [
   {
     path: 'loyalty-comunication/campaigns/config/templates',
     component: LoyaltyCampaignsConfigPlantillasComponent
+  },
+  {
+    path: 'loyalty-comunication/campaigns/config/templates-picker',
+    component: TemplatesPickerComponent
+  },
+  {
+    path: 'loyalty-comunication/campaigns/config/templates-meta',
+    component: TemplatesMetaComponent
   },
   {
     path: 'loyalty-comunication/campaigns/config/campaign-type',
