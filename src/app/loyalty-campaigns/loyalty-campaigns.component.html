@@ -310,6 +310,17 @@
                                                 class="fa fa-file-excel-o text-green"></i></a>
                                     </div>
 
+                                    <div *ngIf="c.status == 'Programada' || c.status == 'Cargando' || c.status == 'Creada' ">
+                            
+        
+                                        <div class="help" data-container="body" placement="left"
+                                            ngbTooltip="Solo podrás el reporte de la campaña cuando esta sea enviada">
+                                            <i class="fa fa-info-circle" aria-hidden="true"></i>
+
+                                        </div>
+                                 
+                                    </div>
+
                                 </td>
                             </tr>
                         </tbody>
