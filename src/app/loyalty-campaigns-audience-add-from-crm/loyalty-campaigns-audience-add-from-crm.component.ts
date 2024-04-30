@@ -17,6 +17,10 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   audiencia
   audienciaType
 
+
+  envio
+  envioType
+
   filtros
   default_values
   user_type_id
@@ -82,10 +86,16 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       filtros: {}
     }
 
-
-
+    this.envio = {
+      name: '',
+      type: '',
+      filtros: {}
+    }
+    this.envioType = [
+      "Email Marketing", "Whatsapp", "SMS"
+    ]
     this.audienciaType = [
-      'Remarketing', 'Recompra', 'Encuesta', 'Referidos'
+      'Remarketing', 'Recompra', 'Encuesta', 'Referidos', 'Planning', 'Invitaciones'
     ]
   }
 
@@ -130,13 +140,12 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       this.audiencia.filtros = this.filtros
 
 
-      if (this.audiencia.type == "Remarketing") {
+      if (["Remarketing", "Planning", "Invitaciones"].includes(this.audiencia.type)) {
         this.modelosComunicacion = res.modelos
         this.posiblesModelos = res.posiblesModelos
         console.log(this.posiblesModelos)
         this.generateModeloComunicacionForRemarketing()
       }
-
 
       console.log(res.detallado_leads)
       res.detallado_leads.forEach(element => {
@@ -188,6 +197,11 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     if (this.audiencia.type == "Remarketing") {
       this.audiencia.rangos = this.rangosFecha
       this.audiencia.modelosComunicacion = this.modelosComunicacion
+    } else if (this.audiencia.type == "Planning") {
+      this.audiencia.modelosComunicacion = this.modelosComunicacion
+    } else if (this.audiencia.type == "Invitaciones") {
+      this.audiencia.modelosComunicacion = this.modelosComunicacion
+
     }
 
     const res = <any>await this.audienceService.generateAudience(this.audiencia)

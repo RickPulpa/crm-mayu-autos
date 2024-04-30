@@ -49,6 +49,14 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       id: 5,
       name: 'Bienvenida'
     },
+    {
+      id: 6,
+      name: 'Planning'
+    },
+    {
+      id: 7,
+      name: 'Invitaciones'
+    }
   ]
 
   list_of_encuestas = []
