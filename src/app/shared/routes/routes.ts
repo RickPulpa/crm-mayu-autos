@@ -34,7 +34,8 @@ import { ReportesAntiguosComponent } from 'src/app/reportes-antiguos/reportes-an
 import { TemplatesPickerComponent } from 'src/app/templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from 'src/app/templates-meta/templates-meta.component';
 import { CampaignTypePickerComponent } from 'src/app/campaign-type-picker/campaign-type-picker.component';
-
+import { CampaignWhatsappComponent } from 'src/app/campaign-whatsapp/campaign-whatsapp.component';
+import { CampaignWhatsappAddComponent } from 'src/app/campaign-whatsapp-add/campaign-whatsapp-add.component';
 
 export const content: Routes = [
   // {
@@ -143,8 +144,16 @@ export const content: Routes = [
     component: LoyaltyCampaignsComponent
   },
   {
+    path : 'loyalty-comunication/campaigns-whatsapp',
+    component: CampaignWhatsappComponent
+  },
+  {
     path: 'loyalty-comunication/campaigns/add',
     component: LoyaltyCampaignsAddComponent
+  },
+  {
+    path : 'loyalty-comunication/campaigns-whatsapp/add',
+    component: CampaignWhatsappAddComponent
   },
   {
     path: 'loyalty-comunication/campaigns/detail/:campaign_id',

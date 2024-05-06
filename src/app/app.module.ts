@@ -123,6 +123,8 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { TemplatesPickerComponent } from './templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from './templates-meta/templates-meta.component';
 import { CampaignTypePickerComponent } from './campaign-type-picker/campaign-type-picker.component';
+import { CampaignWhatsappComponent } from './campaign-whatsapp/campaign-whatsapp.component';
+import { CampaignWhatsappAddComponent } from './campaign-whatsapp-add/campaign-whatsapp-add.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -199,7 +201,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotFoundComponent,
     TemplatesPickerComponent,
     TemplatesMetaComponent,
-    CampaignTypePickerComponent
+    CampaignTypePickerComponent,
+    CampaignWhatsappComponent,
+    CampaignWhatsappAddComponent
   ],
   imports: [
     BrowserModule,
