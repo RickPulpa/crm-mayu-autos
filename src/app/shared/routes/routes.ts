@@ -33,6 +33,7 @@ import { NpsAddComponent } from 'src/app/nps-add/nps-add.component';
 import { ReportesAntiguosComponent } from 'src/app/reportes-antiguos/reportes-antiguos.component';
 import { TemplatesPickerComponent } from 'src/app/templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from 'src/app/templates-meta/templates-meta.component';
+import { CampaignTypePickerComponent } from 'src/app/campaign-type-picker/campaign-type-picker.component';
 
 
 export const content: Routes = [
@@ -185,6 +186,10 @@ export const content: Routes = [
   {
     path: 'loyalty-comunication/campaigns/config/templates-picker',
     component: TemplatesPickerComponent
+  },
+  {
+    path: 'loyalty-comunication/campaigns/campaign-type-picker',
+    component: CampaignTypePickerComponent
   },
   {
     path: 'loyalty-comunication/campaigns/config/templates-meta',

@@ -1,4 +1,3 @@
-
 <app-breadcrumb [title]="'Agregar encuesta'" [items]="['Campañas', 'Configuración', 'NPS']"></app-breadcrumb>
 <div class="container-fluid">
     <div class="row">
@@ -17,7 +16,7 @@
                             </label>
                             <div class="col-sm-9">
                                 <input class="form-control con_help digits" type="text"
-                                    [(ngModel)]="encuesta.name_server" >
+                                    [(ngModel)]="encuesta.name_server">
                                 <div class="help" data-container="body" placement="left"
                                     ngbTooltip="Este será el nombre que se visualizará al grabarlo en el CRM">
                                     <i data-feather="info"></i>
@@ -30,7 +29,7 @@
                             <label class="col-sm-3 col-form-label">Ingrese el título de la encuesta
                             </label>
                             <div class="col-sm-9">
-                                <input class="form-control con_help digits" type="text" [(ngModel)]="encuesta.name" >
+                                <input class="form-control con_help digits" type="text" [(ngModel)]="encuesta.name">
                                 <div class="help" data-container="body" placement="left"
                                     ngbTooltip="Este será el nombre que se visualizará como título en la encuesta cuando el usuario ingrese">
                                     <i data-feather="info"></i>
@@ -70,7 +69,7 @@
                                 <div class="row">
                                     <div class="col-9">
                                         <ng-select [items]="subtypesOptions" class="js-example-basic-multiple"
-                                            bindLabel="name" bindValue="id" [(ngModel)]="encuesta.sub_type" >
+                                            bindLabel="name" bindValue="id" [(ngModel)]="encuesta.sub_type">
                                         </ng-select>
                                     </div>
                                     <div class="col-3">
@@ -151,30 +150,34 @@
                                             [disabled]="i === preguntas.length - 1">⬇</button>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <label class="col-sm-3 col-form-label">Ingrese la pregunta</label>
-                                    <div class="col-sm-7">
-                                        <input class="form-control digits" type="text" [(ngModel)]="preguntas[i].texto" >
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <button class="btn btn-danger"
-                                            (click)="eliminarPregunta(i, preguntas[i].parent.option_id)"  >Eliminar</button>
-                                    </div>
-                                </div>
 
                                 <div class="row m-t-15">
                                     <label class="col-sm-3 col-form-label">Ingrese título (opcional)</label>
                                     <div class="col-sm-9">
-                                        <input class="form-control digits" type="text" [(ngModel)]="preguntas[i].titulo" >
+                                        <input class="form-control digits" type="text"
+                                            [(ngModel)]="preguntas[i].titulo">
                                     </div>
                                 </div>
+
+                                <div class="row m-t-15">
+                                    <label class="col-sm-3 col-form-label">Ingrese la pregunta</label>
+                                    <div class="col-sm-7">
+                                        <input class="form-control digits" type="text" [(ngModel)]="preguntas[i].texto">
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <button class="btn btn-danger"
+                                            (click)="eliminarPregunta(i, preguntas[i].parent.option_id)">Eliminar</button>
+                                    </div>
+                                </div>
+
+
 
                                 <div class="row m-t-20">
                                     <label class="col-sm-3 col-form-label">Seleccione tipo de pregunta</label>
                                     <div class="col-sm-9">
                                         <ng-select [items]="tipo_preguntas" class="js-example-basic-multiple con_help"
                                             placeholder="Seleccione" bindLabel="name" bindValue="id"
-                                            [(ngModel)]="preguntas[i].tipo" >
+                                            [(ngModel)]="preguntas[i].tipo">
                                         </ng-select>
 
                                         <div *ngIf="preguntas[i].tipo - 1 >= 0" class="help_button"
@@ -192,7 +195,7 @@
                                     <div class="col-sm-9">
                                         <label class="switch">
                                             <input [(ngModel)]="preguntas[i].subPregunta[0].has_subpregunta"
-                                                type="checkbox"  ><span class="switch-state"></span>
+                                                type="checkbox"><span class="switch-state"></span>
                                         </label>
                                     </div>
                                     <div class="col-12" *ngIf="preguntas[i].subPregunta[0].has_subpregunta">
@@ -202,14 +205,14 @@
                                             <div class="col-sm-9">
                                                 <input class="form-control digits" type="text"
                                                     [(ngModel)]="preguntas[i].subPregunta[0].rangos[j].pregunta"
-                                                    placeholder="Ingrese pregunta"  >
+                                                    placeholder="Ingrese pregunta">
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Input y botones para opciones si el tipo es 4 -->
-                                <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4" >
+                                <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4">
                                     <label class="col-sm-12 col-form-label">Opciones</label>
                                     <div class="col-sm-12">
                                         <div class="row">
@@ -217,7 +220,7 @@
                                                 <div class="row">
                                                     <div class="col-sm-7">
                                                         <input class="form-control digits" type="text"
-                                                            [(ngModel)]="preguntas[i].nuevaOpcion" 
+                                                            [(ngModel)]="preguntas[i].nuevaOpcion"
                                                             placeholder="Ingrese opción">
                                                     </div>
                                                     <div class="col-sm-5">
@@ -233,7 +236,7 @@
                                                     </div>
                                                     <div class="col-12 col-sm-6"><ng-select [items]="tipo_de_opciones"
                                                             class="js-example-basic-multiple" placeholder="Seleccione"
-                                                            bindLabel="name" bindValue="id" 
+                                                            bindLabel="name" bindValue="id"
                                                             [(ngModel)]="preguntas[i].subtipo">
                                                         </ng-select></div>
                                                 </div>
@@ -291,7 +294,7 @@
                 <div class="card-body">
 
                     <button class="btn btn-danger" (click)="logPreview()"> ↻ Actualizar Preview </button>
-                     <iframe [src]="iframeUrl" width="100%" height="900px"></iframe>
+                    <iframe [src]="iframeUrl" width="100%" height="900px"></iframe>
 
 
                 </div>

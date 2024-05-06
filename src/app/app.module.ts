@@ -122,6 +122,7 @@ import { ReportesAntiguosComponent } from './reportes-antiguos/reportes-antiguos
 import { NotFoundComponent } from './not-found/not-found.component';
 import { TemplatesPickerComponent } from './templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from './templates-meta/templates-meta.component';
+import { CampaignTypePickerComponent } from './campaign-type-picker/campaign-type-picker.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -197,7 +198,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReportesAntiguosComponent,
     NotFoundComponent,
     TemplatesPickerComponent,
-    TemplatesMetaComponent
+    TemplatesMetaComponent,
+    CampaignTypePickerComponent
   ],
   imports: [
     BrowserModule,
