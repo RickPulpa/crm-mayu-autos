@@ -35,16 +35,13 @@ import { ReportesAntiguosComponent } from 'src/app/reportes-antiguos/reportes-an
 import { TemplatesPickerComponent } from 'src/app/templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from 'src/app/templates-meta/templates-meta.component';
 import { CampaignTypePickerComponent } from 'src/app/campaign-type-picker/campaign-type-picker.component';
-<<<<<<< HEAD
 import { LoyaltyCampaignsWhatsappAddComponent } from 'src/app/loyalty-campaigns-whatsapp-add/loyalty-campaigns-whatsapp-add.component';
 import { AudienceTypePickerComponent } from 'src/app/audience-type-picker/audience-type-picker.component';
 import { LoyaltyCampaignsTemplatesComponent } from 'src/app/loyalty-campaigns-templates/loyalty-campaigns-templates.component';
 import { LoyaltyCampaignsConfigPlantillasWhatsappComponent } from 'src/app/loyalty-campaigns-config-plantillas-whatsapp/loyalty-campaigns-config-plantillas-whatsapp.component';
 
-=======
 import { CampaignWhatsappComponent } from 'src/app/campaign-whatsapp/campaign-whatsapp.component';
 import { CampaignWhatsappAddComponent } from 'src/app/campaign-whatsapp-add/campaign-whatsapp-add.component';
->>>>>>> 93846e9eaf44e74f93b6cc975d1083a0d3f81022
 
 export const content: Routes = [
   // {
@@ -150,9 +147,6 @@ export const content: Routes = [
   },
   {
     path: 'loyalty-comunication/campaigns',
-<<<<<<< HEAD
-    component: CampaignTypePickerComponent
-=======
     component: LoyaltyCampaignsComponent
   },
   {
@@ -162,7 +156,6 @@ export const content: Routes = [
   {
     path: 'loyalty-comunication/campaigns/add',
     component: LoyaltyCampaignsAddComponent
->>>>>>> 93846e9eaf44e74f93b6cc975d1083a0d3f81022
   },
 
   {

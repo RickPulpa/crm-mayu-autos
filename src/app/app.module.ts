@@ -123,7 +123,7 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { TemplatesPickerComponent } from './templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from './templates-meta/templates-meta.component';
 import { CampaignTypePickerComponent } from './campaign-type-picker/campaign-type-picker.component';
-<<<<<<< HEAD
+
 import { LoyaltyCampaignsWhatsappComponent } from './loyalty-campaigns-whatsapp/loyalty-campaigns-whatsapp.component';
 import { LoyaltyCampaignsWhatsappAddComponent } from './loyalty-campaigns-whatsapp-add/loyalty-campaigns-whatsapp-add.component';
 import { AudienceTypePickerComponent } from './audience-type-picker/audience-type-picker.component';
@@ -133,10 +133,9 @@ import { TemplateEditModalWhatsappComponent } from './template-edit-modal-whatsa
 import { TemplateAddModalWhatsappComponent } from './template-add-modal-whatsapp/template-add-modal-whatsapp.component';
 import { ModalSelectWhatsappTemplateComponent } from './modal-select-whatsapp-template/modal-select-whatsapp-template.component';
 import { ModalPreviewTemplateLoyaltyWhatsappComponent } from './modal-preview-template-loyalty-whatsapp/modal-preview-template-loyalty-whatsapp.component';
-=======
+
 import { CampaignWhatsappComponent } from './campaign-whatsapp/campaign-whatsapp.component';
 import { CampaignWhatsappAddComponent } from './campaign-whatsapp-add/campaign-whatsapp-add.component';
->>>>>>> 93846e9eaf44e74f93b6cc975d1083a0d3f81022
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -213,8 +212,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotFoundComponent,
     TemplatesPickerComponent,
     TemplatesMetaComponent,
-    CampaignTypePickerComponent,
-<<<<<<< HEAD
+
     LoyaltyCampaignsWhatsappComponent,
     LoyaltyCampaignsWhatsappAddComponent,
     AudienceTypePickerComponent,
@@ -223,11 +221,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     TemplateEditModalWhatsappComponent,
     TemplateAddModalWhatsappComponent,
     ModalSelectWhatsappTemplateComponent,
-    ModalPreviewTemplateLoyaltyWhatsappComponent
-=======
+    ModalPreviewTemplateLoyaltyWhatsappComponent,
+
+    CampaignTypePickerComponent,
     CampaignWhatsappComponent,
     CampaignWhatsappAddComponent
->>>>>>> 93846e9eaf44e74f93b6cc975d1083a0d3f81022
   ],
   imports: [
     BrowserModule,
