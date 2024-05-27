@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .item {
     cursor: pointer;
     transform: scale(0.98);
@@ -8,4 +9,36 @@
     .card {
         min-height: 160px;
     }
+=======
+#contenedor {
+
+    h2 {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .item {
+        cursor: pointer;
+
+        .card {
+            min-height: 250px !important;
+            transform: scale(0.95);
+            transition: all 1s;
+
+            &:hover {
+                transform: scale(1);
+            }
+
+            h5 {
+                font-size: 40px;
+            }
+
+            p {
+                font-size: 20px;
+            }
+        }
+
+    }
+
+>>>>>>> 93846e9eaf44e74f93b6cc975d1083a0d3f81022
 }
