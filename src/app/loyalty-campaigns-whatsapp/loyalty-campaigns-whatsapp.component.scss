@@ -1,0 +1,39 @@
+.loader-box {
+    height: auto;
+}
+
+.text-green {
+    color: green;
+    font-weight: bold;
+}
+
+.nombre-estado-cliente {
+    font-size: 17px;
+}
+
+.counter {
+    font-size: 25px;
+}
+
+@media only screen and (max-width: 991.98px) {
+    .page-wrapper .card .card-header, .page-wrapper .card .card-body, .page-wrapper .card .card-footer {
+        padding: 10px;
+    }
+}
+
+.help {
+    color: red;
+    width: 20px;
+    display: inline-block;
+    position: relative;
+    top: 5px;
+    left: 5px;
+
+    &_button {
+        width: 20px;
+        top: 0px;
+        left: 5px;
+        display: inline-block;
+        position: relative;
+    }
+}

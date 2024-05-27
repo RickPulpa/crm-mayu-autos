@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AudienceService } from '../shared/services/audience.service';
+
+import { ActivatedRoute } from '@angular/router';
+
+
 @Component({
   selector: 'app-loyalty-campaigns-audience',
   templateUrl: './loyalty-campaigns-audience.component.html',
@@ -10,19 +14,38 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
   protected audiences = []
 
   constructor(
-    protected audienceService: AudienceService
+    protected audienceService: AudienceService,
+    private route: ActivatedRoute
   ) { }
 
   async ngOnInit() {
-    this.loadAudiences()
+
+    this.route.url.subscribe(segments => {
+      const currentPath = segments.join('/');
+      if (currentPath.includes('audiencias-whatsapp')) {
+        this.loadAudiencesEmail("Whatsapp")
+      } else if (currentPath.includes('audiencias')) {
+        this.loadAudiencesEmail("Email")
+      }
+    })
+
   }
 
 
-  async loadAudiences() {
-    const res = <any>await this.audienceService.get_all_audiences__disponibles()
+  async loadAudiencesEmail(type) {
+    const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles(type)
     if (res.success) {
       this.audiences = res.audiences
       console.log(this.audiences)
     }
   }
+
+  async loadAudiencesMarketing(type) {
+    const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles(type)
+    if (res.success) {
+      this.audiences = res.audiences
+      console.log(this.audiences)
+    }
+  }
+
 }

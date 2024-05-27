@@ -1,0 +1,11 @@
+.item {
+    cursor: pointer;
+    transform: scale(0.98);
+    transition: all 0.3s;
+    &:hover{
+        transform: scale(1);
+    }
+    .card {
+        min-height: 160px;
+    }
+}

@@ -371,7 +371,7 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     if (res.success) {
       Swal.fire(res.message, '', 'success')
       this.resetFields()
-      this.router.navigate(['loyalty-comunication/campaigns']);
+      this.router.navigate(['loyalty-comunication/campaigns/from-email']);
     } else {
       Swal.fire(res.message, '', 'error')
     }

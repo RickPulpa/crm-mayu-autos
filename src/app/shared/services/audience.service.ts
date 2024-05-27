@@ -19,6 +19,14 @@ export class AudienceService {
         return response
     }
 
+    async get_opciones_por_audiencia_whatsapp(audience_id) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('audience_id', audience_id)
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_opciones_por_audiencia_whatsapp`, data));
+        return response
+    }
+
     async get_all_audiences() {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
@@ -30,6 +38,22 @@ export class AudienceService {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
         const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_all_audiences__disponibles`, data));
+        return response
+    }
+
+    async get_all_audiences_whatsapp_disponibles() {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_all_audiences_whatsapp_disponibles`, data));
+        return response
+    }
+
+    async get_all_audiences_by_type_disponibles(type) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('type', type)
+
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_audiences_disponibles_by_type`, data));
         return response
     }
 
@@ -71,11 +95,32 @@ export class AudienceService {
         return response
     }
 
+    async generateAudienceWhatsapp(audience) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('audience', JSON.stringify(audience))
+
+        console.log('audience', audience)
+
+
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_audience_whatsapp`, data));
+
+        return response
+    }
+
     async generate_and_uploadAudienceFromExcel(audience) {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
         data.append('audiencia', JSON.stringify(audience))
         const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_and_uploadAudienceFromExcel`, data));
+        return response
+    }
+
+    async generate_and_uploadAudienceFromExcelWhatsapp(audience) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('audiencia', JSON.stringify(audience))
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_and_uploadAudienceWhatsappFromExcel`, data));
         return response
     }
 

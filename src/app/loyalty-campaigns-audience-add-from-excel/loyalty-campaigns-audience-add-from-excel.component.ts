@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { AudienceService } from '../shared/services/audience.service';
 import { Subscription } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import Swal from 'sweetalert2';
 @Component({
   selector: 'app-loyalty-campaigns-audience-add-from-excel',
@@ -26,7 +26,7 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
   rows_to_show = []
   cabeceras = []
 
-
+  audiencia_type
 
 
 
@@ -44,8 +44,13 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
   constructor(
     private audienceService: AudienceService,
     private http: HttpClient,
-    public router: Router
+    public router: Router,
+    private route: ActivatedRoute
+
   ) {
+
+    this.audiencia_type = ""
+
     this.audiencia = {
       name: '',
       type: ''
@@ -63,6 +68,24 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    this.route.url.subscribe(segments => {
+
+      const currentPath = segments.join('/');
+
+
+      if (currentPath.includes('audiencias-whatsapp')) {
+
+        this.audiencia_type = 'Whatsapp'
+  
+      } else if (currentPath.includes('audiencias')) {
+  
+        this.audiencia_type = 'Email'
+      }
+
+    })
+
+
   }
 
   replaceFile() {
@@ -135,16 +158,37 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
       'audiencia': this.audiencia
     }
 
-    const res = <any>await this.audienceService.generate_and_uploadAudienceFromExcel(to_add)
+    let res: any; // Declarar res fuera de los bloques if
+
+    if (this.audiencia_type == 'Email') {
+       res = <any>await this.audienceService.generate_and_uploadAudienceFromExcel(to_add)
+    }
+
+    if (this.audiencia_type == 'Whatsapp') {
+       res = <any>await this.audienceService.generate_and_uploadAudienceFromExcelWhatsapp(to_add)
+    }
+
+
     if (res.success) {
       console.log(res)
       this.audiencia = {
         name: '',
         type: ''
       }
+
       Swal.fire(res.message, '', 'success')
       this.reset()
-      this.router.navigate(['loyalty-comunication/audiencias']);
+
+      if(this.audiencia_type == 'Email'){
+
+        this.router.navigate(['loyalty-comunication/audiencias']);
+
+      } 
+      
+      if(this.audiencia_type == 'Whatsapp'){
+        this.router.navigate(['loyalty-comunication/audiencias-whatsapp']);
+      }
+
     } else {
       Swal.fire(res.message, '', 'error')
     }

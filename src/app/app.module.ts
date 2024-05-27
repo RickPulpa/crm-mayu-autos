@@ -123,6 +123,15 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { TemplatesPickerComponent } from './templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from './templates-meta/templates-meta.component';
 import { CampaignTypePickerComponent } from './campaign-type-picker/campaign-type-picker.component';
+import { LoyaltyCampaignsWhatsappComponent } from './loyalty-campaigns-whatsapp/loyalty-campaigns-whatsapp.component';
+import { LoyaltyCampaignsWhatsappAddComponent } from './loyalty-campaigns-whatsapp-add/loyalty-campaigns-whatsapp-add.component';
+import { AudienceTypePickerComponent } from './audience-type-picker/audience-type-picker.component';
+import { LoyaltyCampaignsTemplatesComponent } from './loyalty-campaigns-templates/loyalty-campaigns-templates.component';
+import { LoyaltyCampaignsConfigPlantillasWhatsappComponent } from './loyalty-campaigns-config-plantillas-whatsapp/loyalty-campaigns-config-plantillas-whatsapp.component';
+import { TemplateEditModalWhatsappComponent } from './template-edit-modal-whatsapp/template-edit-modal-whatsapp.component';
+import { TemplateAddModalWhatsappComponent } from './template-add-modal-whatsapp/template-add-modal-whatsapp.component';
+import { ModalSelectWhatsappTemplateComponent } from './modal-select-whatsapp-template/modal-select-whatsapp-template.component';
+import { ModalPreviewTemplateLoyaltyWhatsappComponent } from './modal-preview-template-loyalty-whatsapp/modal-preview-template-loyalty-whatsapp.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -199,7 +208,16 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotFoundComponent,
     TemplatesPickerComponent,
     TemplatesMetaComponent,
-    CampaignTypePickerComponent
+    CampaignTypePickerComponent,
+    LoyaltyCampaignsWhatsappComponent,
+    LoyaltyCampaignsWhatsappAddComponent,
+    AudienceTypePickerComponent,
+    LoyaltyCampaignsTemplatesComponent,
+    LoyaltyCampaignsConfigPlantillasWhatsappComponent,
+    TemplateEditModalWhatsappComponent,
+    TemplateAddModalWhatsappComponent,
+    ModalSelectWhatsappTemplateComponent,
+    ModalPreviewTemplateLoyaltyWhatsappComponent
   ],
   imports: [
     BrowserModule,

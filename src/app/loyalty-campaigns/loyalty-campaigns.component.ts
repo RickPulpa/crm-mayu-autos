@@ -121,14 +121,7 @@ export class LoyaltyCampaignsComponent implements OnInit {
   async load_campaigns() {
     Swal.showLoading()
 
-    const data = new FormData()
-    data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
-    data.append('filtros', JSON.stringify(this.filtros));
-
-    
-
-    const res = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_campaigns_by_filter`, data));
-
+    const res = <any>await this.campaignService.get_campaign_filter(this.filtros, "Email");
 
     if (res.success) {
       this.campaigns = res.campaigns;
@@ -145,11 +138,6 @@ export class LoyaltyCampaignsComponent implements OnInit {
         total: res.detallado_leads.total ? res.detallado_leads.total  : 0 ,
         otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 
       }
-
-
-
-
-
     }
     Swal.close()
   }

@@ -19,6 +19,7 @@ import { JefeSelectTiendaComponent } from 'src/app/jefe-select-tienda/jefe-selec
 import { HistoryComunicationComponent } from 'src/app/history-comunication/history-comunication.component';
 import { NotificacionesComponent } from 'src/app/notificaciones/notificaciones.component';
 import { LoyaltyCampaignsComponent } from 'src/app/loyalty-campaigns/loyalty-campaigns.component';
+import { LoyaltyCampaignsWhatsappComponent } from 'src/app/loyalty-campaigns-whatsapp/loyalty-campaigns-whatsapp.component';
 import { LoyaltyCampaignsAddComponent } from 'src/app/loyalty-campaigns-add/loyalty-campaigns-add.component';
 import { LoyaltyCampaignsDetailComponent } from 'src/app/loyalty-campaigns-detail/loyalty-campaigns-detail.component';
 import { LoyaltyCampaignsConfigComponent } from 'src/app/loyalty-campaigns-config/loyalty-campaigns-config.component';
@@ -34,6 +35,10 @@ import { ReportesAntiguosComponent } from 'src/app/reportes-antiguos/reportes-an
 import { TemplatesPickerComponent } from 'src/app/templates-picker/templates-picker.component';
 import { TemplatesMetaComponent } from 'src/app/templates-meta/templates-meta.component';
 import { CampaignTypePickerComponent } from 'src/app/campaign-type-picker/campaign-type-picker.component';
+import { LoyaltyCampaignsWhatsappAddComponent } from 'src/app/loyalty-campaigns-whatsapp-add/loyalty-campaigns-whatsapp-add.component';
+import { AudienceTypePickerComponent } from 'src/app/audience-type-picker/audience-type-picker.component';
+import { LoyaltyCampaignsTemplatesComponent } from 'src/app/loyalty-campaigns-templates/loyalty-campaigns-templates.component';
+import { LoyaltyCampaignsConfigPlantillasWhatsappComponent } from 'src/app/loyalty-campaigns-config-plantillas-whatsapp/loyalty-campaigns-config-plantillas-whatsapp.component';
 
 
 export const content: Routes = [
@@ -140,12 +145,9 @@ export const content: Routes = [
   },
   {
     path: 'loyalty-comunication/campaigns',
-    component: LoyaltyCampaignsComponent
+    component: CampaignTypePickerComponent
   },
-  {
-    path: 'loyalty-comunication/campaigns/add',
-    component: LoyaltyCampaignsAddComponent
-  },
+
   {
     path: 'loyalty-comunication/campaigns/detail/:campaign_id',
     component: LoyaltyCampaignsDetailComponent
@@ -159,9 +161,27 @@ export const content: Routes = [
     component: ReportesAntiguosComponent
   },
   {
+    path: 'loyalty-comunication/type-audiencia',
+    component: AudienceTypePickerComponent
+  },
+  {
     path: 'loyalty-comunication/audiencias',
     component: LoyaltyCampaignsAudienceComponent
   },
+  {
+    path: 'loyalty-comunication/audiencias-whatsapp',
+    component: LoyaltyCampaignsAudienceComponent
+  },
+  {
+    path: 'loyalty-comunication/audiencias-whatsapp/add-from-crm',
+    component: LoyaltyCampaignsAudienceAddFromCrmComponent
+  },
+
+  {
+    path: 'loyalty-comunication/audiencias-whatsapp/add-from-excel',
+    component: LoyaltyCampaignsAudienceAddFromExcelComponent
+  },
+
   {
     path: 'loyalty-comunication/audiencias/add-from-crm',
     component: LoyaltyCampaignsAudienceAddFromCrmComponent
@@ -171,8 +191,23 @@ export const content: Routes = [
     path: 'loyalty-comunication/audiencias/add-from-excel',
     component: LoyaltyCampaignsAudienceAddFromExcelComponent
   },
+  {
+    path: 'loyalty-comunication/campaigns/from-email/add',
+    component: LoyaltyCampaignsAddComponent
+  },
+  {
+    path: 'loyalty-comunication/campaigns/from-email',
+    component: LoyaltyCampaignsComponent
+  },
 
-
+  {
+    path: 'loyalty-comunication/campaigns/from-whatsapp/add',
+    component: LoyaltyCampaignsWhatsappAddComponent
+  },
+  {
+    path: 'loyalty-comunication/campaigns/from-whatsapp',
+    component: LoyaltyCampaignsWhatsappComponent
+  },
 
   {
     path: 'loyalty-comunication/campaigns/config/reportes',
@@ -180,9 +215,19 @@ export const content: Routes = [
   },
 
   {
+    path: 'loyalty-comunication/campaigns/type-templates',
+    component: LoyaltyCampaignsTemplatesComponent
+  },
+
+  {
     path: 'loyalty-comunication/campaigns/config/templates',
     component: LoyaltyCampaignsConfigPlantillasComponent
   },
+  {
+    path: 'loyalty-comunication/campaigns/config/templates-whatsapp',
+    component: LoyaltyCampaignsConfigPlantillasWhatsappComponent
+  },
+
   {
     path: 'loyalty-comunication/campaigns/config/templates-picker',
     component: TemplatesPickerComponent

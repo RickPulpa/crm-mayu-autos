@@ -3,7 +3,7 @@ import { DataTableDirective } from 'angular-datatables';
 import { Subject } from 'rxjs';
 import { LeadsService } from '../shared/services/leads.service';
 import { AudienceService } from '../shared/services/audience.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import Swal from 'sweetalert2';
 
 
@@ -31,7 +31,8 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   leads
   total_filtered
 
-
+  titulo
+  audiencia_type
 
   modelosComunicacion = []
   posiblesModelos = []
@@ -70,8 +71,12 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     private cdr: ChangeDetectorRef,
     private leadService: LeadsService,
     private audienceService: AudienceService,
-    public router: Router
+    public router: Router,
+    private route: ActivatedRoute
+
   ) {
+    this.titulo = ""
+    this.audiencia_type = ""
     this.filtros = {}
     this.leads = []
     this.default_values = {}
@@ -108,6 +113,25 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   }
 
   ngOnInit() {
+
+    this.route.url.subscribe(segments => {
+      const currentPath = segments.join('/');
+
+      if (currentPath.includes('audiencias-whatsapp')) {
+
+        this.titulo = 'Generar audiencia por Whatsapp'
+        this.audiencia_type = 'Whatsapp'
+
+      } else if (currentPath.includes('audiencias')) {
+
+        this.titulo = 'Generar audiencia por CRM'
+        this.audiencia_type = 'Email'
+
+
+      }
+
+    })
+
   }
 
   rerender(): void {
@@ -132,7 +156,21 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     this.filtros.start = 1
     this.filtros.length = 1
     Swal.showLoading()
-    const res = <any>await this.leadService.make_filter_for_audience(this.filtros)
+
+    let res;
+
+    if (this.audiencia_type == 'Email') {
+       res = <any>await this.leadService.make_filter_for_audience(this.filtros)
+
+   }
+
+   if (this.audiencia_type == 'Whatsapp') {
+     res = <any>await this.leadService.make_filter_for_audience(this.filtros)
+
+   }
+
+
+
     Swal.close()
     if (res.success) {
       this.leads = res.data
@@ -140,7 +178,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       this.audiencia.filtros = this.filtros
 
 
-      if (["Remarketing", "Planning", "Invitaciones"].includes(this.audiencia.type)) {
+      if (["Remarketing", "Planning", "Invitaciones", "Referidos"].includes(this.audiencia.type)) {
         this.modelosComunicacion = res.modelos
         this.posiblesModelos = res.posiblesModelos
         console.log(this.posiblesModelos)
@@ -151,9 +189,6 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       res.detallado_leads.forEach(element => {
         this.total_filtered += parseInt(element.cantidad)
       });
-
-
-
 
     }
 
@@ -202,18 +237,40 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     } else if (this.audiencia.type == "Invitaciones") {
       this.audiencia.modelosComunicacion = this.modelosComunicacion
 
+    }else if (this.audiencia.type == "Referidos") {
+      this.audiencia.modelosComunicacion = this.modelosComunicacion
+
     }
 
-    const res = <any>await this.audienceService.generateAudience(this.audiencia)
+    let res: any; // Declarar res fuera de los bloques if
 
-    if (res.success) {
+    if (this.audiencia_type == 'Email') {
+       res = <any>await this.audienceService.generateAudience(this.audiencia)
+    }
+
+    if (this.audiencia_type == 'Whatsapp') {
+       res = <any>await this.audienceService.generateAudienceWhatsapp(this.audiencia)
+    }
+
+
+
+    if (res && res.success) {
       Swal.fire({
         title: res.message,
         text: ``,
         icon: "success"
       })
       this.buttonGenerarAudiencia = false
-      this.router.navigate(['loyalty-comunication/audiencias']);
+
+      if(this.audiencia_type == 'Email'){
+        this.router.navigate(['loyalty-comunication/audiencias']);
+
+      } 
+      
+      if(this.audiencia_type == 'Whatsapp'){
+        this.router.navigate(['loyalty-comunication/audiencias-whatsapp']);
+      }
+
     } else {
       Swal.fire({
         title: res.message,
@@ -221,6 +278,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         icon: "error"
       });
     }
+
 
   }
 

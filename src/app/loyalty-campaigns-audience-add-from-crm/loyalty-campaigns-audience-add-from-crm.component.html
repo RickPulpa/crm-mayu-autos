@@ -1,4 +1,4 @@
-<app-breadcrumb [title]="'Generar audiencia por CRM'" [items]="['Campañas', 'Audiencias','Generar']"></app-breadcrumb>
+<app-breadcrumb [title]="titulo" [items]="['Campañas', 'Audiencias','Generar']"></app-breadcrumb>
 <div class="container-fluid">
     <div class="row">
         <div class="card mb-0">
@@ -234,6 +234,7 @@
                     <hr>
 
                     <div class="row" *ngIf="audiencia.type == 'Remarketing'">
+                        
                         <h6>Rangos de fechas:</h6>
                         <br>
                         <table class="table table-concesionarios">
@@ -256,6 +257,11 @@
                             </tbody>
                         </table>
                         <br><br>
+
+                    </div>
+
+                    <div class="row" *ngIf="audiencia.type == 'Remarketing' || audiencia.type == 'Referidos'">
+
                         <h6 class="m-t-5">Modelos de comunicación</h6>
                         <table class="table table-concesionarios">
                             <thead>
@@ -280,6 +286,7 @@
 
 
                     </div>
+
                     <br>
                     <button (click)="generar_audiencia()" [attr.disabled]="buttonGenerarAudiencia ? '' : null"
                         class="btn btn-success">Generar audiencia
