@@ -324,14 +324,15 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     return true; // Por default, todos los campos de fecha de inicio son editables
   }
 
+
+  /* Cambio */ 
+
   isItemSelected(item: any): boolean {
     if (item !== 'Select All') {
-      // Check if this.filtros.plataforma is defined
       if (this.filtros.plataforma) {
         return this.filtros.plataforma.includes(item);
       } else {
-        // Handle the case when this.filtros.plataforma is undefined
-        return false; // or any other appropriate default value
+        return false;
       }
     }
   }
@@ -340,18 +341,14 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     console.log(item);
     if (item === 'Select All') {
       if (isSelected) {
-        // Seleccionar todas las plataformas
         this.filtros.plataforma = [...this.default_values.plataforma.filter(platform => platform !== 'Select All')];
       } else {
-        // Deseleccionar todas las plataformas
         this.filtros.plataforma = [];
       }
     } else {
       if (isSelected) {
-        // Agregar la plataforma seleccionada
         this.filtros.plataforma = [...new Set([...this.filtros.plataforma, item])];
       } else {
-        // Eliminar la plataforma deseleccionada
         this.filtros.plataforma = this.filtros.plataforma.filter(platformId => platformId !== item);
       }
     }
