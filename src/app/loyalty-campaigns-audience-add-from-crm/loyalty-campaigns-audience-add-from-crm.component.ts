@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { LeadsService } from '../shared/services/leads.service';
 import { AudienceService } from '../shared/services/audience.service';
 import { Router, ActivatedRoute } from '@angular/router';
+
 import Swal from 'sweetalert2';
 
 
@@ -66,6 +67,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   dtElement: DataTableDirective;
   dtTrigger: Subject<void> = new Subject();
 
+  
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -108,6 +110,9 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     const res = <any>await this.leadService.lead_service_init_general()
     if (res.success) {
       this.default_values = res.payload
+
+      // Agregar Opción Select All
+      this.default_values.plataforma.unshift('Select All');
       console.log(this.default_values)
     }
   }
@@ -122,12 +127,10 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         this.titulo = 'Generar audiencia por Whatsapp'
         this.audiencia_type = 'Whatsapp'
 
-      } else if (currentPath.includes('audiencias')) {
+      } else {
 
         this.titulo = 'Generar audiencia por CRM'
         this.audiencia_type = 'Email'
-
-
       }
 
     })
@@ -159,6 +162,11 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
     let res;
 
+    if(this.filtros.politica){
+      this.filtros.politica = ["on", "si", "true"];
+    }
+
+
     if (this.audiencia_type == 'Email') {
        res = <any>await this.leadService.make_filter_for_audience(this.filtros)
 
@@ -166,7 +174,6 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
    if (this.audiencia_type == 'Whatsapp') {
      res = <any>await this.leadService.make_filter_for_audience(this.filtros)
-
    }
 
 
@@ -317,4 +324,41 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     return true; // Por default, todos los campos de fecha de inicio son editables
   }
 
+  isItemSelected(item: any): boolean {
+    if (item !== 'Select All') {
+      // Check if this.filtros.plataforma is defined
+      if (this.filtros.plataforma) {
+        return this.filtros.plataforma.includes(item);
+      } else {
+        // Handle the case when this.filtros.plataforma is undefined
+        return false; // or any other appropriate default value
+      }
+    }
+  }
+  
+  toggleSelectPlataforma(item: any, isSelected: boolean): void {
+    console.log(item);
+    if (item === 'Select All') {
+      if (isSelected) {
+        // Seleccionar todas las plataformas
+        this.filtros.plataforma = [...this.default_values.plataforma.filter(platform => platform !== 'Select All')];
+      } else {
+        // Deseleccionar todas las plataformas
+        this.filtros.plataforma = [];
+      }
+    } else {
+      if (isSelected) {
+        // Agregar la plataforma seleccionada
+        this.filtros.plataforma = [...new Set([...this.filtros.plataforma, item])];
+      } else {
+        // Eliminar la plataforma deseleccionada
+        this.filtros.plataforma = this.filtros.plataforma.filter(platformId => platformId !== item);
+      }
+    }
+
+    console.log(this.filtros.plataforma);
+  }
+  
+
+  
 }

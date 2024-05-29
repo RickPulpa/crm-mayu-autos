@@ -103,20 +103,36 @@
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <div class="col-form-label">Seleccione plataforma</div>
-                            <ng-select [items]="default_values.plataforma" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.plataforma" [multiple]="true">
-                            </ng-select>
+                            <ng-select [items]="default_values.plataforma" [multiple]="true" bindLabel="name" [closeOnSelect]="false" bindValue="id" [(ngModel)]="filtros.plataforma">
+                                <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                                  <div>
+                                    <input (change)="toggleSelectPlataforma(item, $event.target.checked)" id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
+                                    {{ item }}
+                                  </div>
+                                </ng-template>
+                              </ng-select>
                         </div>
                     </div>
+
+
+
+                  
+                  
+                  
+            
+                    
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <div class="col-form-label">Seleccione formulario (Landing)
                             </div>
+
+                            
                             <ng-select [items]="default_values.fuente" class="js-example-basic-multiple" placeholder=""
                                 [(ngModel)]="filtros.fuente" [multiple]="true">
                             </ng-select>
                         </div>
                     </div>
+                    
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <div class="col-form-label">Tipo de filtro</div>
@@ -191,6 +207,23 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Ternminos y condiciones -->
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="media">
+                                    <label class="col-form-label m-r-10">¿Aceptó políticas de privacidad y fines adicionales?</label>
+                                    <div class="media-body text-end icon-state">
+                                        <label class="switch">
+                                            <input [value]="default_values.politica"
+                                                [(ngModel)]="filtros.politica" type="checkbox"><span
+                                                class="switch-state"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <div class="form-group">

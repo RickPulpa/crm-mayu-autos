@@ -1,31 +1,11 @@
-#contenedor {
-
-    h2 {
-        padding-top: 20px;
-        padding-bottom: 20px;
+.item {
+    cursor: pointer;
+    transform: scale(0.98);
+    transition: all 0.3s;
+    &:hover{
+        transform: scale(1);
     }
-
-    .item {
-        cursor: pointer;
-
-        .card {
-            min-height: 250px !important;
-            transform: scale(0.95);
-            transition: all 1s;
-
-            &:hover {
-                transform: scale(1);
-            }
-
-            h5 {
-                font-size: 40px;
-            }
-
-            p {
-                font-size: 20px;
-            }
-        }
-
+    .card {
+        min-height: 160px;
     }
-
 }
