@@ -164,7 +164,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
     if(this.filtros.politica){
       this.filtros.politica = ["on", "si", "true"];
-    }
+    } 
 
 
     if (this.audiencia_type == 'Email') {

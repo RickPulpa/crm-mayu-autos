@@ -150,10 +150,6 @@ export const content: Routes = [
     component: LoyaltyCampaignsComponent
   },
   {
-    path : 'loyalty-comunication/campaigns-whatsapp',
-    component: CampaignWhatsappComponent
-  },
-  {
     path: 'loyalty-comunication/campaigns/add',
     component: LoyaltyCampaignsAddComponent
   },
