@@ -25,7 +25,9 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     asunto: '',
     type: 0,
     encuesta_id: null,
-    fecha_lanzamiento: null
+    fecha_lanzamiento: null,
+    fecha_fin: null
+
   }
 
   type_of_envio = [
@@ -337,6 +339,10 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       return 0
     }
 
+    if (!this.campaign.fecha_fin) {
+      Swal.fire('Debe seleccionar una fecha culminación para la campaña', '', 'error')
+      return 0
+    }
 
     if (!this.campaign.type) {
       Swal.fire('Debe seleccionar el tipo de envio', '', 'error')
@@ -385,7 +391,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       asunto: '',
       type: 0,
       encuesta_id: null,
-      fecha_lanzamiento: null
+      fecha_lanzamiento: null,
+      fecha_fin: null
     }
     this.merges = []
     this.person_selected = null

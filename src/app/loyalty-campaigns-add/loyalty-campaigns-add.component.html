@@ -32,7 +32,15 @@
                                 <label for="">Indica fecha inicio de Campaña</label>
                                 <input class="form-control" type="datetime-local" placeholder="" [(ngModel)]="campaign.fecha_lanzamiento" [min]="minDate()">
                             </div>
+                        </div>      
+                        
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="">Indica fecha fin de Campaña</label>
+                                <input class="form-control" type="datetime-local" placeholder="" [(ngModel)]="campaign.fecha_fin" [min]="minDate()">
+                            </div>
                         </div>                        
+
 
                         <div class="col-12 col-md-6">
                             <div class="form-group">

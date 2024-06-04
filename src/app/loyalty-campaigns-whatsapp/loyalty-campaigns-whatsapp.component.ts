@@ -20,6 +20,8 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
   // ARRAY CON FILTROS
   filtros
 
+  saldo
+
 
   buttonFiltrarTexto
   isCollapsed
@@ -51,7 +53,7 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
     encuesta: 0,
     bienvenida: 0,
     total: 0,
-    otros: 0
+    otros: 0,
   }
   
   async ngOnInit() {
@@ -76,6 +78,11 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
   async load_values() {
 
     const res = <any>await this.campaignService.campaign_service_init_general();
+
+    const response_saldo = <any>await this.campaignService.campaign_service_saldo();
+    if (response_saldo.success) {
+      this.saldo = response_saldo.saldo;
+    }
 
     if (res.success) {
 
@@ -106,8 +113,9 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
         encuesta: res.detallado_leads.encuesta ? res.detallado_leads.encuesta  : 0 ,
         bienvenida: res.detallado_leads.bienvenida ? res.detallado_leads.bienvenida  : 0 ,
         total: res.detallado_leads.total ? res.detallado_leads.total  : 0 ,
-        otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 
+        otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 ,
       }
+
     }
     Swal.close()
   }
