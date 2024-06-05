@@ -17,7 +17,7 @@
         </div>
         <div class="col-12" *ngIf="template.id > 0">
             <h6>Contenido de la plantilla: </h6>
-            <textarea disabled class="form-control">{{htmlContent}}</textarea>
+            <iframe [srcdoc]="htmlContent" width="100%" height="600px"></iframe>
         </div>
     </div>
     <div class="form-group buttons" *ngIf="!is_loading">
