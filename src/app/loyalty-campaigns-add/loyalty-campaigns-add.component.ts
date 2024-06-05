@@ -339,6 +339,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       return 0
     }
 
+    /* CAMBIO */
+
     if (!this.campaign.fecha_fin) {
       Swal.fire('Debe seleccionar una fecha culminación para la campaña', '', 'error')
       return 0

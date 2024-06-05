@@ -278,6 +278,7 @@
                                 <th class="text-center" scope="col">Audiencia (Personas)</th>
                                 <th class="text-center" scope="col">Estado</th>
                                 <th class="text-center" scope="col">Lanzamiento Programado</th>
+                                <th class="text-center" scope="col">Fin de Campaña</th>
                                 <th class="text-center" scope="col">Reporte</th>
                             </tr>
                         </thead>
@@ -299,6 +300,7 @@
                                     </div>
                                 </td>
                                 <td class="text-center">{{c.fecha_lanzamiento}}</td>
+                                <td class="text-center">{{c.fecha_fin}}</td>
 
                                 <td class="text-center">
                                     <div *ngIf="c.status == 'Enviada'">
