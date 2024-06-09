@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 import { AudienceService } from '../shared/services/audience.service'
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap'
-import { ModalSelectTemplateComponent } from '../modal-select-template/modal-select-template.component'
+import { ModalSelectWhatsappTemplateComponent } from '../modal-select-whatsapp-template/modal-select-whatsapp-template.component'
 import { ModalPreviewTemplateLoyaltyComponent } from '../modal-preview-template-loyalty/modal-preview-template-loyalty.component'
 import { DomSanitizer } from '@angular/platform-browser';
 import { CampaignService } from '../shared/services/campaign.service'
@@ -160,7 +160,7 @@ export class CampaignWhatsappAddComponent implements OnInit {
     if (!this.campaign.audience_id) {
       Swal.fire('Debes seleccionar la audiencia primero', '', 'warning')
     } else {
-      const dialogRef = this.modalService.open(ModalSelectTemplateComponent, {
+      const dialogRef = this.modalService.open(ModalSelectWhatsappTemplateComponent, {
         size: 'xl'
       })
 

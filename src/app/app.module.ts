@@ -136,6 +136,8 @@ import { ModalPreviewTemplateLoyaltyWhatsappComponent } from './modal-preview-te
 
 import { CampaignWhatsappComponent } from './campaign-whatsapp/campaign-whatsapp.component';
 import { CampaignWhatsappAddComponent } from './campaign-whatsapp-add/campaign-whatsapp-add.component';
+import { LoyaltyBlackListComponent } from './loyalty-black-list/loyalty-black-list.component';
+import { ImportBlackListComponent } from './import-black-list/import-black-list.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -225,7 +227,9 @@ export function HttpLoaderFactory(http: HttpClient) {
 
     CampaignTypePickerComponent,
     CampaignWhatsappComponent,
-    CampaignWhatsappAddComponent
+    CampaignWhatsappAddComponent,
+    LoyaltyBlackListComponent,
+    ImportBlackListComponent
   ],
   imports: [
     BrowserModule,

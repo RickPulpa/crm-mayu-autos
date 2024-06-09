@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { Subscription, lastValueFrom } from 'rxjs';
 import { RegistrosService } from '../../../../src/app/registros.service';
+
 const Swal = require('sweetalert2')
 @Component({
   selector: 'app-registros',

@@ -39,6 +39,8 @@ import { LoyaltyCampaignsWhatsappAddComponent } from 'src/app/loyalty-campaigns-
 import { AudienceTypePickerComponent } from 'src/app/audience-type-picker/audience-type-picker.component';
 import { LoyaltyCampaignsTemplatesComponent } from 'src/app/loyalty-campaigns-templates/loyalty-campaigns-templates.component';
 import { LoyaltyCampaignsConfigPlantillasWhatsappComponent } from 'src/app/loyalty-campaigns-config-plantillas-whatsapp/loyalty-campaigns-config-plantillas-whatsapp.component';
+import { LoyaltyBlackListComponent } from 'src/app/loyalty-black-list/loyalty-black-list.component';
+import { ImportBlackListComponent } from 'src/app/import-black-list/import-black-list.component';
 
 import { CampaignWhatsappComponent } from 'src/app/campaign-whatsapp/campaign-whatsapp.component';
 import { CampaignWhatsappAddComponent } from 'src/app/campaign-whatsapp-add/campaign-whatsapp-add.component';
@@ -64,6 +66,7 @@ export const content: Routes = [
     path: 'dashboard/:rol',
     component: ReportesComponent,
   },
+
   {
     path: 'leads',
     component: LeadsComponent,
@@ -181,6 +184,14 @@ export const content: Routes = [
   {
     path: 'loyalty-comunication/audiencias-whatsapp',
     component: LoyaltyCampaignsAudienceComponent
+  },
+  {
+    path: 'loyalty-comunication/black-list/add-from-excel',
+    component: ImportBlackListComponent,
+  },
+  {
+    path: 'loyalty-comunication/black-list',
+    component: LoyaltyBlackListComponent,
   },
   {
     path: 'loyalty-comunication/audiencias-whatsapp/add-from-crm',
