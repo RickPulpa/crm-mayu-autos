@@ -160,7 +160,7 @@ export class NpsAddComponent implements OnInit {
         maxlength: 9,
         type: 1,
         options: []
-      },
+      },/*
       {
         name: 'Concesionario',
         required: true,
@@ -205,7 +205,7 @@ export class NpsAddComponent implements OnInit {
             id: '8'
           },
         ]
-      },
+      }, */
     ]
 
 
@@ -788,6 +788,22 @@ export class NpsAddComponent implements OnInit {
     });
   }
 
+
+  moverPreguntaPersonalArriba(index: number) {
+    if (index > 3) { // Ensures elements are not moved before the 4th position
+        const pregunta = this.preguntas_genericas[index];
+        this.preguntas_genericas.splice(index, 1);
+        this.preguntas_genericas.splice(index - 1, 0, pregunta);
+    }
+}
+
+moverPreguntaPersonalAbajo(index: number) {
+    if (index >= 3 && index < this.preguntas_genericas.length - 1) { // Ensures elements are not moved beyond the last position
+        const pregunta = this.preguntas_genericas[index];
+        this.preguntas_genericas.splice(index, 1);
+        this.preguntas_genericas.splice(index + 1, 0, pregunta);
+    }
+}
 
 
   moverPreguntaArriba(index: number) {

@@ -93,13 +93,14 @@ export class LoyaltyBlackListComponent implements OnInit {
         confirmButtonText: 'Sí, eliminar',
         cancelButtonText: 'Cancelar'
       }).then(async (result) => {
+
         if (result.isConfirmed) {
 
-          
-  
           const response = await this.BlackListService.eliminar_persons_seleccionados(this.selectedPersons);
   
           if (response.success) {
+
+            this.selectedPersons = [];
   
             Swal.fire(
               'Eliminados!',
@@ -170,76 +171,85 @@ export class LoyaltyBlackListComponent implements OnInit {
 
 
 
-   openFormModal() {
+  openFormModal() {
     Swal.fire({
       title: 'Agregar Persona',
-      html:
-        `<input type="text" id="correo" class="swal2-input" placeholder="Correo electrónico">
-         <input type="text" id="celular" class="swal2-input" placeholder="Celular">`,
+      html: `
+        <input type="text" id="correo" class="swal2-input swal2-custom-input" placeholder="Correo electrónico">
+        <input type="text" id="celular" class="swal2-input swal2-custom-input" placeholder="Celular">
+        <textarea type="text" id="razon" class="swal2-input swal2-custom-input" placeholder="Razón de bloqueo de persona..."></textarea>
+      `,
       showCancelButton: true,
+      customClass: {
+        popup: 'swal2-custom-width' // Aplica la clase personalizada al modal
+      },
       confirmButtonText: 'Agregar',
       preConfirm: () => {
         const correo = (Swal.getPopup().querySelector('#correo') as HTMLInputElement).value;
         const celular = (Swal.getPopup().querySelector('#celular') as HTMLInputElement).value;
+        const razon = (Swal.getPopup().querySelector('#razon') as HTMLInputElement).value;
 
-        if (correo || celular) {
-
-          if(correo){
-            if(!this.validarCorreo(correo)){
-              Swal.showValidationMessage(`Por favor ingrese un correo válido`);
-            }
-          }
-
-          if(celular){
-            if(!this.validarCelular(celular)){
-              Swal.showValidationMessage(`Por favor ingrese un celular válido`);
-            }
-          }
-
-        } else {
-          Swal.showValidationMessage(`Por favor ingrese al menos un valor campos`);
+        if (!correo && !celular) {
+          Swal.showValidationMessage('Por favor ingrese al menos un valor campos');
+          return null;
         }
-
-        return { correo, celular };
-
+  
+        if (correo && !this.validarCorreo(correo)) {
+          Swal.showValidationMessage('Por favor ingrese un correo válido');
+          return null;
+        }
+  
+        if (celular && !this.validarCelular(celular)) {
+          Swal.showValidationMessage('Por favor ingrese un celular válido');
+          return null;
+        }
+  
+        return { correo, celular, razon };
       }
-    }).then((result) => {
-
+    }).then(async (result) => {
       if (result.isConfirmed) {
-
         const newPerson = {
           correo_electronico: result.value.correo,
           celular: result.value.celular,
+          razon: result.value.razon,
+
         };
-
-        var creado = this.crear_black_person(newPerson);
-
-        if (creado) {
   
+        const res = await this.crear_black_person(newPerson);
+  
+        if (res.success) {
+
+
+          if(res.title == "Correcto"){
+            this.load_persons();
+            Swal.fire(
+              res.title,
+              res.message,
+              'success'
+            );
+          } else {
+            Swal.fire(
+              res.title,
+              res.message,
+              'info'
+            );
+          }
+        } else {
           Swal.fire(
-            'Agregado',
-            'Se agregó nuevo registro',
-            'success'
+            'Error',
+            'No se pudo agregar a la persona a la lista negra.',
+            'error'
           );
-
-
         }
-
       }
-
     });
   }
-
-  async crear_black_person (newPerson){
+  
+  async crear_black_person(newPerson) {
     const res = await this.BlackListService.new_persons_person_black_list(newPerson);
-    if (res.success) {
-      this.load_persons();
-
-      return true;
-    } else {
-      return false;
-    }
+    return res;
   }
+  
 
   async openDeleteConfirmationModal(id: string) {
     Swal.fire({

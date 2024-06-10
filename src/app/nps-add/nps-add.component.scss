@@ -106,3 +106,8 @@ table.table {
         transform: scale(0.95);
     }
 }
+
+.pregunta_personal .flechas {
+    display: flex;
+    align-items: center;
+}

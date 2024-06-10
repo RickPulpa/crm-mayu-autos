@@ -140,6 +140,7 @@
                                 </th>
                                 <th class="text-center" scope="col">Correo</th>
                                 <th class="text-center" scope="col">Celular</th>
+                                <th class="text-center" scope="col">Razón</th>
                                 <th class="text-center" scope="col">Acciones</th>
                             </tr>
                         </thead>
@@ -150,6 +151,8 @@
                                 </td>
                                 <td>{{c.correo_electronico}}</td>
                                 <td class="text-center">{{c.celular}}</td>
+                                <td class="text-center">{{c.razon}}</td>
+
                                 <td class="text-center">
                                     <div>
                                         <p (click)="openDeleteConfirmationModal(c.id)" style="color:red; font-weight: bold;">
