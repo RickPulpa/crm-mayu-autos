@@ -98,12 +98,14 @@
                                 <div class="row">
                                     <label class="col-sm-3 col-form-label">Dato personal Nº {{i+1}}</label>
 
+                                    <!-- 
                                     <div class="col-sm-9" *ngIf="[0,1,2].includes(i)">
                                         <input disabled class="form-control digits" type="text"
                                             [(ngModel)]="preguntas_genericas[i].name">
                                     </div>
+                                    -->
 
-                                    <div class="col-sm-9" *ngIf="i >= 3">
+                                    <div class="col-sm-9" >
 
 
                                         <div class="row">
@@ -123,8 +125,8 @@
                                             </div>
 
                                             <div class="col-3 text-end pregunta_personal flechas d-flex justify-content-end">
-                                                <button class="col-6 btn btn-success me-1" style="padding: 0px;"  (click)="moverPreguntaPersonalArriba(i)" [disabled]="i <= 3">⬆</button>
-                                                <button class="col-6 btn btn-success" style="padding: 0px;"  (click)="moverPreguntaPersonalAbajo(i)" [disabled]="i >= preguntas_genericas.length - 1">⬇</button>
+                                                <button class="col-6 btn btn-success me-1" style="padding: 0px;"  (click)="moverPreguntaPersonalArriba(i)" [disabled]="i === 0">⬆</button>
+                                                <button class="col-6 btn btn-success" style="padding: 0px;"  (click)="moverPreguntaPersonalAbajo(i)" [disabled]="i === preguntas.length - 1">⬇</button>
                                             </div>
 
                                             

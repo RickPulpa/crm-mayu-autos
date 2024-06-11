@@ -790,7 +790,7 @@ export class NpsAddComponent implements OnInit {
 
 
   moverPreguntaPersonalArriba(index: number) {
-    if (index > 3) { // Ensures elements are not moved before the 4th position
+    if (index > 0) {
         const pregunta = this.preguntas_genericas[index];
         this.preguntas_genericas.splice(index, 1);
         this.preguntas_genericas.splice(index - 1, 0, pregunta);
@@ -798,11 +798,12 @@ export class NpsAddComponent implements OnInit {
 }
 
 moverPreguntaPersonalAbajo(index: number) {
-    if (index >= 3 && index < this.preguntas_genericas.length - 1) { // Ensures elements are not moved beyond the last position
+  if (index < this.preguntas_genericas.length - 1) {
+
         const pregunta = this.preguntas_genericas[index];
         this.preguntas_genericas.splice(index, 1);
         this.preguntas_genericas.splice(index + 1, 0, pregunta);
-    }
+  }
 }
 
 
