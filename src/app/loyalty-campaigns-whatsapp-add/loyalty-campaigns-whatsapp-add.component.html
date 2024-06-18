@@ -68,28 +68,9 @@
                                                     class="js-example-basic-multiple">
                                                 </ng-select>
                                             </div>
+
+
                                             <div class="form-group" *ngIf="merges[i].type == 2">
-                                                <div class="row">
-                                                    <div class="form-group"><label for="">Acciones del campo </label>
-                                                        <ng-select bindValue="id" bindLabel="name"
-                                                            (change)="pre_validate_merges()"
-                                                            [(ngModel)]="merges[i].subtype"
-                                                            [items]="typeOfDiscriminacion"
-                                                            class="js-example-basic-multiple">
-                                                        </ng-select>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="form-group">
-                                                        <small *ngIf="merges[i].subtype == 1">(Ingrese la url o texto
-                                                            que
-                                                            quiera que aparezca)</small>
-                                                        <small *ngIf="merges[i].subtype == 2">(Marque la casilla si
-                                                            quiere
-                                                            que se muestre la opción en el modelo
-                                                            correspondiente)</small>
-                                                    </div>
-                                                </div>
                                                 <div class="row" *ngFor="let model of list_of_models; let j = index">
                                                     <div class="form-group row">
                                                         <label class="col-12 col-md-12"
@@ -99,24 +80,12 @@
                                                             <input *ngIf="merges[i].subtype == 1" class="form-control"
                                                                 type="text" [(ngModel)]="merges[i].items[j].contenido"
                                                                 (ngModelChange)="pre_validate_merges()" placeholder="">
-
-                                                            <div class="form-group" *ngIf="merges[i].subtype == 2">
-                                                                <label class="col-form-label m-r-10">¿Se debe
-                                                                    mostrar?</label>
-                                                                <div class="media-body icon-state">
-                                                                    <label class="switch">
-                                                                        <input [(ngModel)]="merges[i].items[j].show"
-                                                                            type="checkbox"><span
-                                                                            class="switch-state"></span>
-                                                                    </label>
-                                                                </div>
-                                                            </div>
                                                         </div>
                                                     </div>
-
-
                                                 </div>
                                             </div>
+
+
                                         </div>
                                     </div>
 

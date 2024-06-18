@@ -1,0 +1,18 @@
+.campo_merge {
+    border: 2px solid red;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-radius: 25px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: rgba(255, 0, 0, 0.1);
+
+    ng-select{
+        background-color: white !important;
+    }
+
+    &.active {
+        border: 2px solid green;
+        background-color: rgba(0, 255, 0, 0.1);
+    }
+}

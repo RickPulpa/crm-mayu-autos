@@ -256,6 +256,9 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
           case '#MERGE_nombres':
             this.merges[i].type = 1
             break;
+          case '#MERGE_modelo':
+            this.merges[i].type = 2
+            break;
           case '#MERGE_encuesta_id':
             this.merges[i].type = 4
             break;
@@ -398,7 +401,11 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
         if (this.merges[i].subtype == 1) {
           let validate__tmp = true
           for (let j = 0; j < this.merges[i].items.length; j++) {
+
+            this.merges[i].items[j].contenido = this.merges[i].items[j].nombre.modelo;
+
             const contenido = this.merges[i].items[j].contenido
+
             if (!contenido) {
               if (mostrarAlerta) {
                 Swal.fire(`Error en merge : ${this.merges[i].name}`, '', 'error')
@@ -431,8 +438,11 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
         // TOKEN
         this.merges[i].validate = true
       } else if (this.merges[i].type == 4) {
+
+        console.log("hola");
         // ENCUESTA
         let validate__tmp = true
+
         if (this.campaign.type != 3) {
           validate__tmp = false
           if (mostrarAlerta) {
@@ -440,6 +450,9 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
             return false
           }
         }
+
+        console.log("Pasó el punto 1");
+
 
         if (!this.campaign.encuesta_id) {
           validate__tmp = false
@@ -449,7 +462,7 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
           }
         }
 
-        this.merges[i].validate = validate__tmp
+        this.merges[i].validate = true
       } else {
         // El resto
         this.merges[i].validate = true
