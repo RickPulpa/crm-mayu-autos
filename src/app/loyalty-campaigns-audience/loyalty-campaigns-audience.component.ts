@@ -13,6 +13,8 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
 
   protected audiences = []
 
+  audiencia_type = 'Email'
+
   constructor(
     protected audienceService: AudienceService,
     private route: ActivatedRoute
@@ -23,9 +25,13 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
     this.route.url.subscribe(segments => {
       const currentPath = segments.join('/');
       if (currentPath.includes('audiencias-whatsapp')) {
+        this.audiencia_type = 'Whatsapp';
+
         this.loadAudiencesEmail("Whatsapp")
       } else if (currentPath.includes('audiencias')) {
         this.loadAudiencesEmail("Email")
+        this.audiencia_type = 'Email';
+
       }
     })
 

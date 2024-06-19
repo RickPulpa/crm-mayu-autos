@@ -48,6 +48,8 @@
                                     <th class="text-center">Cantidad de personas</th>
                                     <th class="text-center">Tipo de audiencia</th>
                                     <th class="text-center">Fecha de creación</th>
+                                    <th class="text-center">Ver Audiencia</th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -56,6 +58,12 @@
                                     <td class="text-center">{{audience.cantidad}}</td>
                                     <td class="text-center">{{audience.type_audience}}</td>
                                     <td class="text-center">{{audience.created_time}}</td>
+                                    <td>
+                                        <a  target="_blank"
+                                            href="https://honda4w-ci.mayu.digital/Audience/generar_excel_audiencia/{{audience.id}}/{{audiencia_type}}"><i
+                                            class="fa fa-file-excel-o text-green"></i>
+                                        </a>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
