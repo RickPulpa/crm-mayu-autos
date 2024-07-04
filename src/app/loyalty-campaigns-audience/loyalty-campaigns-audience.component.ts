@@ -22,12 +22,18 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
 
   async ngOnInit() {
 
+    this.audiencia_type = 'Email';
+
     this.route.url.subscribe(segments => {
       const currentPath = segments.join('/');
       if (currentPath.includes('audiencias-whatsapp')) {
         this.audiencia_type = 'Whatsapp';
 
         this.loadAudiencesEmail("Whatsapp")
+      } else if (currentPath.includes('sms')) {
+        this.loadAudiencesEmail("SMS")
+        this.audiencia_type = 'SMS';
+
       } else if (currentPath.includes('audiencias')) {
         this.loadAudiencesEmail("Email")
         this.audiencia_type = 'Email';

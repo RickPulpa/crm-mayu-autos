@@ -138,6 +138,8 @@ import { CampaignWhatsappComponent } from './campaign-whatsapp/campaign-whatsapp
 import { CampaignWhatsappAddComponent } from './campaign-whatsapp-add/campaign-whatsapp-add.component';
 import { LoyaltyBlackListComponent } from './loyalty-black-list/loyalty-black-list.component';
 import { ImportBlackListComponent } from './import-black-list/import-black-list.component';
+import { LoyaltyCampaignsSmsComponent } from './loyalty-campaigns-sms/loyalty-campaigns-sms.component';
+import { LoyaltyCampaignsSmsAddComponent } from './loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -229,7 +231,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     CampaignWhatsappComponent,
     CampaignWhatsappAddComponent,
     LoyaltyBlackListComponent,
-    ImportBlackListComponent
+    ImportBlackListComponent,
+    LoyaltyCampaignsSmsComponent,
+    LoyaltyCampaignsSmsAddComponent
   ],
   imports: [
     BrowserModule,

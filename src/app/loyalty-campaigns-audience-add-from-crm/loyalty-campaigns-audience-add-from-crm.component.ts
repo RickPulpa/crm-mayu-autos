@@ -127,7 +127,12 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         this.titulo = 'Generar audiencia por Whatsapp'
         this.audiencia_type = 'Whatsapp'
 
-      } else {
+      } if (currentPath.includes('audiencias-sms')) {
+
+        this.titulo = 'Generar audiencia por SMS'
+        this.audiencia_type = 'SMS'
+
+      }  else {
 
         this.titulo = 'Generar audiencia por CRM'
         this.audiencia_type = 'Email'
@@ -162,6 +167,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
     let res;
 
+
     if(this.filtros.politica){
       this.filtros.politica = ["on", "si", "true"];
     } 
@@ -170,16 +176,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       this.filtros.datos = ["on", "si", "true"];
     } 
 
-
-    if (this.audiencia_type == 'Email') {
-       res = <any>await this.leadService.make_filter_for_audience(this.filtros)
-
-   }
-
-   if (this.audiencia_type == 'Whatsapp') {
-     res = <any>await this.leadService.make_filter_for_audience(this.filtros)
-   }
-
+    res = <any>await this.leadService.make_filter_for_audience(this.filtros)
 
 
     Swal.close()
@@ -255,14 +252,14 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
     let res: any; // Declarar res fuera de los bloques if
 
-    if (this.audiencia_type == 'Email') {
-       res = <any>await this.audienceService.generateAudience(this.audiencia)
-    }
-
     if (this.audiencia_type == 'Whatsapp') {
        res = <any>await this.audienceService.generateAudienceWhatsapp(this.audiencia)
-    }
-
+    } else if (this.audiencia_type == 'SMS') {
+      res = <any>await this.audienceService.generateAudienceSMS(this.audiencia)
+   } else {
+      // EMAIL
+      res = <any>await this.audienceService.generateAudience(this.audiencia)
+    }  
 
 
     if (res && res.success) {

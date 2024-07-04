@@ -108,6 +108,20 @@ export class AudienceService {
         return response
     }
 
+    async generateAudienceSMS(audience) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('audience', JSON.stringify(audience))
+
+        console.log('audience', audience)
+
+
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_audience_SMS`, data));
+
+        return response
+    }
+
+
     async generate_and_uploadAudienceFromExcel(audience) {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
@@ -121,6 +135,14 @@ export class AudienceService {
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
         data.append('audiencia', JSON.stringify(audience))
         const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_and_uploadAudienceWhatsappFromExcel`, data));
+        return response
+    }
+
+    async generate_and_uploadAudienceFromExcelSMS(audience) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('audiencia', JSON.stringify(audience))
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_and_uploadAudienceSMSFromExcel`, data));
         return response
     }
 

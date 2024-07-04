@@ -153,12 +153,22 @@
                         </div>
                     </div>
 
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <div class="col-form-label">Solo documentos válidos</div>
+                            <ng-select [items]="default_values.doc" class="js-example-basic-multiple"
+                                bindValue="id" bindLabel="name" [(ngModel)]="filtros.doc"
+                                [multiple]="true">
+                            </ng-select>
+                        </div>
+                    </div>
 
 
 
                     <div class="col-12">
                         <h5><u>Filtros UTMS</u></h5>
                     </div>
+
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <div class="col-form-label">UTM Source</div>
@@ -192,8 +202,27 @@
                         </div>
                     </div>
 
+
                     <div class="col-12">
                         <h5><u>Filtros adicionales</u></h5>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="media">
+                                    <label class="col-form-label m-r-10">Quitar Leads de RMKT de este mes</label>
+                                    <div class="media-body text-end icon-state">
+                                        <label class="switch">
+                                            <input [value]="default_values.rmkt"
+                                                [(ngModel)]="filtros.rmkt" type="checkbox"><span
+                                                class="switch-state"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <div class="media">
@@ -211,6 +240,7 @@
                         </div>
 
                         <!-- Ternminos y condiciones -->
+
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <div class="media">

@@ -78,6 +78,10 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
         this.audiencia_type = 'Whatsapp'
   
+      } else if (currentPath.includes('sms')) {
+
+        this.audiencia_type = 'SMS';
+
       } else if (currentPath.includes('audiencias')) {
   
         this.audiencia_type = 'Email'
@@ -168,6 +172,9 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
        res = <any>await this.audienceService.generate_and_uploadAudienceFromExcelWhatsapp(to_add)
     }
 
+    if (this.audiencia_type == 'SMS') {
+       res = <any>await this.audienceService.generate_and_uploadAudienceFromExcelSMS(to_add)
+    }
 
     if (res.success) {
       console.log(res)
@@ -187,6 +194,10 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
       
       if(this.audiencia_type == 'Whatsapp'){
         this.router.navigate(['loyalty-comunication/audiencias-whatsapp']);
+      }
+
+      if(this.audiencia_type == 'SMS'){
+        this.router.navigate(['loyalty-comunication/audiencias-sms']);
       }
 
     } else {

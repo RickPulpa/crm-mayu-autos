@@ -42,8 +42,10 @@ import { LoyaltyCampaignsConfigPlantillasWhatsappComponent } from 'src/app/loyal
 import { LoyaltyBlackListComponent } from 'src/app/loyalty-black-list/loyalty-black-list.component';
 import { ImportBlackListComponent } from 'src/app/import-black-list/import-black-list.component';
 
-import { CampaignWhatsappComponent } from 'src/app/campaign-whatsapp/campaign-whatsapp.component';
-import { CampaignWhatsappAddComponent } from 'src/app/campaign-whatsapp-add/campaign-whatsapp-add.component';
+
+import { LoyaltyCampaignsSmsComponent } from 'src/app/loyalty-campaigns-sms/loyalty-campaigns-sms.component';
+import { LoyaltyCampaignsSmsAddComponent } from 'src/app/loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
+
 
 export const content: Routes = [
   // {
@@ -156,11 +158,6 @@ export const content: Routes = [
     path: 'loyalty-comunication/campaigns/add',
     component: LoyaltyCampaignsAddComponent
   },
-
-  {
-    path : 'loyalty-comunication/campaigns-whatsapp/add',
-    component: CampaignWhatsappAddComponent
-  },
   {
     path: 'loyalty-comunication/campaigns/detail/:campaign_id',
     component: LoyaltyCampaignsDetailComponent
@@ -182,6 +179,10 @@ export const content: Routes = [
     component: LoyaltyCampaignsAudienceComponent
   },
   {
+    path: 'loyalty-comunication/audiencias-sms',
+    component: LoyaltyCampaignsAudienceComponent
+  },
+  {
     path: 'loyalty-comunication/audiencias-whatsapp',
     component: LoyaltyCampaignsAudienceComponent
   },
@@ -192,6 +193,15 @@ export const content: Routes = [
   {
     path: 'loyalty-comunication/black-list',
     component: LoyaltyBlackListComponent,
+  },
+  {
+    path: 'loyalty-comunication/audiencias-sms/add-from-crm',
+    component: LoyaltyCampaignsAudienceAddFromCrmComponent
+  },
+
+  {
+    path: 'loyalty-comunication/audiencias-sms/add-from-excel',
+    component: LoyaltyCampaignsAudienceAddFromExcelComponent
   },
   {
     path: 'loyalty-comunication/audiencias-whatsapp/add-from-crm',
@@ -229,7 +239,14 @@ export const content: Routes = [
     path: 'loyalty-comunication/campaigns/from-whatsapp',
     component: LoyaltyCampaignsWhatsappComponent
   },
-
+  {
+    path: 'loyalty-comunication/campaigns/from-sms/add',
+    component: LoyaltyCampaignsSmsAddComponent
+  },
+  {
+    path: 'loyalty-comunication/campaigns/from-sms',
+    component: LoyaltyCampaignsSmsComponent
+  },
   {
     path: 'loyalty-comunication/campaigns/config/reportes',
     component: LoyaltyCampaignsConfigReportesComponent

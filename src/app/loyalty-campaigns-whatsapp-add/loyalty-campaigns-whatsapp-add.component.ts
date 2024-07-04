@@ -259,6 +259,9 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
           case '#MERGE_modelo':
             this.merges[i].type = 2
             break;
+          case '#MERGE_id_encuesta':
+            this.merges[i].type = 4
+            break;
           case '#MERGE_encuesta_id':
             this.merges[i].type = 4
             break;
