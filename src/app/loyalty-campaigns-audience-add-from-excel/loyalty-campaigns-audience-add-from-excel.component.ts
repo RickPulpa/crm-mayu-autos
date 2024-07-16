@@ -55,7 +55,10 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
       name: '',
       type: ''
     }
-    this.audienciaType = [
+
+    this.audienciaType = [];
+    
+    /* this.audienciaType = [
       'Remarketing',
       'Recompra',
       'Encuesta - Cotizaciones',
@@ -65,8 +68,7 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
       'Encuesta - Planning',
       'Invitaciones',
       'Encuesta - Regalo',
-
-    ]
+    ] */
   }
 
   ngOnInit(): void {
@@ -91,7 +93,13 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
     })
 
+    this.traer_tipos_audiencia();
 
+  }
+
+  async traer_tipos_audiencia(){
+    const audiencia_res = <any>await this.audienceService.get_all_audiences_type();
+    this.audienciaType = audiencia_res.audiences;
   }
 
   replaceFile() {
@@ -158,7 +166,12 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
   }
 
+
+
   async generarAudiencia() {
+
+
+
     const to_add = {
       'data': this.rows,
       'audiencia': this.audiencia
