@@ -63,7 +63,9 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
       'Referidos',
       'Bienvenida',
       'Encuesta - Planning',
-      'Invitaciones'
+      'Invitaciones',
+      'Encuesta - Regalo',
+
     ]
   }
 
