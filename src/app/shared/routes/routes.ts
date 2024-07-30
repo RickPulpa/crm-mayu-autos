@@ -45,6 +45,7 @@ import { ImportBlackListComponent } from 'src/app/import-black-list/import-black
 
 import { LoyaltyCampaignsSmsComponent } from 'src/app/loyalty-campaigns-sms/loyalty-campaigns-sms.component';
 import { LoyaltyCampaignsSmsAddComponent } from 'src/app/loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
+import { ReporteConsumoComponent } from 'src/app/reporte-consumo/reporte-consumo.component';
 
 
 export const content: Routes = [
@@ -55,6 +56,10 @@ export const content: Routes = [
   {
     path: '',
     component: ReportesComponent,
+  },
+  {
+    path: 'reporte_consumo',
+    component: ReporteConsumoComponent,
   },
   {
     path: 'dashboard',

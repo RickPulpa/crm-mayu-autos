@@ -19,7 +19,16 @@ export class CampaignService {
         return response
       }
 
-    async campaign_service_saldo() {
+      async campaign_service_saldo_email() {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_saldo_email`, data))
+        return response
+    }
+
+
+    async campaign_service_saldo_whatsapp() {
 
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)

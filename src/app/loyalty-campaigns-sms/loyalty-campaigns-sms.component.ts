@@ -78,7 +78,7 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
 
     const res = <any>await this.campaignService.campaign_service_init_general();
 
-    const response_saldo = <any>await this.campaignService.campaign_service_saldo();
+    const response_saldo = <any>await this.campaignService.campaign_service_saldo_whatsapp();
     if (response_saldo.success) {
       this.saldo = response_saldo.saldo;
     }

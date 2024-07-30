@@ -115,6 +115,8 @@ async load_values() {
 
 }
 
+costo_total = 0;
+
 async load_campaigns() {
   Swal.showLoading()
 
@@ -125,6 +127,7 @@ async load_campaigns() {
 
     console.log(this.campaigns);
 
+    this.costo_total = res.costo_total;
 
     this.detallado_campaign = {
       remarketing: res.detallado_leads.remarketing  ? res.detallado_leads.remarketing  : 0 ,
@@ -138,6 +141,6 @@ async load_campaigns() {
   }
   Swal.close()
 
-  }
+}
 
 }

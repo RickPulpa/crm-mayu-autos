@@ -140,6 +140,7 @@ import { LoyaltyBlackListComponent } from './loyalty-black-list/loyalty-black-li
 import { ImportBlackListComponent } from './import-black-list/import-black-list.component';
 import { LoyaltyCampaignsSmsComponent } from './loyalty-campaigns-sms/loyalty-campaigns-sms.component';
 import { LoyaltyCampaignsSmsAddComponent } from './loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
+import { ReporteConsumoComponent } from './reporte-consumo/reporte-consumo.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -233,7 +234,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     LoyaltyBlackListComponent,
     ImportBlackListComponent,
     LoyaltyCampaignsSmsComponent,
-    LoyaltyCampaignsSmsAddComponent
+    LoyaltyCampaignsSmsAddComponent,
+    ReporteConsumoComponent
   ],
   imports: [
     BrowserModule,
