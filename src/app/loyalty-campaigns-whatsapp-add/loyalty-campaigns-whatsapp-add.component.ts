@@ -17,6 +17,7 @@ import Swal from 'sweetalert2'
 })
 export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
 
+  prueba: boolean = false; 
 
   campaign = {
     audience_id: null,
@@ -25,8 +26,11 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
     asunto: '',
     type: 0,
     encuesta_id: null,
-    fecha_lanzamiento: null
+    fecha_lanzamiento: null,
+    prueba: 0
   }
+
+  
 
   type_of_envio = [
     {
@@ -362,6 +366,17 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
     }
   }
 
+  onPruebaChange(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+
+    if (inputElement) {
+      this.campaign.prueba = 1;
+    } else {
+      this.campaign.prueba = 0;
+    }
+
+  }
+
   async mandar_campaign() {
     const res = <any>await this.campaignService.makeCampaignWhatsapp({
       campaign: this.campaign,
@@ -385,7 +400,8 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
       asunto: '',
       type: 0,
       encuesta_id: null,
-      fecha_lanzamiento: null
+      fecha_lanzamiento: null,
+      prueba: 0
     }
     this.merges = []
     this.person_selected = null

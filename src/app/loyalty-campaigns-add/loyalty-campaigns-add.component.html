@@ -62,6 +62,21 @@
                             </div>
                         </div>
 
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="media">
+                                    <label class="col-form-label m-r-10"> Campaña de Prueba </label>
+                                    <div class="media-body text-end icon-state">
+                                        <label class="switch">
+                                            <input [(ngModel)]="prueba" (change)="onPruebaChange($event)" type="checkbox"><span class="switch-state"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+
                         <div class="form-group">
                             <label for="">Plantilla</label>
                             <div class="buttons">

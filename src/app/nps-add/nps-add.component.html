@@ -224,10 +224,33 @@
                                 </div>
 
                                 <!-- Input y botones para opciones si el tipo es 4 -->
+
+                                
+                                <div  class="row m-t-20" *ngIf="preguntas[i].tipo === 4" >
+                                    <label class="col-sm-12 col-form-label">Generar varias Opciones</label>
+                                    <p id="description">
+                                        Introduce las opciones en el área de texto. Puedes separar cada opción usando comas, saltos de línea o barras verticales (|).
+                                    </p>
+                                    <div class="col-sm-12">
+                              
+                                        <textarea 
+                                        class="form-control" 
+                                        [(ngModel)]="inputText" 
+                                        (paste)="onPaste($event)"
+                                         rows="10" cols="20" style="height: 127px;"
+                                         placeholder="Por favor, separa las opciones utilizando comas (,), saltos de línea o el símbolo de barra vertical (|)."
+                                          ></textarea>
+                                        <button  class="mt-2 btn btn-primary" (click)="generateArray(i, preguntas[i].uniqid)">Generar</button>    
+                                    </div>
+                                </div>
+                             
+
                                 <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4">
                                     <label class="col-sm-12 col-form-label">Opciones</label>
                                     <div class="col-sm-12">
                                         <div class="row">
+
+                                          
                                             <div class="col-sm-6">
                                                 <div class="row">
                                                     <div class="col-sm-7">
@@ -241,11 +264,16 @@
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            
+
                                             <div class="col-sm-6">
                                                 <div class="row">
                                                     <div class="col-12 col-sm-6">
                                                         <label for="">Elija el tipo de selección</label>
                                                     </div>
+
+                                                    
                                                     <div class="col-12 col-sm-6"><ng-select [items]="tipo_de_opciones"
                                                             class="js-example-basic-multiple" placeholder="Seleccione"
                                                             bindLabel="name" bindValue="id"
@@ -289,6 +317,9 @@
                             </div>
                         </div>
                     </div>
+                    
+
+
                     <div class="col-12 botones">
                         <button class="btn btn-primary" (click)="agregarPregunta()">Agregar
                             Pregunta +</button>

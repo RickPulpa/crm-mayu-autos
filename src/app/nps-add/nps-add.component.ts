@@ -559,8 +559,6 @@ export class NpsAddComponent implements OnInit {
       this.preguntas[index].nuevaOpcion = ''; // Limpiar el campo después de agregar la opción
     }
 
-
-
   }
 
   eliminarOpcion(preguntaIndex: number, opcionIndex: number, optionID): void {
@@ -824,4 +822,46 @@ moverPreguntaPersonalAbajo(index: number) {
 
     }
   }
+
+  inputText: string = '';
+  generatedArray: string[] = [];
+
+  onPaste(event: ClipboardEvent) {
+    const clipboardData = event.clipboardData;
+    if (clipboardData) {
+      const pastedText = clipboardData.getData('text');
+      this.inputText = pastedText;
+
+    }
+  }
+
+  generateArray(currentIndex, currentUniqueId) {
+    if (this.inputText) {
+      this.generatedArray = this.inputText.split(/[\n,|]+/).map(item => item.trim());
+
+      console.log(this.generatedArray);
+        this.generatedArray.forEach(opcion => {
+          this.agregarOpcion_array(currentIndex, currentUniqueId, opcion);
+        });
+
+        this.inputText = '';
+
+      }
+  }
+
+  agregarOpcion_array(index: number, pregunta_uniqid, opcion): void {
+    const nuevaOpcion = opcion;
+    if (nuevaOpcion !== '') {
+      this.preguntas[index].opciones.push({
+        name: nuevaOpcion,
+        pregunta_index: index,
+        pregunta_uniqid: pregunta_uniqid,
+        id: uniqid(),
+        has_subpregunta: false
+      });
+    }
+
+  }
+  
+
 }

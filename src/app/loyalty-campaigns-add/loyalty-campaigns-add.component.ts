@@ -18,6 +18,8 @@ import Swal from 'sweetalert2'
 })
 export class LoyaltyCampaignsAddComponent implements OnInit {
 
+  prueba: boolean = false; 
+
   campaign = {
     audience_id: null,
     name: null,
@@ -26,8 +28,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     type: 0,
     encuesta_id: null,
     fecha_lanzamiento: null,
-    fecha_fin: null
-
+    fecha_fin: null,
+    prueba: 0
   }
 
   type_of_envio = [
@@ -370,6 +372,18 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     }
   }
 
+  onPruebaChange(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+
+    if (inputElement) {
+      this.campaign.prueba = 1;
+    } else {
+      this.campaign.prueba = 0;
+    }
+    
+  }
+
+
   async mandar_campaign() {
     const res = <any>await this.campaignService.makeCampaign({
       campaign: this.campaign,
@@ -394,7 +408,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       type: 0,
       encuesta_id: null,
       fecha_lanzamiento: null,
-      fecha_fin: null
+      fecha_fin: null,
+      prueba: 0
     }
     this.merges = []
     this.person_selected = null
