@@ -826,15 +826,6 @@ moverPreguntaPersonalAbajo(index: number) {
   inputText: string = '';
   generatedArray: string[] = [];
 
-  onPaste(event: ClipboardEvent) {
-    const clipboardData = event.clipboardData;
-    if (clipboardData) {
-      const pastedText = clipboardData.getData('text');
-      this.inputText = pastedText;
-
-    }
-  }
-
   generateArray(currentIndex, currentUniqueId) {
     if (this.inputText) {
       this.generatedArray = this.inputText.split(/[\n,|]+/).map(item => item.trim());
