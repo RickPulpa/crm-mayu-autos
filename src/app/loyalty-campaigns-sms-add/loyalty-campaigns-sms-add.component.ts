@@ -15,7 +15,7 @@ import Swal from 'sweetalert2'
   styleUrls: ['./loyalty-campaigns-sms-add.component.scss']
 })
 export class LoyaltyCampaignsSmsAddComponent implements OnInit {
-
+  prueba: boolean = false; 
 
   campaign = {
     audience_id: null,
@@ -24,8 +24,11 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     asunto: '',
     type: 0,
     encuesta_id: null,
-    fecha_lanzamiento: null
+    fecha_lanzamiento: null,
+    prueba: 0
   }
+
+  
 
   type_of_envio = [
     {
@@ -135,40 +138,17 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   }
 
   async loadAudiences() {
-    const res = <any>await this.audienceService.get_all_audiences_whatsapp_disponibles()
+    const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles('SMS')
     if (res.success) {
       this.list_of_audiences = res.audiences
     }
   }
 
-  select_template() {
-    if (!this.campaign.audience_id) {
-      Swal.fire('Debes seleccionar la audiencia primero', '', 'warning')
-    } else {
-      const dialogRef = this.modalService.open(ModalSelectWhatsappTemplateComponent, {
-        size: 'xl'
-      })
 
-      dialogRef.result.then(
-        (data) => {
-          if (data.success) {
-            this.campaign.template = data.template
-            this.template_preview = data.template.html
 
-            this.generate_merges()
-            console.log(this.campaign)
-          }
-        },
-        (reason) => {
-          console.log('Modal cerrado con motivo:', reason)
-        }
-      )
-    }
 
-  }
-
-  async generate_merges() {
-    const merges = this.extractMergeVariables(this.campaign.template.html)
+  async generate_merges(html) {
+    const merges = this.extractMergeVariables(html)
     console.log('merges', merges)
     console.log('list_of_models :', this.list_of_models)
     this.merges = []
@@ -203,14 +183,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
         await this.loadTiposDeDiscriminacionMerge()
         this.preSetearValues()
       }
-
-
-      if (merges.length == 1) {
-        Swal.fire(`Se encontró ${merges.length} campo dinámico en la plantilla.`, '', 'info')
-      } else if (merges.length > 1) {
-        Swal.fire(`Se encontró ${merges.length} campos dinámicos en la plantilla.`, '', 'info')
-      }
-
 
     }
   }
@@ -258,6 +230,9 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
           case '#MERGE_modelo':
             this.merges[i].type = 2
             break;
+          case '#MERGE_id_encuesta':
+            this.merges[i].type = 4
+            break;
           case '#MERGE_encuesta_id':
             this.merges[i].type = 4
             break;
@@ -276,11 +251,10 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   }
 
   add_campaign() {
-    console.log(this.campaign)
-
-    const res = this.extractMergeVariables(this.campaign.template.html)
+    const res = this.extractMergeVariables(this.htmlContent)
     console.log('MERGES : ', res)
   }
+  
   extractMergeVariables(htmlContent: string): string[] {
     const mergeRegex = /#MERGE_\w+/g;
     const matches = htmlContent.match(mergeRegex);
@@ -288,11 +262,14 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   }
 
   async get_audience(audiencia) {
+
     if (audiencia.id) {
-      const res = <any>await this.audienceService.get_opciones_por_audiencia_whatsapp(audiencia.id)
+      const res = <any>await this.audienceService.get_opciones_por_audiencia_sms(audiencia.id)
       if (res.success) {
-        this.campaign.template = null
+        this.htmlContent = "";
         this.merges = []
+        this.mergeVariables =[]
+
         this.list_of_models = res.res
         this.test_audience = res.persons
 
@@ -358,8 +335,21 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     }
   }
 
+  onPruebaChange(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+
+    if (inputElement) {
+      this.campaign.prueba = 1;
+    } else {
+      this.campaign.prueba = 0;
+    }
+
+  }
+
   async mandar_campaign() {
-    const res = <any>await this.campaignService.makeCampaignWhatsapp({
+
+    this.campaign.template = this.htmlContent;
+    const res = <any>await this.campaignService.makeCampaignSMS({
       campaign: this.campaign,
       merges: this.merges
     })
@@ -367,7 +357,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     if (res.success) {
       Swal.fire(res.message, '', 'success')
       this.resetFields()
-      this.router.navigate(['loyalty-comunication/campaigns/from-whatsapp']);
+      this.router.navigate(['loyalty-comunication/campaigns/from-SMS']);
     } else {
       Swal.fire(res.message, '', 'error')
     }
@@ -381,7 +371,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       asunto: '',
       type: 0,
       encuesta_id: null,
-      fecha_lanzamiento: null
+      fecha_lanzamiento: null,
+      prueba: 0
     }
     this.merges = []
     this.person_selected = null
@@ -488,7 +479,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   }
 
   ver_preview() {
-    console.log(this.person_selected)
+
     if (this.person_selected !== null) {
       var person = {}
       for (let i = 0; i < this.test_audience.length; i++) {
@@ -523,7 +514,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
 
   changePreview(person) {
-    this.template_preview = this.campaign.template.html
+    this.template_preview = this.htmlContent;
 
     for (let i = 0; i < this.merges.length; i++) {
       switch (this.merges[i].type) {
@@ -612,6 +603,33 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
         }
       }
     }
+  }
+  highlightedText: string = '';
+  htmlContent: string | null = null;
+  mergeVariables: string[] = [];
+  is_loading = false;
+  characterCount: number = 0;
+  
+  handleInput(event: Event) {
+    const inputElement = event.target as HTMLTextAreaElement;
+    const sanitizedText = this.sanitizeText(inputElement.value);
+
+    // Actualiza el valor del textarea en tiempo real
+    if (sanitizedText !== inputElement.value) {
+      inputElement.value = sanitizedText;
+    }
+
+    this.htmlContent = sanitizedText;
+    this.characterCount = sanitizedText.length;
+    this.mergeVariables = this.extractMergeVariables(sanitizedText);
+    this.generate_merges(this.htmlContent);
+    
+    console.log(this.mergeVariables);
+  }
+
+  sanitizeText(text: string): string {
+    // Elimina tildes y reemplaza ñ por n
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[ñÑ]/g, '');
   }
 
 

@@ -27,6 +27,15 @@ export class AudienceService {
         return response
     }
 
+
+    async get_opciones_por_audiencia_sms(audience_id) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('audience_id', audience_id)
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_opciones_por_audiencia_sms`, data));
+        return response
+    }
+
     async get_all_audiences() {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
@@ -49,6 +58,8 @@ export class AudienceService {
     }
 
 
+
+
     async get_all_audiences_whatsapp_disponibles() {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
@@ -62,7 +73,7 @@ export class AudienceService {
         data.append('type', type)
 
         const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_audiences_disponibles_by_type`, data));
-        return response
+        return response;
     }
 
     async get_tipos_de_discriminacion_merge(campaign) {

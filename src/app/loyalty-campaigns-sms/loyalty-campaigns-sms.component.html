@@ -2,40 +2,52 @@
 
 <div class="row resumen-leads">
     <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        
         <div class="card o-hidden">
             <div class="bg-frio b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <!-- 
-                    <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'user'"></app-feather-icons>
-                    </div>
-                    -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0">Remarketing</span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                           from="0" duration="1">{{detallado_campaign.remarketing}}</h5>
-                        <!-- <i class="icon-bg" data-feather="user"></i> -->
+
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Remarketing</span>
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.remarketing)}}</h5>
+                            </div>
+                            <div class="col-6  estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.remarketing)}}</h5>
+                            </div>
+                        </div>
+                        
                     </div>
                 </div>
             </div>
         </div>
+
+        
     </div>
     <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
         <div class="card o-hidden">
             <div class="bg-tibio b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <!-- 
-                    <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'dollar-sign'"></app-feather-icons>
+
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Recompra</span>
+
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.recompra)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.recompra)}}</h5>
+                            </div>
+                        </div>
                     </div>
-                    -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0">Recompra</span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                            CountTo="" from="0" duration="1">{{detallado_campaign.recompra}}
-                            </h5>
-                        <!-- <i class="icon-bg" data-feather="dollar-sign"></i> -->
-                    </div>
+
+                
                 </div>
             </div>
         </div>
@@ -44,15 +56,22 @@
         <div class="card o-hidden">
             <div class="bg-caliente b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <!-- <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'users'"></app-feather-icons>
-                    </div> -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0">Referidos</span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                            CountTo="" from="0" duration="1">{{detallado_campaign.referido}}</h5>
-                       <!-- <i class="icon-bg" data-feather="users"></i> --> 
+
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Referidos</span>
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.referido)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.referido)}}</h5>
+                            </div>
+                        </div>
+                        
                     </div>
+
                 </div>
             </div>
         </div>
@@ -61,15 +80,22 @@
         <div class="card o-hidden">
             <div class="bg-pendiente b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <!-- <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'loader'"></app-feather-icons>
-                    </div> -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0">Encuesta</span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                            CountTo="" from="0" duration="1">{{detallado_campaign.encuesta}}</h5>
-                        <!-- <i class="icon-bg" data-feather="loader"></i> -->
+              
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Encuesta</span>
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.encuesta)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.encuesta)}}</h5>
+                            </div>
+                        </div>
                     </div>
+
+                   
                 </div>
             </div>
         </div>
@@ -78,18 +104,24 @@
         <div class="card o-hidden">
             <div class="bg-venta b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <!-- 
-                    <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'sun'"></app-feather-icons>
+                
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Bienvenida</span>
+
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.bienvenida)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.bienvenida)}}</h5>
+                            </div>
+                        </div>
+                        
                     </div>
-                    -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0">Bienvenida</span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                            CountTo="" from="0" duration="1">{{detallado_campaign.bienvenida}}
-                            </h5>
-                        <!-- <i class="icon-bg" data-feather="sun"></i> -->
-                    </div>
+
+                   
                 </div>
             </div>
         </div>
@@ -99,17 +131,21 @@
             <div class="bg-total b-r-4 card-body text-white">
                 <div class="media static-top-widget">
 
-                    <!-- 
-                    <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'star'"></app-feather-icons>
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">0tros</span>
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.otros)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.otros)}}</h5>
+                            </div>
+                        </div>
                     </div>
-                    -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0">0tros</span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                            CountTo="" from="0" duration="1">{{detallado_campaign.otros}}</h5>
-                        <!-- <i class="icon-bg" data-feather="star"></i> -->
-                    </div>
+
+                    
                 </div>
             </div>
         </div>
@@ -118,18 +154,22 @@
         <div class="card o-hidden">
             <div class="bg-reprogramado b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <!-- 
-                    <div class="align-self-center text-center">
-                        <app-feather-icons [icon]="'activity'"></app-feather-icons>
-                    </div>
-                    -->
-                    <div class="media-body"><span
-                            class="nombre-estado-cliente m-0"> Total </span>
-                        <h5 class="number-estado-cliente mb-0 counter"
-                            CountTo="" from="0"
-                            duration="1">{{detallado_campaign.total}}
-                            </h5>
-                        <!-- <i class="icon-bg" data-feather="activity"></i> -->
+               
+         
+
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Total</span>
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.total)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.total)}}</h5>
+                            </div>
+                        </div>
+                        
                     </div>
 
 
@@ -139,15 +179,50 @@
         </div>
     </div>
 
-    <div class="col-12">
+    <div class="col-4">
         <div class="card o-hidden">
             <div class="bg-saldo b-r-4 card-body text-white">
                 <div class="media static-top-widget">
                     <div class="media-body"><span
-                        class="number-saldo m-0"> Saldo Actual  </span>
+                        class="nombre-estado-cliente  m-0"> Saldo Actual  </span>
                         <h5 class="number-saldo mb-0 counter"
                             CountTo="" from="0"
-                            duration="1">{{saldo}}
+                            duration="1">
+                            0
+                        </h5>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4">
+        <div class="card o-hidden">
+            <div class="bg-saldo b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="media-body"><span
+                        class="nombre-estado-cliente m-0"> Cuanto vas gastando </span>
+                        <h5 class="number-saldo mb-0 counter"
+                            CountTo="" from="0"
+                            duration="1">  0
+                        </h5>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4">
+        <div class="card o-hidden">
+            <div class="bg-saldo b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                    <div class="media-body"><span
+                        class="nombre-estado-cliente m-0"> Saldo del Mes </span>
+                        <h5 class="number-saldo mb-0 counter"
+                            CountTo="" from="0"
+                            duration="1">0
                         </h5>
                     </div>
 

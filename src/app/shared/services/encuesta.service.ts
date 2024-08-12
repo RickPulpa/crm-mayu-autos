@@ -11,6 +11,14 @@ export class EncuestaService {
 
     constructor(private http: HttpClient) { }
 
+
+    async get_tipos_preguntas() {
+        const data = new FormData()
+        data.append('data', JSON.stringify(JSON.parse(localStorage.getItem("user")).jwt))
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}EncuestaAPI/get_tipos_preguntas`, data))
+        return response
+    }
+
     async insertar_preview() {
         const data = new FormData()
         data.append('data', JSON.stringify(JSON.parse(localStorage.getItem("user")).jwt))
@@ -66,6 +74,13 @@ export class EncuestaService {
         return response
     }
 
+    async get_subtype_encuesta(type_id: any) {
+        const data = new FormData()
+        data.append('type', type_id)
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}EncuestaAPI/recuperarEncuesta`, data))
+        return response
+    }
+
     async recuperar_encuesta( encuesta_id: any) {
         const data = new FormData()
         data.append('encuesta_id', encuesta_id)
@@ -80,9 +95,11 @@ export class EncuestaService {
         return response
     }
 
-    async insertar_subtipoencuesta(name) {
+    async insertar_subtipoencuesta(name, type_encuesta) {
         const data = new FormData()
         data.append('name', name)
+        data.append('type_encuesta', type_encuesta)
+
         const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}EncuestaAPI/insertar_subtipoencuesta`, data))
         return response
     }

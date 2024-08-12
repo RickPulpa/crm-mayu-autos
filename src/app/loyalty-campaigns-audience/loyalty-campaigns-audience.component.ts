@@ -29,13 +29,14 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
       if (currentPath.includes('audiencias-whatsapp')) {
         this.audiencia_type = 'Whatsapp';
 
-        this.loadAudiencesEmail("Whatsapp")
+        this.loadAudiencesType("Whatsapp")
       } else if (currentPath.includes('sms')) {
-        this.loadAudiencesEmail("SMS")
+        
+        this.loadAudiencesType("SMS")
         this.audiencia_type = 'SMS';
 
       } else if (currentPath.includes('audiencias')) {
-        this.loadAudiencesEmail("Email")
+        this.loadAudiencesType("Email")
         this.audiencia_type = 'Email';
 
       }
@@ -44,7 +45,7 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
   }
 
 
-  async loadAudiencesEmail(type) {
+  async loadAudiencesType(type) {
     const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles(type)
     if (res.success) {
       this.audiences = res.audiences

@@ -69,4 +69,12 @@ export class CampaignService {
         return response
     }
 
+    async makeCampaignSMS(campaign_data) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('data', JSON.stringify(campaign_data))
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/makeCampaignSMS`, data));
+        return response
+    }
+
 }

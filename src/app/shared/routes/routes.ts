@@ -245,11 +245,11 @@ export const content: Routes = [
     component: LoyaltyCampaignsWhatsappComponent
   },
   {
-    path: 'loyalty-comunication/campaigns/from-sms/add',
+    path: 'loyalty-comunication/campaigns/from-SMS/add',
     component: LoyaltyCampaignsSmsAddComponent
   },
   {
-    path: 'loyalty-comunication/campaigns/from-sms',
+    path: 'loyalty-comunication/campaigns/from-SMS',
     component: LoyaltyCampaignsSmsComponent
   },
   {

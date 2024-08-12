@@ -279,6 +279,11 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         this.router.navigate(['loyalty-comunication/audiencias-whatsapp']);
       }
 
+      if(this.audiencia_type == 'SM'){
+        this.router.navigate(['loyalty-comunication/audiencias-sms']);
+
+      } 
+
     } else {
       Swal.fire({
         title: res.message,

@@ -9,6 +9,9 @@ import uniqid from 'uniqid';
 import { Encuesta } from '../interfaces/nps/encuesta.interface'
 import { TipoEncuesta } from '../interfaces/nps/tipo_encuesta.interface'
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Subscription } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { HttpClient, HttpEventType } from '@angular/common/http';
 
 
 const Swal = require('sweetalert2')
@@ -55,6 +58,12 @@ export class NpsAddComponent implements OnInit {
       description: "Se desplegará una lista para que el usuario pueda elegir",
       imagen: 'assets/images/imagenes-ejemplo/seleccionable.png'
     },
+    {
+      id: 5,
+      title: "Lista Desplegable",
+      description: "Se desplegará una lista para que el usuario pueda elegir",
+      imagen: 'assets/images/imagenes-ejemplo/lista_desplegable.png'
+    },
   ]
 
 
@@ -91,14 +100,29 @@ export class NpsAddComponent implements OnInit {
     }
   ]
 
-
+  tipo_de_campo_texto;
 
   constructor(
     private encuestaService: EncuestaService,
     private cdr: ChangeDetectorRef,
     private modalService: NgbModal,
     private router: Router,
-    private sanitizer: DomSanitizer ) {
+    private sanitizer: DomSanitizer,
+    private http: HttpClient  
+  ) {
+
+    this.tipo_de_campo_texto = [
+      {
+        id: 1,
+        name: 'Área de Texto'
+      },
+      {
+        id: 2,
+        name: 'Texto Simple'
+      }
+    ]
+    
+
     this.tipo_de_opciones = [
       {
         id: 1,
@@ -218,12 +242,7 @@ export class NpsAddComponent implements OnInit {
       {
         id: 2,
         name: 'Voluntaria',
-        subtypes: [
-          {
-            id: 4,
-            name: 'Voluntaria'
-          }
-        ]
+        subtypes: []
       },
       {
         id: 3,
@@ -239,25 +258,7 @@ export class NpsAddComponent implements OnInit {
 
     const data = await this.encuestaService.init()
     this.tipo_encuesta[0].subtypes = data.data.encuesta_involuntarias_subtypes
-
-    this.tipo_preguntas = [
-      {
-        id: 1,
-        name: 'Caritas'
-      },
-      {
-        id: 2,
-        name: 'Del 0 al 10'
-      },
-      {
-        id: 3,
-        name: 'Respuesta libre'
-      },
-      {
-        id: 4,
-        name: 'Seleccionable'
-      }
-    ]
+    this.tipo_encuesta[1].subtypes = data.data.encuesta_voluntarias_subtypes
 
   }
 
@@ -280,7 +281,10 @@ export class NpsAddComponent implements OnInit {
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
+
+
   async update_encuesta_preview(){
+
 
 
     var encuesta_subtype = 0
@@ -288,7 +292,7 @@ export class NpsAddComponent implements OnInit {
     if (this.encuesta.type == 1) {
       encuesta_subtype = this.encuesta.sub_type
     } else if (this.encuesta.type == 2) {
-      encuesta_subtype = 4
+      encuesta_subtype = this.encuesta.sub_type
     } else if (this.encuesta.type == 3) {
       encuesta_subtype = 5
     }
@@ -311,6 +315,96 @@ export class NpsAddComponent implements OnInit {
       this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
 
     }
+  }
+
+  activeTab: string = 'text';
+  setActiveTab(tab: string) {
+      this.activeTab = tab;
+  }
+
+  files: File[] = [];
+  file?: File;
+  uploadProgress: number = 0;
+  uploadSub?: Subscription;
+
+  onSelect(currentIndex, currentUniqueId, event: any) {
+      this.file = event.addedFiles[0];
+      console.log(this.file);
+      if (this.file) {
+        const formData = new FormData();
+
+        formData.append("fileToUpload", this.file)
+
+        Swal.showLoading()
+        const upload$ = this.http.post(`${environment.url_api}/EncuestaAPI/process_excel_opciones`, formData, {
+          reportProgress: true,
+          observe: 'events'
+        })
+
+        this.uploadSub = upload$.subscribe((event: any) => {
+          switch (event.type) {
+            case HttpEventType.Sent:
+              this.uploadProgress = 0;
+              break;
+
+            case HttpEventType.UploadProgress:
+              this.uploadProgress = Math.round(100 * (event.loaded / event.total));
+              break;
+
+            case HttpEventType.Response:
+              const body: any = event.body
+
+              if (!body.success) {
+
+                console.log(body);
+
+                Swal.fire('Error', "No se encontraron opciones", 'error')
+                this.reset();
+
+              } else {
+                      Swal.fire({
+                          title: '¡Listo!',
+                          text: `Se encontraron: ${body.data.length} registros. ¿Deseas generar estas opciones?`,
+                          icon: 'success',
+                          showCancelButton: true,
+                          confirmButtonText: 'Sí, generar',
+                          cancelButtonText: 'No, cancelar'
+                      }).then((result) => {
+                          if (result.isConfirmed) {
+                            this.agregarOpciones_array(currentIndex, currentUniqueId, body.data);
+                              console.log('Generando opciones...');
+                              this.reset();
+
+                          } else {
+                              // Lógica si el usuario cancela
+                              console.log('Generación cancelada.');
+                              this.reset();
+                          }
+                      });
+                      this.reset();
+              }
+              break;
+
+            default:
+          }
+        })
+
+      }
+  }
+
+  reset() {
+    this.file = undefined;
+    this.uploadProgress = 0;
+    this.uploadSub = undefined;
+  }
+
+
+  replaceFile() {
+    this.files.splice(0, 1);
+  }
+
+  onRemove(event) {
+    this.files.splice(this.files.indexOf(event), 1);
   }
 
   async ngOnInit() {
@@ -353,6 +447,11 @@ export class NpsAddComponent implements OnInit {
       }]
     })
     this.updateSubtypesOptions()
+
+    const res = await this.encuestaService.get_tipos_preguntas()
+    if (res.success) {
+      this.tipo_preguntas = res.tipo_preguntas;
+    }
 
   }
   eliminarDatoPersonal(index) {
@@ -445,7 +544,6 @@ export class NpsAddComponent implements OnInit {
   }
 
   agregarPregunta(optionID = null, questionID = null, opcion_value = '', pregunta_padre_uniqid = ''): void {
-    console.log(this.encuesta)
     /** PUSHEANDO PREGUNTA */
     if (optionID != null) {
       this.preguntas.push({
@@ -519,6 +617,11 @@ export class NpsAddComponent implements OnInit {
     // this.cdr.detectChanges()
   }
 
+  eliminarSubPreguntas(optionID): void {
+
+    this.preguntas = this.preguntas.filter(pregunta => pregunta.parent.option_id !== optionID);
+  }
+  
   eliminarPregunta(index: number, optionID): void {
     this.preguntas.splice(index, 1);
     if (optionID) {
@@ -562,18 +665,12 @@ export class NpsAddComponent implements OnInit {
   }
 
   eliminarOpcion(preguntaIndex: number, opcionIndex: number, optionID): void {
-    this.preguntas[preguntaIndex].opciones.splice(opcionIndex, 1)
     this.eliminarSubPreguntaPorOpcion(optionID)
-
+    this.preguntas[preguntaIndex].opciones.splice(opcionIndex, 1)
   }
 
   eliminarSubPreguntaPorOpcion(optionID) {
-    for (let i = 0; i < this.preguntas.length; i++) {
-      if (this.preguntas[i].parent.option_id == optionID) {
-        this.eliminarPregunta(i, optionID)
-        break;
-      }
-    }
+    this.eliminarSubPreguntas(optionID);
   }
 
   preguntasGenericasParse() {
@@ -592,11 +689,12 @@ export class NpsAddComponent implements OnInit {
     if (this.encuesta.type == 1) {
       encuesta_subtype = this.encuesta.sub_type
     } else if (this.encuesta.type == 2) {
-      encuesta_subtype = 4
+      encuesta_subtype = this.encuesta.sub_type
     } else if (this.encuesta.type == 3) {
       encuesta_subtype = 5
     }
 
+    
 
 
     const encuesta = {
@@ -612,7 +710,7 @@ export class NpsAddComponent implements OnInit {
     console.log('==== GRABAR ESTO ====', encuesta)
 
 
-
+    console.log(encuesta);
 
     const res = await this.encuestaService.insertar(encuesta)
 
@@ -630,11 +728,6 @@ export class NpsAddComponent implements OnInit {
   }
 
   validarEncuesta() {
-    console.warn('encuesta : ', this.encuesta)
-    console.warn('preguntas : ', this.preguntas)
-    console.warn('preguntas_genericas : ', this.preguntas_genericas)
-
-
 
     if (this.make_validation()) {
 
@@ -717,9 +810,11 @@ export class NpsAddComponent implements OnInit {
   updateSubtypesOptions() {
 
     if (this.encuesta.type > 0) {
+      
       const selectedTipoEncuesta = this.tipo_encuesta.find(
         (tipo) => tipo.id === this.encuesta.type
       );
+
 
       if (selectedTipoEncuesta) {
         this.subtypesOptions = selectedTipoEncuesta.subtypes;
@@ -732,8 +827,6 @@ export class NpsAddComponent implements OnInit {
   onTipoEncuestaChange() {
 
     this.updateSubtypesOptions();
-
-
   }
 
   mostrarHelp(tipo_pregunta) {
@@ -759,31 +852,46 @@ export class NpsAddComponent implements OnInit {
   }
 
   agregarSubtipoEncuesta() {
-    Swal.fire({
-      title: "Ingrese subtipo de encuesta que desea agregar",
-      input: "text",
-      showCancelButton: true,
-      confirmButtonText: "Agregar",
-      showLoaderOnConfirm: true,
-      preConfirm: async (name) => {
-        const res = await this.encuestaService.insertar_subtipoencuesta(name)
-        if (res.success) {
-          this.tipo_encuesta[0].subtypes = res.encuesta_involuntarias_subtypes
-          var last_id = res.encuesta_involuntarias_subtypes.pop().id
-          console.log(last_id)
-          this.updateSubtypesOptions();
-          console.log('this.encuesta', this.encuesta)
-          this.encuesta.sub_type = last_id
-          Swal.fire('Se registró correctamente', `Se registró : "${name}"`, 'success')
 
-        }
-      },
-      allowOutsideClick: () => !Swal.isLoading()
-    }).then((result) => {
-      console.log(result)
-      this.updateSubtypesOptions();
 
-    });
+    if(this.encuesta.type){
+
+      var type_encuesta = this.encuesta.type; 
+
+      Swal.fire({
+        title: "Ingrese subtipo de encuesta que desea agregar",
+        input: "text",
+        showCancelButton: true,
+        confirmButtonText: "Agregar",
+        showLoaderOnConfirm: true,
+        preConfirm: async (name) => {
+  
+  
+          const res = await this.encuestaService.insertar_subtipoencuesta(name, type_encuesta)
+          if (res.success) {
+  
+            const data = await this.encuestaService.init()
+            this.tipo_encuesta[0].subtypes = data.data.encuesta_involuntarias_subtypes
+            this.tipo_encuesta[1].subtypes = data.data.encuesta_voluntarias_subtypes
+            
+            var last_id = res.encuesta_involuntarias_subtypes.pop().id;
+  
+            this.updateSubtypesOptions();
+            console.log('this.encuesta', this.encuesta)
+            this.encuesta.sub_type = last_id
+            Swal.fire('Se registró correctamente', `Se registró : "${name}"`, 'success')
+  
+          }
+        },
+        allowOutsideClick: () => !Swal.isLoading()
+      }).then((result) => {
+        console.log(result)
+        this.updateSubtypesOptions();
+  
+      });
+
+    }
+
   }
 
 
@@ -824,34 +932,59 @@ moverPreguntaPersonalAbajo(index: number) {
   }
 
   inputText: string = '';
-  generatedArray: string[] = [];
+  generatedArrayText: string[] = [];
 
   generateArray(currentIndex, currentUniqueId) {
     if (this.inputText) {
-      this.generatedArray = this.inputText.split(/[\n,|]+/).map(item => item.trim());
-
-      console.log(this.generatedArray);
-        this.generatedArray.forEach(opcion => {
-          this.agregarOpcion_array(currentIndex, currentUniqueId, opcion);
-        });
-
-        this.inputText = '';
+      this.generatedArrayText = this.inputText.split(/[\n,|]+/).map(item => item.trim());
+      this.agregarOpciones_array(currentIndex, currentUniqueId, this.generatedArrayText);
+      this.inputText = '';
 
       }
   }
 
-  agregarOpcion_array(index: number, pregunta_uniqid, opcion): void {
-    const nuevaOpcion = opcion;
-    if (nuevaOpcion !== '') {
-      this.preguntas[index].opciones.push({
-        name: nuevaOpcion,
-        pregunta_index: index,
-        pregunta_uniqid: pregunta_uniqid,
-        id: uniqid(),
-        has_subpregunta: false
+  ordenarOpciones(currentIndex, order) {
+    if (order === 'asc') {
+      this.preguntas[currentIndex].opciones.sort((a, b) => {
+        if (a.name < b.name) {
+          return -1;
+        }
+        if (a.name > b.name) {
+          return 1;
+        }
+        return 0;
+      });
+    } else if (order === 'desc') {
+      this.preguntas[currentIndex].opciones.sort((a, b) => {
+        if (a.name < b.name) {
+          return 1;
+        }
+        if (a.name > b.name) {
+          return -1;
+        }
+        return 0;
       });
     }
+  
+    console.log(this.preguntas[currentIndex].opciones);
+  }
+  
 
+
+  agregarOpciones_array(index: number, pregunta_uniqid, opciones): void {
+
+    opciones.forEach(opcion => {
+      const nuevaOpcion = opcion;
+      if (nuevaOpcion !== '') {
+        this.preguntas[index].opciones.push({
+          name: nuevaOpcion,
+          pregunta_index: index,
+          pregunta_uniqid: pregunta_uniqid,
+          id: uniqid(),
+          has_subpregunta: false
+        });
+      }
+    });
   }
   
 

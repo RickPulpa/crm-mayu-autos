@@ -4,6 +4,7 @@ import { lastValueFrom } from 'rxjs'
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DecimalPipe } from '@angular/common';
 
 
 import Swal from 'sweetalert2';
@@ -20,7 +21,8 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
   filtros
 
   saldo
-
+  saldo_mes
+  moneda
 
   buttonFiltrarTexto
   isCollapsed
@@ -29,6 +31,8 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
   constructor(
     private campaignService: CampaignService,
     private http: HttpClient,
+    private decimalPipe: DecimalPipe
+
   ) { 
 
     this.filtros = {}
@@ -43,6 +47,13 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
   }
 
   
+  formatDecimal(value: number): string {
+    return this.decimalPipe.transform(value, '1.2-2')!;
+  }
+
+  formatNumber(value: number): string {
+    return this.decimalPipe.transform(value, '1.0-0')!;
+  }
 
 
   detallado_campaign = {
@@ -54,10 +65,31 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
     total: 0,
     otros: 0,
   }
+
+  detallado_envio = {
+    remarketing: 0,
+    recompra: 0,
+    referido: 0,
+    encuesta: 0,
+    bienvenida: 0,
+    total: 0,
+    otros: 0,
+  }
+  
   
   async ngOnInit() {
+    this.establecerFechas();
     this.load_campaigns()
     this.load_values()
+  }
+
+  establecerFechas() {
+    const hoy = new Date();
+    const primerDiaMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    const fechaFin = hoy;
+
+    this.filtros.fecha_inicio = primerDiaMes.toISOString().split('T')[0];
+    this.filtros.fecha_fin = fechaFin.toISOString().split('T')[0];
   }
 
   rerender(): void {
@@ -80,7 +112,13 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
 
     const response_saldo = <any>await this.campaignService.campaign_service_saldo_whatsapp();
     if (response_saldo.success) {
-      this.saldo = response_saldo.saldo;
+      const [saldoString, currency] = response_saldo.saldo.split(' ');
+      const saldoNumber = parseFloat(saldoString).toFixed(2);
+
+      this.saldo = saldoNumber;
+      this.saldo_mes = parseFloat(response_saldo.saldo_mes);
+      this.moneda = response_saldo.moneda;
+
     }
 
     if (res.success) {
@@ -94,16 +132,20 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
 
   }
 
+  costo_total = 0;
+
+
   async load_campaigns() {
     Swal.showLoading()
 
-    const res = <any>await this.campaignService.get_campaign_filter(this.filtros, "Whatsapp");
+    const res = <any>await this.campaignService.get_campaign_filter(this.filtros, "SMS");
 
     if (res.success) {
       this.campaigns = res.campaigns;
 
-      console.log(this.campaigns);
-
+      var costo = parseFloat(res.costo_total).toFixed(2);
+      this.costo_total  = parseFloat(costo);
+   
 
       this.detallado_campaign = {
         remarketing: res.detallado_leads.remarketing  ? res.detallado_leads.remarketing  : 0 ,
@@ -115,11 +157,17 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
         otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 ,
       }
 
+      this.detallado_envio = {
+        remarketing: res.detallado_envios.remarketing  ? res.detallado_envios.remarketing  : 0 ,
+        recompra: res.detallado_envios.recompra ? res.detallado_envios.recompra  : 0 ,
+        referido: res.detallado_envios.referidos ? res.detallado_envios.referidos  : 0 ,
+        encuesta: res.detallado_envios.encuesta ? res.detallado_envios.encuesta  : 0 ,
+        bienvenida: res.detallado_envios.bienvenida ? res.detallado_envios.bienvenida  : 0 ,
+        total: res.detallado_envios.total ? res.detallado_envios.total  : 0 ,
+        otros: res.detallado_envios.otro ? res.detallado_envios.otro  : 0 ,
+      }
+
     }
     Swal.close()
   }
-
 }
-
-
-

@@ -1,3 +1,7 @@
+.card .card-body {
+    padding: 25px !important;
+}
+
 .loader-box {
     height: auto;
 }
@@ -11,15 +15,46 @@
     font-size: 17px;
 }
 
+.sub-tittle-estado-cliente {
+    font-size: 17px;
+}
+
 .counter {
     font-size: 25px;
 }
 
 @media only screen and (max-width: 991.98px) {
-    .page-wrapper .card .card-header, .page-wrapper .card .card-body, .page-wrapper .card .card-footer {
-        padding: 10px;
+     .card-body, .page-wrapper .card .card-footer {
+        padding: 10px!important;
     }
+
 }
+
+@media (min-width: 371px) and (max-width: 768px) {
+
+    .nombre-estado-cliente{
+        font-size: 9px;
+    }
+
+    .sub-tittle{
+        font-size: 8px;
+        line-height: 8px;
+    }
+    .counter{
+        font-size: 11px !important;
+    }
+
+    .static-top-widget .media-body {
+        padding-left: 0px;
+    }
+
+}
+
+p.sub-tittle.m-0 {
+    font-size: 16px;
+}
+
+
 
 .help {
     color: red;

@@ -63,7 +63,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group row" *ngIf="encuesta.type == 1">
+                        <div class="form-group row">
                             <label class="col-3 col-form-label">Seleccione el subtipo de encuesta</label>
                             <div class="col-9">
                                 <div class="row">
@@ -200,6 +200,8 @@
 
                                     </div>
                                 </div>
+
+
                                 <div class="row m-t-20" *ngIf="preguntas[i].tipo === 2">
                                     <label class="col-sm-3">
                                         ¿Deseas agregar subpreguntas por rango?
@@ -225,33 +227,104 @@
 
                                 <!-- Input y botones para opciones si el tipo es 4 -->
 
-                                
-                                <div  class="row m-t-20" *ngIf="preguntas[i].tipo === 4" >
-                                    <label class="col-sm-12 col-form-label">Generar varias Opciones</label>
-                                    <p id="description">
-                                        Introduce las opciones en el área de texto. Puedes separar cada opción usando comas, saltos de línea o barras verticales (|).
-                                    </p>
-                                    <div class="col-sm-12">
-                              
-                                        <textarea 
-                                        class="form-control" 
-                                        [(ngModel)]="inputText" 
+                                <div class="col-sm-12" *ngIf="preguntas[i].tipo === 4" >
+                                    <div class="row">
+                                        <div class="col-12 col-sm-3">
+                                            <label for="">Elija el tipo de selección</label>
+                                        </div>
+
                                         
-                                         rows="10" cols="20" style="height: 127px;"
-                                         placeholder="Por favor, separa las opciones utilizando comas (,), saltos de línea o el símbolo de barra vertical (|)."
-                                          ></textarea>
-                                        <button  class="mt-2 btn btn-primary" (click)="generateArray(i, preguntas[i].uniqid)">Generar</button>    
+                                        <div class="col-12 col-sm-9"><ng-select [items]="tipo_de_opciones"
+                                                class="js-example-basic-multiple" placeholder="Seleccione"
+                                                bindLabel="name" bindValue="id"
+                                                [(ngModel)]="preguntas[i].subtipo">
+                                            </ng-select></div>
                                     </div>
                                 </div>
+
+                                <div class="col-sm-12" *ngIf="preguntas[i].tipo === 3" >
+
+                                    <div class="row">
+                                        
+                                        <div class="col-12 col-sm-3">
+                                            <label for="">Selecciona el tipo de campo de texto</label>
+                                        </div>
+
+                                        
+                                        <div class="col-12 col-sm-9"><ng-select [items]="tipo_de_campo_texto"
+                                                class="js-example-basic-multiple" placeholder="Seleccione"
+                                                bindLabel="name" bindValue="id"
+                                                [(ngModel)]="preguntas[i].subtipo">
+                                            </ng-select></div>
+                                    </div>
+                                </div>
+
+                                <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4 || preguntas[i].tipo === 5">
+                                    <label class="col-sm-12 col-form-label">Generar varias Opciones</label>
+                                   
+                                    <div class="col-sm-12">
+                                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                            <li class="nav-item" role="presentation">
+                                                <button class="nav-link" [ngClass]="{'active': activeTab === 'text'}" id="text-tab" (click)="setActiveTab('text')" role="tab" aria-controls="text" aria-selected="{{ activeTab === 'text' }}">Texto</button>
+                                            </li>
+                                            <li class="nav-item" role="presentation">
+                                                <button class="nav-link" [ngClass]="{'active': activeTab === 'file'}" id="file-tab" (click)="setActiveTab('file')" role="tab" aria-controls="file" aria-selected="{{ activeTab === 'file' }}">Archivo Excel</button>
+                                            </li>
+                                        </ul>
+                                        <div class="tab-content" id="myTabContent">
+
+                                           
+                                            <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'text'}" id="text" role="tabpanel" aria-labelledby="text-tab">
+                                                <p id="description">
+                                                    Introduce las opciones en el área de texto. Puedes separar cada opción usando comas, saltos de línea o barras verticales (|).
+                                                </p>
+                                                
+                                                <textarea 
+                                                    class="form-control mt-2" 
+                                                    [(ngModel)]="inputText" 
+                                                    rows="10" cols="20" style="height: 127px;"
+                                                    placeholder="Por favor, separa las opciones utilizando comas (,), saltos de línea o el símbolo de barra vertical (|).">
+                                                </textarea>
+                                                <button class="mt-2 btn btn-primary" (click)="generateArray(i, preguntas[i].uniqid)">Generar</button>
+                                            </div>
+                                            <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'file'}" id="file" role="tabpanel" aria-labelledby="file-tab">
+                                                <p id="description">
+                                                    Introduce las opciones de un archivo Excel. Procura seguir la estructura sugerida
+                                                </p>
+                                                
+                                                <label for="fileInput" class="col-form-label mt-2">Importar opciones desde un archivo Excel</label>
+                                                <div class="custom-file">
+                                                    <ngx-dropzone (change)="onSelect(i, preguntas[i].uniqid, $event)" [multiple]="false" *ngIf="!file">
+                                                        <ngx-dropzone-label>
+                                                            <div class="dz-message needsclick">
+                                                                <i class="icon-cloud-up"></i>
+                                                                <h6>Arrastre aquí su archivo</h6>
+                                                            </div>
+                                                        </ngx-dropzone-label>
+                                                    </ngx-dropzone>
+                    
+                                                    
+                                                </div>
+                                             
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                
+                                
+                                
                              
 
-                                <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4">
+                                <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4  || preguntas[i].tipo === 5 ">
+
+
                                     <label class="col-sm-12 col-form-label">Opciones</label>
                                     <div class="col-sm-12">
                                         <div class="row">
 
                                           
-                                            <div class="col-sm-6">
+                                            <div class="col-sm-12">
                                                 <div class="row">
                                                     <div class="col-sm-7">
                                                         <input class="form-control digits" type="text"
@@ -266,26 +339,23 @@
                                             </div>
 
                                             
-
-                                            <div class="col-sm-6">
-                                                <div class="row">
-                                                    <div class="col-12 col-sm-6">
-                                                        <label for="">Elija el tipo de selección</label>
-                                                    </div>
-
-                                                    
-                                                    <div class="col-12 col-sm-6"><ng-select [items]="tipo_de_opciones"
-                                                            class="js-example-basic-multiple" placeholder="Seleccione"
-                                                            bindLabel="name" bindValue="id"
-                                                            [(ngModel)]="preguntas[i].subtipo">
-                                                        </ng-select></div>
-                                                </div>
-                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-sm-12 m-t-10">
                                         <div class="row">
-                                            <div class="col-12 m-t-30">
+
+                                            <div class="col-12 d-flex mt-20 mb-10" *ngIf="preguntas[i].opciones.length > 0">
+                                                <button class="btn btn-primary btn-sm" (click)="ordenarOpciones(i,'asc')">
+                                                    <i class="fa fa-sort-alpha-asc"></i> Ordenar Ascendente
+                                                </button>
+                                                <button class="btn btn-secondary btn-sm m-l-10" (click)="ordenarOpciones(i,'desc')">
+                                                    <i class="fa fa-sort-alpha-desc"></i> Ordenar Descendente
+                                                </button>
+                                            </div>
+
+                                            <div class="col-12 m-t-10">
+
+
                                                 <table *ngIf="preguntas[i].opciones.length > 0"
                                                     class="table table-concesionarios">
                                                     <thead>
@@ -301,8 +371,7 @@
                                                             <td>
                                                                 <button class="btn btn-danger btn-sm"
                                                                     (click)="eliminarOpcion(i, j, opcion.id)">Eliminar</button>
-                                                                <button *ngIf="!opcion.has_subpregunta"
-                                                                    class="m-l-25 btn btn-success btn-sm d-inline-block"
+                                                                <button class="m-l-25 btn btn-success btn-sm d-inline-block"
                                                                     (click)="agregarSubPregunta(i, j, opcion.id)">Agregar
                                                                     subpregunta</button>
                                                             </td>
