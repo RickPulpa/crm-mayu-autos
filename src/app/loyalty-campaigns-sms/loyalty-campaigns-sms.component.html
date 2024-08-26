@@ -126,6 +126,62 @@
             </div>
         </div>
     </div>
+
+
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="btn-invitaciones b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Invitaciones</span>
+
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.invitaciones)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.invitaciones)}}</h5>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
+        <div class="card o-hidden">
+            <div class="btn-planning b-r-4 card-body text-white">
+                <div class="media static-top-widget">
+                
+                    <div class="media-body">
+                        <span class="nombre-estado-cliente m-0">Planning</span>
+
+                        <div class="row">
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Campañas</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.planning)}}</h5>
+                            </div>
+                            <div class="col-6 estado-cliente-detalle">
+                                <p class="sub-tittle m-0">Usuarios</p>
+                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.planning)}}</h5>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
         <div class="card o-hidden">
             <div class="bg-total b-r-4 card-body text-white">
@@ -179,6 +235,8 @@
         </div>
     </div>
 
+
+
     <div class="col-4">
         <div class="card o-hidden">
             <div class="bg-saldo b-r-4 card-body text-white">
@@ -188,7 +246,7 @@
                         <h5 class="number-saldo mb-0 counter"
                             CountTo="" from="0"
                             duration="1">
-                            0
+                             {{formatDecimal(saldo)}} {{moneda}}
                         </h5>
                     </div>
 
@@ -205,7 +263,7 @@
                         class="nombre-estado-cliente m-0"> Cuanto vas gastando </span>
                         <h5 class="number-saldo mb-0 counter"
                             CountTo="" from="0"
-                            duration="1">  0
+                            duration="1"> {{formatDecimal(costo_total)}}  {{moneda}} 
                         </h5>
                     </div>
 
@@ -218,18 +276,21 @@
         <div class="card o-hidden">
             <div class="bg-saldo b-r-4 card-body text-white">
                 <div class="media static-top-widget">
-                    <div class="media-body"><span
-                        class="nombre-estado-cliente m-0"> Saldo del Mes </span>
-                        <h5 class="number-saldo mb-0 counter"
-                            CountTo="" from="0"
-                            duration="1">0
+                    <div class="media-body row ">
+                        <span class="nombre-estado-cliente m-0">Saldo del Mes</span>
+                        <h5 class="number-saldo mb-0 counter" CountTo="" from="0" duration="1">
+                            {{formatDecimal(saldo_mes)}}  {{moneda}} <i  class="fa fa-pencil" (click)="editarSaldo()" ></i>
+
                         </h5>
+                      
                     </div>
+                   
 
                 </div>
             </div>
         </div>
     </div>
+
 </div>
 
 
@@ -253,6 +314,24 @@
                         <div class="col-12">
                             <h5><u>Filtros </u></h5>
                         </div>
+
+                        <!-- Filtro por Mes -->
+                        <div class="col-12 col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Mes y Año</label>
+                                <div class="col-sm-9">
+                                    <input class="form-control"
+                                            [(ngModel)]="filtros.mesAnio"
+                                            id="month-year-input"
+                                            type="month"
+                                            (change)="updateCalendar()"
+                                            >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6"></div>
+
                         <div class="col-12 col-md-6">
                             <div class="form-group row">
                                 <label class="col-sm-3 col-form-label">Fecha de
@@ -260,7 +339,9 @@
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_inicio"
-                                        id="example-datetime-local-input" type="date">
+                                        id="example-datetime-local-input" type="date" [attr.min]="fechaMin"
+                                        [attr.max]="fechaMax"
+                                 >
                                 </div>
                             </div>
                         </div>
@@ -270,7 +351,9 @@
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_fin"
-                                        id="example-datetime-local-input" type="date">
+                                        id="example-datetime-local-input" type="date" [attr.min]="fechaMin"
+                                        [attr.max]="fechaMax"
+                                 >
                                 </div>
                             </div>
                         </div>
@@ -282,7 +365,9 @@
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_lanzamiento_inicio"
-                                        id="example-datetime-local-input" type="date">
+                                        id="example-datetime-local-input" type="date" [attr.min]="fechaMin"
+                                        [attr.max]="fechaMax"
+                                 >
                                 </div>
                             </div>
                         </div>
@@ -292,10 +377,14 @@
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_lanzamiento_fin"
-                                        id="example-datetime-local-input" type="date">
+                                        id="example-datetime-local-input" type="date"
+                                        [attr.min]="fechaMin"
+                                        [attr.max]="fechaMax"
+                                 >
                                 </div>
                             </div>
                         </div>
+
 
                         <div class="col-12 col-md-6">
                             <div class="form-group">
@@ -402,12 +491,13 @@
                                     <div *ngIf="c.status == 'Enviada'">
 
                                         <a *ngIf="c.type == 3" target="_blank"
-                                            href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_campaign_whatsapp/{{c.id}}"><i
+                                            href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_campaign_sms/{{c.id}}"><i
                                                 class="fa fa-file-excel-o text-green"></i></a>
                                         <a *ngIf="c.type != 3" target="_blank"
-                                            href="https://leads.pulpa.digital/Audiencia_Reporte/generar_reporte_campaign_whatsapp/{{c.id}}"><i
+                                            href="https://leads.pulpa.digital/Audiencia_Reporte/generar_reporte_campaign_sms/{{c.id}}"><i
                                                 class="fa fa-file-excel-o text-green"></i>
                                         </a>
+
                                     </div>
 
                                     <div *ngIf="c.status == 'Programada' || c.status == 'Cargando' || c.status == 'Creada' ">

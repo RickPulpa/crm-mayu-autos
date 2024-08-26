@@ -19,6 +19,17 @@ export class CampaignService {
         return response
       }
 
+    async insert_saldo_mes(saldo, mes, type) {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('saldo', saldo)
+        data.append('mes', mes)
+        data.append('type', type)
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/insert_saldo_mes`, data))
+        return response
+    }
+
       async campaign_service_saldo_email() {
 
         const data = new FormData()
@@ -26,6 +37,18 @@ export class CampaignService {
         const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_saldo_email`, data))
         return response
     }
+
+    async campaign_service_saldo_by_filter(filtros, type) {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('filtros', JSON.stringify(filtros));
+        data.append('type', type)
+
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_saldo_campaign`, data))
+        return response
+    }
+
 
 
     async campaign_service_saldo_whatsapp() {
@@ -76,5 +99,18 @@ export class CampaignService {
         const response = await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/makeCampaignSMS`, data));
         return response
     }
+
+    // SMS
+
+    async tag_sms(tag) {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('tag', tag);
+
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/validar_tag_sms`, data))
+        return response
+    }
+
 
 }

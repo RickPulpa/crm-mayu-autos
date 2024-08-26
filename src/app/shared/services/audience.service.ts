@@ -57,6 +57,12 @@ export class AudienceService {
         return response
     }
 
+    async traer_audiencia_dinamica_campos() {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_campos_audiencia_dinamica`, data));
+        return response
+    }
 
 
 

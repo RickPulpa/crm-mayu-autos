@@ -4,6 +4,8 @@ import { AudienceService } from '../shared/services/audience.service';
 import { Subscription } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Router, ActivatedRoute } from '@angular/router';
+import { CampusService } from 'src/app/shared/services/campus.service';
+
 import Swal from 'sweetalert2';
 @Component({
   selector: 'app-loyalty-campaigns-audience-add-from-excel',
@@ -25,7 +27,6 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
   rows = [];
   rows_to_show = []
   cabeceras = []
-
   audiencia_type
 
 
@@ -45,7 +46,8 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
     private audienceService: AudienceService,
     private http: HttpClient,
     public router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private campusService: CampusService
 
   ) {
 
@@ -58,7 +60,8 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
     this.audienciaType = [];
     
-    /* this.audienciaType = [
+    /*
+     this.audienciaType = [
       'Remarketing',
       'Recompra',
       'Encuesta - Cotizaciones',
@@ -72,6 +75,8 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+
 
     this.route.url.subscribe(segments => {
 
@@ -94,13 +99,25 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
     })
 
     this.traer_tipos_audiencia();
+    this.traer_audiencia_dinamica_campos();
 
+  }
+
+  dealers: []
+
+  async traer_dealers(){
+    var res = <any> await this.campusService.get_campus();
+    if (res.success) {
+      this.dealers  = res.list_of_campus; 
+    }
   }
 
   async traer_tipos_audiencia(){
     const audiencia_res = <any>await this.audienceService.get_all_audiences_type();
     this.audienciaType = audiencia_res.audiences;
   }
+
+
 
   replaceFile() {
     this.files.splice(0, 1);
@@ -110,12 +127,17 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
     this.files.splice(this.files.indexOf(event), 1);
   }
 
+  cabeceras_generica = []
+
+
   generate_preview() {
 
     for (let indice in this.rows[0]) {
       this.cabeceras.push(indice)
     }
 
+  
+  
     var maxValue = 10
     for (let index = 0; index < this.rows.length; index++) {
       if (this.rows_to_show.length < maxValue) {
@@ -125,7 +147,8 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
       }
     }
 
-    console.log(this.rows_to_show)
+    this.mostrar_valores_dinamicos();
+
 
   }
 
@@ -170,14 +193,14 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
   async generarAudiencia() {
 
-
-
     const to_add = {
       'data': this.rows,
-      'audiencia': this.audiencia
+      'audiencia': this.audiencia,
+      'cabeceras_dinamicas': this.cabeceras_generica,
+      'dealers_dinamicos': this.dealers_seleccionados
     }
 
-    let res: any; // Declarar res fuera de los bloques if
+    let res: any; 
 
     if (this.audiencia_type == 'Email') {
        res = <any>await this.audienceService.generate_and_uploadAudienceFromExcel(to_add)
@@ -192,7 +215,6 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
     }
 
     if (res.success) {
-      console.log(res)
       this.audiencia = {
         name: '',
         type: ''
@@ -234,7 +256,6 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
   onPage(event: any) {
     clearTimeout(this.timeout);
     this.timeout = setTimeout(() => {
-      console.log('paged!', event);
     }, 100);
   }
 
@@ -276,7 +297,6 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
               } else {
                 Swal.fire('¡Listo!', `Se encontraron: ${body.data.length} registros`, 'success')
                 this.rows = body.data
-                console.log('ROWS : ', this.rows)
                 this.generate_preview()
               }
               break;
@@ -288,5 +308,143 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
     }
   }
 
+
+  mostrar_valores_dinamicos() {
+    if (this.audiencia.type == "Genérico") {
+      this.cabeceras_generica = this.cabeceras.map((nombre) => {
+        let valor;
+
+        const nombreMayuscula = nombre.toUpperCase();
+
+        switch (nombreMayuscula) {
+          case 'CONCESIONARIO':
+          case 'DEALER':
+
+            valor = 'concesionario_nombre';
+
+            this.habilito_dealer_generico = true;
+            this.traer_dealers();
+
+            console.log(this.rows_to_show);
+            this.dealer_genericos = Array.from(new Set(this.rows_to_show.map(row => row[nombre])));
+
+            break;
+          case 'NOMBRES':
+            valor = 'nombres';
+            break;
+          case 'CELULAR':
+            valor = 'celular';
+            break;
+          case 'CORREO':
+            valor = 'correo_electronico';
+            break;
+          default:
+            valor = null;
+            break;
+        }
+        
+        // Set the selectedOptions array with default values
+        if (valor) {
+          const index = this.cabeceras.indexOf(nombre);
+          this.selectedOptions[index] = valor;
+        }
+        
+        return {
+          cabecera: nombre,
+          valor: valor,
+          validar: false
+        };
+      });
+      
+      console.log(this.selectedOptions);
+
+    }
+  }
+
+  availableOptions: { name: string, texto: string }[] = [];
+
+  async traer_audiencia_dinamica_campos(){
+    const dinamica_campos = <any>await this.audienceService.traer_audiencia_dinamica_campos();
+    this.availableOptions = dinamica_campos.opciones;  
+  }
+
+
+  selectedOptions: string[] = [];
+  validations: boolean[] = new Array(this.cabeceras.length).fill(false);
+
+   getColumnName(index: number): string {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let columnName = '';
+
+    while (index >= 0) {
+        columnName = letters[index % 26] + columnName;
+        index = Math.floor(index / 26) - 1;
+    }
+
+    return columnName;
+}
+
+  getAvailableOptions(currentIndex: number): { name: string, texto: string }[] {
+    const selected = new Set(this.selectedOptions);
+    return this.availableOptions.filter(option => 
+      !selected.has(option.name) || this.selectedOptions[currentIndex] === option.name
+    );
+  }
+
+  onSelectOption(cabecera, event: any, index: number) {
+
+    const selectedValue = event.target.value;
+    
+    if(selectedValue == "concesionario_nombre" ){
+      this.habilito_dealer_generico = true;
+      this.traer_dealers();
+      this.dealer_genericos = Array.from(new Set(this.rows_to_show.map(row => row[cabecera])));
+    } 
+    
+    if (selectedValue) {
+      const prevValue = this.selectedOptions[index];
+      if (prevValue !== selectedValue) {
+        this.selectedOptions.forEach((option, i) => {
+          if (option === prevValue && i !== index) {
+            this.selectedOptions[i] = null;
+            this.cabeceras_generica[i].valor = null;
+          }
+        });
+      }
+      
+      this.selectedOptions[index] = selectedValue;
+      this.cabeceras_generica[index].valor = selectedValue;
+    } else {
+      this.selectedOptions[index] = null;
+      this.cabeceras_generica[index].valor = null;
+    }
+
+    if (!this.selectedOptions.includes("concesionario_nombre")) {
+      this.habilito_dealer_generico = false;
+      this.dealer_genericos = [];
+      this.dealers_seleccionados = [];
+  }
+}
+
+
+  onToggleValidation(index: number) {
+    this.validations[index] = !this.validations[index];
+    this.cabeceras_generica[index].validar = this.validations[index];
+  }
+
+  dealer_genericos = [];
+  habilito_dealer_generico = false;
+  dealers_seleccionados: { generico: string, dealer_id: string }[] = [];
+
+  onSelectChange(generico: string, dealer_id: string) {
+    const index = this.dealers_seleccionados.findIndex(pair => pair.generico === generico);
+    if (index > -1) {
+      this.dealers_seleccionados[index].dealer_id = dealer_id;
+    } else {
+      this.dealers_seleccionados.push({ generico, dealer_id });
+    }
+  }
+  
+  
 
 }

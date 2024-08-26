@@ -134,13 +134,13 @@ import { TemplateAddModalWhatsappComponent } from './template-add-modal-whatsapp
 import { ModalSelectWhatsappTemplateComponent } from './modal-select-whatsapp-template/modal-select-whatsapp-template.component';
 import { ModalPreviewTemplateLoyaltyWhatsappComponent } from './modal-preview-template-loyalty-whatsapp/modal-preview-template-loyalty-whatsapp.component';
 
-import { CampaignWhatsappComponent } from './campaign-whatsapp/campaign-whatsapp.component';
 import { CampaignWhatsappAddComponent } from './campaign-whatsapp-add/campaign-whatsapp-add.component';
 import { LoyaltyBlackListComponent } from './loyalty-black-list/loyalty-black-list.component';
 import { ImportBlackListComponent } from './import-black-list/import-black-list.component';
 import { LoyaltyCampaignsSmsComponent } from './loyalty-campaigns-sms/loyalty-campaigns-sms.component';
 import { LoyaltyCampaignsSmsAddComponent } from './loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
 import { ReporteConsumoComponent } from './reporte-consumo/reporte-consumo.component';
+import { ModalPreviewTemplateLoyaltySMSComponent } from './modal-preview-template-loyalty-sms/modal-preview-template-loyalty-sms.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -229,13 +229,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     ModalPreviewTemplateLoyaltyWhatsappComponent,
 
     CampaignTypePickerComponent,
-    CampaignWhatsappComponent,
     CampaignWhatsappAddComponent,
     LoyaltyBlackListComponent,
     ImportBlackListComponent,
     LoyaltyCampaignsSmsComponent,
     LoyaltyCampaignsSmsAddComponent,
-    ReporteConsumoComponent
+    ReporteConsumoComponent,
+    ModalPreviewTemplateLoyaltySMSComponent
   ],
   imports: [
     BrowserModule,

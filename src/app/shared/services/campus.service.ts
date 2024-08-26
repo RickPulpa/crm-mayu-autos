@@ -20,6 +20,15 @@ export class CampusService {
     alert(mensaje)
   }
 
+  async get_campus() {
+    const data = new FormData()
+    data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+    const response = await lastValueFrom(this.http.post(`${environment.url_api}API/get_campus`, data));
+    return response
+}
+
+
+
   async get_list_of_campus() {
     if (!Array.isArray(this.list_of_campus)) {
       const data = new FormData()
@@ -40,8 +49,6 @@ export class CampusService {
       }
 
       const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_main_view`, data))
-      console.log('este es el response de campus', response)
-
       if (response.list_of_campus.length == 0) {
         if (response.accion != 'redirect') {
           throw new Error("Usuario mal creado :c");

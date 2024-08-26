@@ -27,7 +27,15 @@
                                 <label for="">Indica fecha inicio de Campaña</label>
                                 <input class="form-control" type="datetime-local" placeholder="" [(ngModel)]="campaign.fecha_lanzamiento" [min]="minDate()">
                             </div>
-                        </div>                        
+                        </div>            
+                                    
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="">Indica fecha fin de Campaña</label>
+                                <input class="form-control" type="datetime-local" placeholder="" [(ngModel)]="campaign.fecha_fin" [min]="minDate()">
+                            </div>
+                        </div>  
 
                         <div class="col-12 col-md-6">
                             <div class="form-group">
@@ -98,6 +106,25 @@
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            <div class="form-group" *ngIf="merges[i].type == 13">
+                                                <div class="row">
+                                                    <div class="form-group row">
+                                                        <label class="col-12 col-md-12"
+                                                            for=""><u><b> Ingrese Enlace dinámico </b></u>
+                                                        </label>
+                                                        <div class="col-12 col-md-9">
+                                                            <input class="form-control"
+                                                                    type="text" 
+                                                                    [(ngModel)]="merges[i].link" 
+                                                                    (ngModelChange)="pre_validate_merges()" 
+                                                                    placeholder="">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
 
 
                                         </div>

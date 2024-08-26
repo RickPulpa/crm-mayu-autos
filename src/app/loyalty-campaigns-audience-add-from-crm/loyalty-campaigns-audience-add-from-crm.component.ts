@@ -279,9 +279,8 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         this.router.navigate(['loyalty-comunication/audiencias-whatsapp']);
       }
 
-      if(this.audiencia_type == 'SM'){
+      if(this.audiencia_type == 'SMS'){
         this.router.navigate(['loyalty-comunication/audiencias-sms']);
-
       } 
 
     } else {
@@ -318,7 +317,6 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         this.rangosFecha[2].start_date = ""; // Sin inicio definido para "Más de 1 año", o podrías poner un límite muy atrás
         this.rangosFecha[2].finish_date = moreThanOneYearEndDate.toISOString().split('T')[0];
       }
-      // Implementa lógica similar si necesitas ajustar para otros rangos específicos
     }
   }
 

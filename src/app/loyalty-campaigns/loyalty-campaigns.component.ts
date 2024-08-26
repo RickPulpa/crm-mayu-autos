@@ -80,6 +80,8 @@ export class LoyaltyCampaignsComponent implements OnInit {
   }
 
   
+
+  
   formatDecimal(value: number): string {
     return this.decimalPipe.transform(value, '1.2-2')!;
   }
@@ -89,6 +91,8 @@ export class LoyaltyCampaignsComponent implements OnInit {
   }
 
   detallado_campaign = {
+    invitaciones: 0,
+    planning:0,
     remarketing: 0,
     recompra: 0,
     referido: 0,
@@ -99,6 +103,8 @@ export class LoyaltyCampaignsComponent implements OnInit {
   }
 
   detallado_envio = {
+    invitaciones: 0,
+    planning:0,
     remarketing: 0,
     recompra: 0,
     referido: 0,
@@ -110,20 +116,56 @@ export class LoyaltyCampaignsComponent implements OnInit {
   
   
   async ngOnInit() {
-    this.establecerFechas();
+
+    this.establecerMesAnioActual();
+    this.setearFechas();
+
+
     this.load_values();
-    this.load_campaigns()
+    this.load_campaigns();
+
+
   }
 
-  establecerFechas() {
+  fechaMin: string;
+  fechaMax: string;
+
+  establecerMesAnioActual() {
     const hoy = new Date();
-    const primerDiaMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-    const fechaFin = hoy;
-
-    this.filtros.fecha_inicio = primerDiaMes.toISOString().split('T')[0];
-    this.filtros.fecha_fin = fechaFin.toISOString().split('T')[0];
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0'); // Formato 'YYYY-MM'
+    this.filtros.mesAnio = `${anio}-${mes}`;
   }
 
+  setearFechas() {
+    const mesAnio = this.filtros.mesAnio;
+    if (mesAnio) {
+      const [anio, mes] = mesAnio.split('-').map(Number);
+      const primerDiaMes = new Date(anio, mes - 1, 1);
+      const ultimoDiaMes = new Date(anio, mes, 0);
+
+      this.filtros.fecha_inicio = primerDiaMes.toISOString().split('T')[0];
+      this.filtros.fecha_fin = ultimoDiaMes.toISOString().split('T')[0];
+
+      // Actualizar los campos de fecha con el rango del mes seleccionado
+      this.fechaMin = this.filtros.fecha_inicio;
+      this.fechaMax = this.filtros.fecha_fin;
+
+      this.updateDateInputs();
+    }
+  }
+
+  updateCalendar() {
+    this.setearFechas();
+  }
+
+  updateDateInputs() {
+    const inputs = document.querySelectorAll('input[type="date"]');
+    inputs.forEach(input => {
+      (input as HTMLInputElement).setAttribute('min', this.fechaMin);
+      (input as HTMLInputElement).setAttribute('max', this.fechaMax);
+    });
+  }
   
   rerender(): void {
 
@@ -143,15 +185,6 @@ export class LoyaltyCampaignsComponent implements OnInit {
 
     const res = <any>await this.campaignService.campaign_service_init_general();
 
-    const response_saldo = <any>await this.campaignService.campaign_service_saldo_email();
-
-    if (response_saldo.success) {
-      this.saldo = 0;
-      this.saldo_mes = response_saldo.saldo_mes;
-      this.moneda = response_saldo.moneda;
-      
-    }
-
     if (res.success) {
 
       this.default_values.type = res.payload.type
@@ -163,6 +196,47 @@ export class LoyaltyCampaignsComponent implements OnInit {
 
   }
 
+  
+   editarSaldo() {
+    Swal.fire({
+      title: 'Editar Saldo',
+      input: 'number',
+      inputLabel: 'Ingrese el nuevo saldo',
+      inputValue: this.saldo_mes,
+      showCancelButton: true,
+      confirmButtonText: 'Actualizar',
+      cancelButtonText: 'Cancelar',
+      inputValidator: (value) => {
+        if (!value) {
+          return 'Debe ingresar un número válido';
+        }
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const saldo = parseFloat(result.value);
+        const mesAnio = this.filtros.mesAnio;
+
+        if (this.guardar_saldo(saldo, mesAnio, "email")) {
+          Swal.fire('Actualizado!', '', 'success');
+          this.load_campaigns();
+
+        }
+
+      }
+    });
+  }
+
+  async guardar_saldo (saldo, mesAnio, type){
+    const res =  <any>await this.campaignService.insert_saldo_mes(saldo, mesAnio, type);
+    if (res.success) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+
+
   async load_campaigns() {
     Swal.showLoading();
 
@@ -172,20 +246,24 @@ export class LoyaltyCampaignsComponent implements OnInit {
       this.campaigns = res.campaigns;
 
       this.costo_total = parseFloat(res.costo_total).toFixed(2) ;
-      const response_saldo = <any>await this.campaignService.campaign_service_saldo_email();
+
+      const response_saldo = <any>await this.campaignService.campaign_service_saldo_by_filter(this.filtros, "Email");
 
       if (response_saldo.success) {
+        this.moneda = response_saldo.moneda;
+
         this.saldo_mes = response_saldo.saldo_mes;
-        var calculo_saldo = parseFloat(response_saldo.saldo);
+        var calculo_saldo = this.saldo_mes - this.costo_total;
         this.saldo = calculo_saldo.toFixed(2) 
       }
       
       
 
 
-      console.log(this.saldo);
-
       this.detallado_campaign = {
+        invitaciones:res.detallado_leads.invitaciones  ? res.detallado_leads.invitaciones  : 0 ,
+        planning:res.detallado_leads.planning  ? res.detallado_leads.planning  : 0 ,
+
         remarketing: res.detallado_leads.remarketing  ? res.detallado_leads.remarketing  : 0 ,
         recompra: res.detallado_leads.recompra ? res.detallado_leads.recompra  : 0 ,
         referido: res.detallado_leads.referidos ? res.detallado_leads.referidos  : 0 ,
@@ -196,6 +274,9 @@ export class LoyaltyCampaignsComponent implements OnInit {
       }
 
       this.detallado_envio = {
+        invitaciones:res.detallado_envios.invitaciones  ? res.detallado_envios.invitaciones  : 0 ,
+        planning:res.detallado_envios.planning  ? res.detallado_envios.planning  : 0 ,
+        
         remarketing: res.detallado_envios.remarketing  ? res.detallado_envios.remarketing  : 0 ,
         recompra: res.detallado_envios.recompra ? res.detallado_envios.recompra  : 0 ,
         referido: res.detallado_envios.referidos ? res.detallado_envios.referidos  : 0 ,

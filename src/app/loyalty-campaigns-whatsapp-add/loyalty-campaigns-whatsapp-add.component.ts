@@ -27,6 +27,7 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
     type: 0,
     encuesta_id: null,
     fecha_lanzamiento: null,
+    fecha_fin: null,
     prueba: 0
   }
 
@@ -248,6 +249,15 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
           case '#MERGE_bienvenida_dealer':
             this.merges[i].type = 8
             break;
+
+          case '#MERGE_LINK':
+            this.merges[i].type = 12
+            break;
+
+              
+          case '#MERGE_link_dinamico':
+            this.merges[i].type = 13
+            break;
         }
       }
 
@@ -275,6 +285,14 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
 
           case '#MERGE_dealer_mailing':
             this.merges[i].type = 11
+            break;
+
+          case '#MERGE_LINK':
+            this.merges[i].type = 12
+            break;
+
+          case '#MERGE_link_dinamico':
+            this.merges[i].type = 13
             break;
 
         }
@@ -307,7 +325,7 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
         for (let i = 0; i < this.test_audience.length; i++) {
           var new_name
           if (this.test_audience[i].modelo) {
-            new_name = `${this.test_audience[i].nombres} - ${this.test_audience[i].modelo}`
+            new_name = `${this.test_audience[i].nombres}`
           } else {
             new_name = `${this.test_audience[i].nombres}`
           }
@@ -335,12 +353,15 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
       return 0
     }
 
-
     if (!this.campaign.fecha_lanzamiento) {
       Swal.fire('Debe seleccionar una fecha de lanzamiento para la campaña', '', 'error')
       return 0
     }
 
+    if (!this.campaign.fecha_fin) {
+      Swal.fire('Debe seleccionar una fecha culminación para la campaña', '', 'error')
+      return 0
+    }
 
     if (!this.campaign.type) {
       Swal.fire('Debe seleccionar el tipo de envio', '', 'error')
@@ -401,6 +422,7 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
       type: 0,
       encuesta_id: null,
       fecha_lanzamiento: null,
+      fecha_fin: null,
       prueba: 0
     }
     this.merges = []
@@ -482,11 +504,16 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
         }
 
         this.merges[i].validate = true
-      } else {
+      }  else if (this.merges[i].type == 12) {
+        this.merges[i].validate = true
+      }  else {
         // El resto
         this.merges[i].validate = true
       }
     }
+
+    console.log(this.merges);
+
     return true
   }
 
@@ -608,6 +635,41 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
 
 
           break;
+          case 12:
+
+            var enlace = "https://autos.honda.com.pe/";
+
+              switch (this.campaign.type) {
+                case 3:
+                  if (this.campaign.encuesta_id) {
+                    enlace = "https://autos.honda.com.pe/encuesta/"+this.campaign.encuesta_id+"/"+person.token+"/";
+                  }
+                break;
+                case 1:
+                  enlace = "https://autos.honda.com.pe/sms/?sms_param="+person.token;
+                break;
+                case 2:
+                  enlace = "https://autos.honda.com.pe/recompra-honda/?sms_param="+person.token;
+                break;
+                case 8:
+                  enlace = "https://autos.honda.com.pe/sms/?sms_param="+person.token;
+                break;
+              }
+              
+            this.template_preview = this.template_preview.replace(this.merges[i].name, enlace)
+          break;
+
+          case 13: 
+
+          var link = "";
+          if (this.merges[i].link) {
+            link = this.merges[i].link;
+          }
+
+          this.template_preview = this.template_preview.replace(this.merges[i].name, link)
+
+
+          break;
       }
     }
 
@@ -633,8 +695,6 @@ export class LoyaltyCampaignsWhatsappAddComponent implements OnInit {
       }
     }
   }
-
-
 
 
 }

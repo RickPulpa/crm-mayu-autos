@@ -77,3 +77,29 @@ p.sub-tittle.m-0 {
 .bg-saldo {
     background-color: rgb(169, 15, 17);
 }
+
+/* Asegúrate de que el botón sea pequeño y el texto sea blanco */
+.btn-custom-edit {
+    padding: 5px; /* Ajusta el padding si es necesario */
+    font-size: 10px; /* Tamaño de fuente pequeño */
+    background-color: transparent; /* Fondo transparente para ver mejor el color del texto */
+    border: none; /* Sin borde para un aspecto limpio */
+}
+
+.btn-custom-edit .app-feather-icons {
+    color: rgb(185, 49, 49); /* Color del icono blanco */
+}
+
+
+.bg-invitaciones, .btn-invitaciones {
+    background-color: #eca541 !important;
+}
+
+
+.bg-planning .btn-planning{
+    background-color: #8c2076!important;
+}
+
+.btn-planning.b-r-4.card-body {
+    background: #8c2076!important;
+}

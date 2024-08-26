@@ -29,6 +29,7 @@
                 </div>
 
                 <br>
+
                 <div class="row dropzone-custom" *ngIf="rows.length == 0">
                     <div class="col-sm-12">
                         <div class="card">
@@ -55,25 +56,87 @@
                     </div>
 
                 </div>
+
                 <div class="row" *ngIf="rows.length > 0">
                     <h5 class="m-b-10">*Se están mostrando los primeros {{rows_to_show.length}} registros del
                         excel importado. <small><b><u>(Total: {{rows.length}} registros)</u></b></small></h5>
-                    <div class="table-responsive">
-                        <table class="table table-concesionarios">
-                            <thead>
+
+                        <div class="table-responsive mb-5" *ngIf="audiencia.type == 'Genérico'">
+                            <table class="table table-dinamico">
+                                <thead>
+                                    <tr>
+                                        <th>Columna</th>
+                                        <th>Cabecera</th>
+                                        <th>Campo seleccionado</th>
+                                        <th>Validar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let cabecera of cabeceras; let i = index">
+                                        <td>{{ getColumnName(i) }}</td>
+                                        <td>{{ cabecera }}</td>
+                                        
+                                        <td>
+                                            <select class="js-example-basic-multiple"
+                                                    (change)="onSelectOption(cabecera, $event, i)"
+                                                    [(ngModel)]="selectedOptions[i]">
+                                                    <option value="" [selected]="!selectedOptions[i]"> - </option>
+                                                    <option *ngFor="let option of getAvailableOptions(i)"
+                                                            [value]="option.name"
+                                                            [selected]="selectedOptions[i] === option.name">
+                                                        {{ option.texto }}
+                                                    </option>
+                                            </select>
+                                        </td>
+                                          
+                                        <td>
+                                            <input type="checkbox" (change)="onToggleValidation(i)" [checked]="validations[i]" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="table-responsive mb-5" *ngIf="habilito_dealer_generico">
+                            <table class="table table-dinamico">
+                              <thead>
                                 <tr>
-                                    <th *ngFor="let cabecera of cabeceras" class="text-center" scope="col">{{cabecera}}
-                                    </th>
+                                  <th>Dealer</th>
+                                  <th>Seleccione Verdadero Dealer</th>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                <tr *ngFor="let row_to_show of rows_to_show">
-                                    <td class="text-center" *ngFor="let cabecera of cabeceras">{{row_to_show[cabecera]}}
-                                    </td>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let dealer_generico of dealer_genericos; let i = index">
+                                  <td>{{ dealer_generico }}</td>
+                                  <td>
+                                    <select class="js-example-basic-multiple" (change)="onSelectChange(dealer_generico, $event.target.value)">
+                                      <option value="">Seleccione valor</option>
+                                      <option *ngFor="let dealer of dealers" [value]="dealer.id">{{ dealer.name }}</option>
+                                    </select>
+                                  </td>
                                 </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                              </tbody>
+                            </table>
+                          </div>
+                          
+                        
+                        
+                        <div class="table-responsive">
+                            <table class="table table-concesionarios">
+                                <thead>
+                                    <tr>
+                                        <th *ngFor="let cabecera of cabeceras" class="text-center" scope="col">{{cabecera}}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let row_to_show of rows_to_show">
+                                        <td class="text-center" *ngFor="let cabecera of cabeceras">{{row_to_show[cabecera]}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                 </div>
 
                 <button (click)="generate_audience()" class="btn btn-primary">¡Generar audiencia!</button>

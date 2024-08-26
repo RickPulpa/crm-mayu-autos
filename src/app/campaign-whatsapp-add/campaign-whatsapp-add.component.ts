@@ -39,7 +39,9 @@ export class CampaignWhatsappAddComponent implements OnInit {
     asunto: '',
     type: 0,
     encuesta_id: null,
-    fecha_lanzamiento: null
+    fecha_lanzamiento: null,
+    fecha_fin: null,
+    prueba: 0
   }
 
   type_of_envio = [
@@ -323,7 +325,6 @@ export class CampaignWhatsappAddComponent implements OnInit {
   }
 
   async addCampaign() {
-    return 0
 
     console.log('CAMPAIGN', this.campaign)
     console.log('test_audience', this.test_audience)
@@ -351,6 +352,10 @@ export class CampaignWhatsappAddComponent implements OnInit {
       return 0
     }
 
+    if (!this.campaign.fecha_fin) {
+      Swal.fire('Debe seleccionar una fecha culminación para la campaña', '', 'error')
+      return 0
+    }
 
     if (!this.campaign.type) {
       Swal.fire('Debe seleccionar el tipo de envio', '', 'error')
@@ -399,7 +404,10 @@ export class CampaignWhatsappAddComponent implements OnInit {
       asunto: '',
       type: 0,
       encuesta_id: null,
-      fecha_lanzamiento: null
+      fecha_lanzamiento: null,
+      fecha_fin: null,
+      prueba: 0
+
     }
     this.merges = []
     this.person_selected = null
