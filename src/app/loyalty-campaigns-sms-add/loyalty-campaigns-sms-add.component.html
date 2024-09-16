@@ -56,7 +56,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
+                        <div class="col-12 col-md-12">
                             <div class="form-group">
                                 <div class="media">
                                     <label class="col-form-label m-r-10"> Campaña de Prueba </label>
@@ -70,15 +70,21 @@
                         </div>
                         
                         
-                       
+                        <div class="media-body icon-state">
+                            <label class="switch">
+                                <input [(ngModel)]="asunto_dinamico" (change)="onAsuntoDinamicoChange($event)" type="checkbox">
+                                <span class="switch-state"></span>
+                            </label>
+                            <label class="col-form-label m-r-10">Habilitar Mensaje Dinámico Según Modelo Comunicación</label>
+                        </div>
 
-                        <div class="col-12 mt-10">
+                        <div class="col-12 mt-10" *ngIf="campaign.asunto_dinamico != 1" >
                             <div class="form-group">
                                 <label class="col-form-label pt-0">Ingrese mensaje <span class="font-danger">*</span></label>
                                 <textarea class="form-control" 
                                           [(ngModel)]="htmlContent"
                                           (input)="handleInput($event)" 
-                                          maxlength="500"
+                                          maxlength="300"
                                           style="height: 100px;">
                                 </textarea>
                                 <small class="text-muted">
@@ -104,12 +110,62 @@
                             </div>
                             
                         </div>
+
+                        <div class="col-12 m-t-20 mensaje_merge" *ngIf="campaign.asunto_dinamico == 1"  [ngClass]="{'active': campo_dinamico_validation}" >
+                            <h6 class="m-b-20">Mensaje dinámico:</h6>
+                        
+                            <div class="form-group" >
+                                <div class="row" *ngFor="let model of list_of_models; let j = index">
+                                    <div class="form-group row">
+                                        <label class="col-12 col-md-12" for="">
+                                            <u><b>{{ model.modelo ? model.modelo : 'Sin modelo' }}</b></u>
+                                        </label>
+                                        <div class="col-12 col-md-9">
+
+                                            <label class="col-form-label pt-0">Ingrese mensaje <span class="font-danger">*</span></label>
+                                            <textarea class="form-control" 
+                                                    [(ngModel)]="modelAsuntoValues[model.modelo]"
+                                                    (input)="onModelInputChange(model.modelo, $event, j)"
+                                                    maxlength="300"
+                                                    style="height: 100px;">
+                                            </textarea>
+
+
+                                            <small class="text-muted">
+                                                <label 
+                                                  [ngClass]="{'excede': characterCount > 150, 'no_excede': characterCount <= 150}">
+                                                  {{modelCantidades[model.modelo] ? modelCantidades[model.modelo] : 0 }}
+                                                </label>/150 caracteres.
+                                                <label >
+                                                  Los valores dinámicos no se toman en cuenta en el conteo de caracteres, ya que son variables.
+                                                </label>
+                                              </small>
+                                           
+                                        </div>
+
+                                        <div class="button-group mt-2 mb-2">
+                                            <button *ngFor="let button of buttonsArray" 
+                                                    type="button" 
+                                                    class="boton-merge btn" 
+                                                    [ngClass]="button.class" 
+
+                                                    (click)="addWordVariable(model.modelo, $event, button.value)">
+                                                {{ button.text }}
+                                            </button>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         
                         
                         
 
                         <div class="mt-10 mb-5 col-12" *ngIf="mergeVariables.length > 0">
                             <h6>Se encontró {{mergeVariables.length}} campo(s) dinámico(s) en este template.</h6>
+
+                            
                             <ul class="row">
                                 <li class="merge" *ngFor="let merge of mergeVariables">{{merge}}</li>
                             </ul>
@@ -121,56 +177,62 @@
                                 <div *ngIf="merges.length > 0" class="mt-20">
                                     <h5>Campos dinámicos: </h5>
                                     <div class="row m-t-30">
-                                        <div *ngFor="let merge of merges; let i = index"
-                                            class="col-12 m-t-20 campo_merge" [ngClass]="{'active': merge.validate}">
 
-                                            <h6 class="m-b-20">Campo dinámico: <b>{{merges[i].name}}</b> </h6>
+                                        <ng-container   *ngFor="let merge of merges; let i = index"  >
 
-                                            <div class="form-group">
-                                                <label for="">Categoría de contenido</label>
-                                                <ng-select bindValue="id" bindLabel="name"
-                                                    (change)="pre_validate_merges()" [(ngModel)]="merges[i].type"
-                                                    [items]="type_discriminacion_merges"
-                                                    class="js-example-basic-multiple">
-                                                </ng-select>
-                                            </div>
+                                            <div [ngClass]="{'active': merge.validate}" *ngIf="merges[i].name !== '#MERGE_message_dinamico'">
 
-
-                                            <div class="form-group" *ngIf="merges[i].type == 2">
-                                                <div class="row" *ngFor="let model of list_of_models; let j = index">
-                                                    <div class="form-group row">
-                                                        <label class="col-12 col-md-12"
-                                                            for=""><u><b>{{model.modelo}}</b></u>
-                                                        </label>
-                                                        <div class="col-12 col-md-9">
-                                                            <input *ngIf="merges[i].subtype == 1" class="form-control"
-                                                                type="text" [(ngModel)]="merges[i].items[j].contenido"
-                                                                (ngModelChange)="pre_validate_merges()" placeholder="">
+                                                <h6 class="m-b-20">Campo dinámico: <b>{{merges[i].name}}</b> </h6>
+    
+                                                <div class="form-group">
+                                                    <label for="">Categoría de contenido</label>
+                                                    <ng-select bindValue="id" bindLabel="name"
+                                                        (change)="pre_validate_merges()" [(ngModel)]="merges[i].type"
+                                                        [items]="type_discriminacion_merges"
+                                                        class="js-example-basic-multiple">
+                                                    </ng-select>
+                                                </div>
+    
+    
+                                                <div class="form-group" *ngIf="merges[i].type == 2">
+                                                    <div class="row" *ngFor="let model of list_of_models; let j = index">
+                                                        <div class="form-group row">
+                                                            <label class="col-12 col-md-12"
+                                                                for=""><u><b>{{model.modelo}}</b></u>
+                                                            </label>
+                                                            <div class="col-12 col-md-9">
+                                                                <input *ngIf="merges[i].subtype == 1" class="form-control"
+                                                                    type="text" [(ngModel)]="merges[i].items[j].contenido"
+                                                                    (ngModelChange)="pre_validate_merges()" placeholder="">
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
-
-                                            <div class="form-group" *ngIf="merges[i].type == 13">
-                                                <div class="row">
-                                                    <div class="form-group row">
-                                                        <label class="col-12 col-md-12"
-                                                            for=""><u><b> Ingrese Enlace dinámico </b></u>
-                                                        </label>
-                                                        <div class="col-12 col-md-9">
-                                                            <input class="form-control"
-                                                                    type="text" 
-                                                                    [(ngModel)]="merges[i].link" 
-                                                                    (ngModelChange)="pre_validate_merges()" 
-                                                                    placeholder="">
-
+    
+                                                <div class="form-group" *ngIf="merges[i].type == 13">
+                                                    <div class="row">
+                                                        <div class="form-group row">
+                                                            <label class="col-12 col-md-12"
+                                                                for=""><u><b> Ingrese Enlace dinámico </b></u>
+                                                            </label>
+                                                            <div class="col-12 col-md-9">
+                                                                <input class="form-control"
+                                                                        type="text" 
+                                                                        [(ngModel)]="merges[i].link" 
+                                                                        (ngModelChange)="pre_validate_merges()" 
+                                                                        placeholder="">
+    
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
+                                            
+    
                                             </div>
+
+                                        </ng-container>
+
                                         
-
-                                        </div>
                                     </div>
 
                                 </div>

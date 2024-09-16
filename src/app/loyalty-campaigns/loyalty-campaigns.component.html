@@ -287,6 +287,7 @@
             </div>
         </div>
     </div>
+
     
     
 </div>
@@ -355,8 +356,7 @@
 
                         <div class="col-12 col-md-6">
                             <div class="form-group row">
-                                <label class="col-sm-3 col-form-label">Fecha de
-                                    inicio Lanzamiento</label>
+                                <label class="col-sm-3 col-form-label">Fecha de inicio Lanzamiento Campaña</label>
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_lanzamiento_inicio"
@@ -368,7 +368,7 @@
                         </div>
                         <div class="col-12 col-md-6">
                             <div class="form-group row">
-                                <label class="col-sm-3 col-form-label">Fecha Fin Lanzamiento </label>
+                                <label class="col-sm-3 col-form-label">Fecha Fin Lanzamiento Campaña </label>
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_lanzamiento_fin"
@@ -397,6 +397,7 @@
                         </div>
                         
 
+                        <!-- 
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <div class="col-form-label">Tipo de filtro</div>
@@ -406,7 +407,7 @@
                                 </ng-select>
                             </div>
                         </div>
-                   
+                        -->
 
                         <div class="col-12">
                             <h5><u>Filtros adicionales</u></h5>
@@ -457,6 +458,7 @@
                                 <th class="text-center" scope="col">Fecha</th>
                                 <th class="text-center" scope="col">Tipo de campaña</th>
                                 <th class="text-center" scope="col">Audiencia (Personas)</th>
+                                <th class="text-center" scope="col">Envíos Exitosos</th>
                                 <th class="text-center" scope="col">Estado</th>
                                 <th class="text-center" scope="col">Lanzamiento Programado</th>
                                 <th class="text-center" scope="col">Fin de Campaña</th>
@@ -471,6 +473,8 @@
                                     <span class="badge badge-{{c.type_color}}">{{c.type_name}}</span>
                                 </td>
                                 <td class="text-center">{{c.cantidadPersonas}}</td>
+                                <td class="text-center">{{c.successfulDeliveries}}</td>
+
                                 <td class="text-center">
 
                                     <span *ngIf="c.status != 'Cargando'">
@@ -486,10 +490,10 @@
                                 <td class="text-center">
                                     <div *ngIf="c.status == 'Enviada'">
                                         <a *ngIf="c.type == 3" target="_blank"
-                                            href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte/{{c.id}}"><i
+                                            href="https://honda4w.mayucrm.com/Encuesta_Reporte/generar_reporte/{{c.id}}"><i
                                                 class="fa fa-file-excel-o text-green"></i></a>
                                         <a *ngIf="c.type != 3" target="_blank"
-                                            href="https://leads.pulpa.digital/Audiencia_Reporte/generar_reporte/{{c.audienceID}}/{{c.campaignID}}"><i
+                                            href="https://honda4w.mayucrm.com/Audiencia_Reporte/generar_reporte/{{c.audienceID}}/{{c.campaignID}}"><i
                                                 class="fa fa-file-excel-o text-green"></i></a>
                                     </div>
 

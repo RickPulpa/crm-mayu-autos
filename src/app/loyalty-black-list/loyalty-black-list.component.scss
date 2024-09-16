@@ -63,3 +63,15 @@ button.btn.btn-success-honda.button_filter__collapse {
     width: 100%; /* Ajusta el tamaño de los inputs */
   }
   
+    .table td {
+        border: #ced4da solid 1px;
+    }
+
+    div#contador {
+        background: #000000;
+        color: white;
+        width: 300px;
+        padding: 10px;
+        margin: 10px 20px !important;
+        border-radius: 8px;
+    }

@@ -26,6 +26,13 @@ async get_person_black_list_filter(filtros) {
   return response
 }
 
+async get_person( id: any) {
+  const data = new FormData()
+  data.append('id', id)
+  const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}BlackList/get_persona`, data))
+  return response
+}
+
 async eliminar_person( encuesta_id: any) {
   const data = new FormData()
   data.append('id', encuesta_id)
@@ -46,6 +53,14 @@ async new_persons_person_black_list( agregado: any) {
   data.append('data', JSON.stringify(agregado));
 
   const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}BlackList/new_persons_person_black_list`, data))
+  return response
+}
+
+async edit_person_black_list( agregado: any) {
+  const data = new FormData()
+  data.append('data', JSON.stringify(agregado));
+
+  const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}BlackList/editar_person_black_list`, data))
   return response
 }
 

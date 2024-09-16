@@ -19,6 +19,7 @@ import Swal from 'sweetalert2'
 export class LoyaltyCampaignsAddComponent implements OnInit {
 
   prueba: boolean = false; 
+  asunto_dinamico: boolean = false; 
 
   campaign = {
     audience_id: null,
@@ -29,7 +30,9 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     encuesta_id: null,
     fecha_lanzamiento: null,
     fecha_fin: null,
-    prueba: 0
+    prueba: 0,
+    asunto_dinamico: 0
+
   }
 
   type_of_envio = [
@@ -173,11 +176,16 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
   }
 
   async generate_merges() {
+
     const merges = this.extractMergeVariables(this.campaign.template.html)
     console.log('merges', merges)
     console.log('list_of_models :', this.list_of_models)
+
     this.merges = []
+
+
     if (merges) {
+
       for (let index = 0; index < merges.length; index++) {
         const merge = merges[index];
         this.merges.push({
@@ -189,6 +197,17 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
         })
       }
 
+        
+      if ( this.campaign.asunto_dinamico == 1) {
+        this.merges.push({
+          'name': "#MERGE_asunto",
+          'type': 13,
+          'subtype': 1,
+          'validate': false,
+          'items': []
+        })  
+      }
+    
 
       for (let i = 0; i < this.merges.length; i++) {
         if (this.list_of_models) {
@@ -209,7 +228,6 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
         this.preSetearValues()
       }
 
-
       if (merges.length == 1) {
         Swal.fire(`Se encontró ${merges.length} campo dinámico en la plantilla.`, '', 'info')
       } else if (merges.length > 1) {
@@ -220,6 +238,31 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     }
   }
 
+  modelAsuntoValues: string[] = []; // Array para almacenar los valores
+  campo_dinamico_validation: boolean = true;
+
+  onModelInputChange(modelo: string, event: Event, index: number): void {
+    const inputElement = event.target as HTMLInputElement;
+    const inputValue = inputElement.value;
+    this.modelAsuntoValues[modelo] = inputValue;   
+
+    this.merges.forEach(merge => {
+        if (merge.name === "#MERGE_asunto") {
+            merge.items.forEach(item => {
+                if (item.nombre.modelo === modelo) {
+                    item.contenido = inputValue; 
+                }
+            });
+
+            const allHaveContent = merge.items.every(item => item.contenido !== null && item.contenido.trim() !== '');
+            this.campo_dinamico_validation = allHaveContent; // Actualizar la validación
+        }
+    });
+
+    console.log(this.merges);
+}
+
+  
   preSetearValues() {
     if (this.campaign.type == 5) {
       // Cuando es bienvenida
@@ -320,6 +363,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     console.log('MERGES', this.merges)
     const validate_merges = this.pre_validate_merges(true)
 
+
+
     if (!this.campaign.name) {
       Swal.fire('Debe escribir el nombre de la campaña', '', 'error')
       return 0
@@ -335,6 +380,10 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       return 0
     }
 
+    if (!this.campo_dinamico_validation) {
+      Swal.fire('Complete asuntos dinámicos de la campaña', '', 'error')
+      return 0
+    }
 
     if (!this.campaign.fecha_lanzamiento) {
       Swal.fire('Debe seleccionar una fecha de lanzamiento para la campaña', '', 'error')
@@ -375,14 +424,65 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
   onPruebaChange(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
 
-    if (inputElement) {
+    if (inputElement.checked) {
       this.campaign.prueba = 1;
     } else {
       this.campaign.prueba = 0;
     }
-    
+    console.log(this.campaign.prueba);
+
   }
 
+
+  onAsuntoDinamicoChange(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+  
+    if (inputElement.checked) {
+      this.campaign.asunto_dinamico = 1;
+      this.campaign.asunto = "*|MERGE47|*"
+  
+      if (this.merges.length > 0 && !this.merges.some(merge => merge.name === "#MERGE_asunto")) {
+        if (this.campaign.asunto_dinamico === 1) {
+          this.merges.push({
+            'name': "#MERGE_asunto",
+            'type': 13,
+            'subtype': 1,
+            'validate': false,
+            'items': []
+          });
+        }
+      }
+  
+      const mergeIndex = this.merges.findIndex(merge => merge.name === "#MERGE_asunto");
+  
+      if (mergeIndex !== -1 && this.list_of_models) {
+        for (let j = 0; j < this.list_of_models.length; j++) {
+          const modelo_to_add = {
+            nombre: this.list_of_models[j],
+            contenido: null,
+            show: true
+          };
+          this.merges[mergeIndex].items.push(modelo_to_add);
+        }
+      }
+
+      this.campo_dinamico_validation = false;
+
+  
+    } else {
+      this.campaign.asunto_dinamico = 0;
+      this.campaign.asunto = ""
+      const mergeIndex = this.merges.findIndex(merge => merge.name === "#MERGE_asunto");
+      if (mergeIndex !== -1) {
+        this.merges.splice(mergeIndex, 1);
+      }
+
+      this.campo_dinamico_validation = true;
+
+    }
+
+  }
+  
 
   async mandar_campaign() {
     const res = <any>await this.campaignService.makeCampaign({
@@ -409,7 +509,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       encuesta_id: null,
       fecha_lanzamiento: null,
       fecha_fin: null,
-      prueba: 0
+      prueba: 0,
+      asunto_dinamico: 0
     }
     this.merges = []
     this.person_selected = null
@@ -480,6 +581,8 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
         }
 
         this.merges[i].validate = validate__tmp
+      } else if (this.merges[i].type == 13) {
+        this.merges[i].validate = true
       } else {
         // El resto
         this.merges[i].validate = true

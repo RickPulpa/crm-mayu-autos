@@ -89,3 +89,15 @@ p.sub-tittle.m-0 {
 .btn-planning.b-r-4.card-body {
     background: #8c2076!important;
 }
+
+#mensaje-costo {
+    background-color: #f9f9f9; /* Color de fondo suave */
+    border-left: 5px solid #4CAF50; /* Barra izquierda de color para destacar */
+    padding: 15px; /* Espaciado interno */
+    margin: 20px 0; /* Espaciado superior e inferior */
+    font-family: Arial, sans-serif; /* Fuente legible */
+    font-size: 16px; /* Tamaño de fuente cómodo */
+    color: #333; /* Color de texto */
+    border-radius: 5px; /* Bordes ligeramente redondeados */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Sombra ligera para dar profundidad */
+}

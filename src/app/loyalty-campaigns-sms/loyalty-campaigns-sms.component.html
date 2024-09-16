@@ -360,8 +360,7 @@
 
                         <div class="col-12 col-md-6">
                             <div class="form-group row">
-                                <label class="col-sm-3 col-form-label">Fecha de
-                                    inicio Lanzamiento</label>
+                                <label class="col-sm-3 col-form-label">Fecha de inicio Lanzamiento Campaña</label>
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_lanzamiento_inicio"
@@ -373,7 +372,7 @@
                         </div>
                         <div class="col-12 col-md-6">
                             <div class="form-group row">
-                                <label class="col-sm-3 col-form-label">Fecha Fin Lanzamiento </label>
+                                <label class="col-sm-3 col-form-label">Fecha Fin Lanzamiento Campaña </label>
                                 <div class="col-sm-9">
                                     <input class="form-control digits"
                                         [(ngModel)]="filtros.fecha_lanzamiento_fin"
@@ -402,7 +401,7 @@
                             </div>
                         </div>
                         
-
+                        <!--
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <div class="col-form-label">Tipo de filtro</div>
@@ -412,7 +411,7 @@
                                 </ng-select>
                             </div>
                         </div>
-                   
+                        -->
 
                         <div class="col-12">
                             <h5><u>Filtros adicionales</u></h5>
@@ -491,10 +490,10 @@
                                     <div *ngIf="c.status == 'Enviada'">
 
                                         <a *ngIf="c.type == 3" target="_blank"
-                                            href="https://leads.pulpa.digital/Encuesta_Reporte/generar_reporte_campaign_sms/{{c.id}}"><i
+                                            href="https://honda4w.mayucrm.com/Encuesta_Reporte/generar_reporte_campaign_sms/{{c.id}}"><i
                                                 class="fa fa-file-excel-o text-green"></i></a>
                                         <a *ngIf="c.type != 3" target="_blank"
-                                            href="https://leads.pulpa.digital/Audiencia_Reporte/generar_reporte_campaign_sms/{{c.id}}"><i
+                                            href="https://honda4w.mayucrm.com/Audiencia_Reporte/generar_reporte_campaign_sms/{{c.id}}"><i
                                                 class="fa fa-file-excel-o text-green"></i>
                                         </a>
 

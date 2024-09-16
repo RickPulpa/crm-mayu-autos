@@ -299,6 +299,8 @@
                             <tr>
                                 <th scope="col">Nombre</th>
                                 <th scope="col">Correo electrónico</th>
+                                <th scope="col">Celular</th>
+
                                 <th scope="col">Fecha del lead</th>
                                 <th scope="col">Modelo</th>
                             </tr>
@@ -307,6 +309,7 @@
                             <tr *ngFor="let lead of leads">
                                 <th scope="row">{{lead.nombres}}</th>
                                 <td>{{lead.correo_electronico}}</td>
+                                <td>{{lead.celular}}</td>
                                 <td>{{lead.created_time}}</td>
                                 <td>{{lead.modelo}}</td>
                             </tr>

@@ -16,3 +16,16 @@
         background-color: rgba(0, 255, 0, 0.1);
     }
 }
+
+.media-body {
+    display: flex;
+    align-items: center !important /* Centra verticalmente los elementos dentro del div */
+}
+
+.switch {
+    margin-right: 10px; /* Ajusta el espacio entre el interruptor y el texto si es necesario */
+}
+
+label.col-form-label {
+    font-family: arial;
+}

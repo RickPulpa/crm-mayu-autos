@@ -1,32 +1,6 @@
 <app-breadcrumb [title]="'Black List'" [items]="['Black List']"></app-breadcrumb>
 
-<div class="row resumen-leads">
-    
 
-
-
-    <div class="col-12">
-        <div class="card">
-
-            <div class="card-body ">
-                <div class="card o-hidden">
-                    <div class="bg-reprogramado b-r-4 card-body text-white">
-                        <div class="media static-top-widget">
-                            <div class="media-body"><span
-                                    class="nombre-estado-cliente m-0"> Total </span>
-                                <h5 class="number-estado-cliente mb-0 counter"
-                                    CountTo="" from="0"
-                                    duration="1">{{detallado_person.total}}
-                                </h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div>
 
 <div class="col-12">
     <div class="card-body card-body-filtros">
@@ -132,6 +106,55 @@
                     </div>
                 </div>
                 <div class="card-body">
+
+                    <div class="container m-5">
+
+                            
+                        <button type="button" 
+                                class="btn" 
+                                [class.btn-outline-primary]="mostrar !== 'email'" 
+                                [class.btn-primary]="mostrar === 'email'"
+                                style="margin-right: 10px;" 
+                                (click)="mostrar_encuestas('email')" 
+                                [disabled]="mostrar === 'email'">Email <i class="fa fa-envelope"></i></button>
+
+                        <button type="button" 
+                                class="btn" 
+                                [class.btn-outline-success]="mostrar !== 'whatsapp'" 
+                                [class.btn-success]="mostrar === 'whatsapp'"
+                                style="margin-right: 10px;" 
+                                (click)="mostrar_encuestas('whatsapp')" 
+                                [disabled]="mostrar === 'whatsapp'">WhatsApp <i class="fa fa-whatsapp"></i></button>
+                    
+                        
+                        <button type="button" 
+                                class="btn" 
+                                [class.btn-outline-secondary]="mostrar !== 'sms'" 
+                                [class.btn-secondary]="mostrar === 'sms'"
+                                (click)="mostrar_encuestas('sms')" 
+                                style="margin-right: 10px;" 
+
+                                [disabled]="mostrar === 'sms'">SMS <i class="fa fa-mobile"></i></button>
+
+
+                        <!-- Nuevo botón "Sin Canales" -->
+                        <!-- <button type="button" 
+                                class="btn" 
+                                [class.btn-outline-dark]="mostrar !== 'none'" 
+                                [class.btn-dark]="mostrar === 'none'"
+                                (click)="mostrar_encuestas('none')" 
+                                [disabled]="mostrar === 'none'">Sin Canales <i class="fa fa-ban"></i></button>
+                        -->
+                        </div>
+                    
+                    <div class="container m-5" id="contador">
+                        <b>
+                            Total Personas {{ mostrar === 'none' ? 'Sin Canal' : 'Canal ' + (mostrar | uppercase) }}:
+                        </b>
+                        {{ detallado_person.total }}
+                    </div>
+                    
+                    
                     <table class="table table-concesionarios">
                         <thead>
                             <tr>
@@ -154,15 +177,22 @@
                                 <td class="text-center">{{c.razon}}</td>
 
                                 <td class="text-center">
-                                    <div>
-                                        <p (click)="openDeleteConfirmationModal(c.id)" style="color:red; font-weight: bold;">
-                                            <i class="fa fa-trash-o"></i> 
+                                    <div class="d-flex justify-content-center">
+                                        <p (click)="openDeleteConfirmationModal(c.id)" style="color:red; font-weight: bold; margin-right: 10px;">
+                                            <i class="fa fa-trash-o"></i>
+                                        </p>
+                                        <p (click)="openEditonfirmationModal(c.id)" style="color:rgb(0, 0, 0); font-weight: bold;">
+                                            <i class="fa fa-pencil"></i>
                                         </p>
                                     </div>
                                 </td>
+                                
+                                
                             </tr>
                         </tbody>
                     </table>
+
+
                 </div>
             </div>
             

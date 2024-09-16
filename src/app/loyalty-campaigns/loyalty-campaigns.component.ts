@@ -143,17 +143,33 @@ export class LoyaltyCampaignsComponent implements OnInit {
       const [anio, mes] = mesAnio.split('-').map(Number);
       const primerDiaMes = new Date(anio, mes - 1, 1);
       const ultimoDiaMes = new Date(anio, mes, 0);
-
+      
+      // Obtener el año y mes actual
+      const fechaActual = new Date();
+      const anioActual = fechaActual.getFullYear();
+      const mesActual = fechaActual.getMonth() + 1; // getMonth() devuelve el mes en base 0
+  
       this.filtros.fecha_inicio = primerDiaMes.toISOString().split('T')[0];
-      this.filtros.fecha_fin = ultimoDiaMes.toISOString().split('T')[0];
-
+  
+      if (anio === anioActual && mes === mesActual) {
+        // Si es el mes y año actual, usar la fecha actual
+        this.filtros.fecha_fin = fechaActual.toISOString().split('T')[0];
+      } else {
+        // De lo contrario, usar el último día del mes
+        this.filtros.fecha_fin = ultimoDiaMes.toISOString().split('T')[0];
+      }
+  
+      this.filtros.fecha_lanzamiento_inicio = '';
+      this.filtros.fecha_lanzamiento_fin = '';
+  
       // Actualizar los campos de fecha con el rango del mes seleccionado
       this.fechaMin = this.filtros.fecha_inicio;
       this.fechaMax = this.filtros.fecha_fin;
-
+  
       this.updateDateInputs();
     }
   }
+  
 
   updateCalendar() {
     this.setearFechas();

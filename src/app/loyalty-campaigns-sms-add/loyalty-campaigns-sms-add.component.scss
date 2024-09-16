@@ -4,6 +4,27 @@
 
 } 
 
+.mensaje_merge {
+  border: 2px solid red;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-radius: 25px;
+  padding-left: 20px;
+  padding-right: 20px;
+  background-color: rgba(255, 0, 0, 0.1);
+  margin-bottom: 9px;
+
+  ng-select{
+      background-color: white !important;
+  }
+
+  &.active {
+      border: 2px solid green;
+      background-color: rgba(0, 255, 0, 0.1);
+  }
+}
+
+
 .btn-merge:hover{
   color: white;
   background-color: rgb(124, 156, 216); ;
@@ -64,4 +85,17 @@
   font-size: 14px;
   color: #333;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.media-body {
+  display: flex;
+  align-items: center !important /* Centra verticalmente los elementos dentro del div */
+}
+
+.switch {
+  margin-right: 10px; /* Ajusta el espacio entre el interruptor y el texto si es necesario */
+}
+
+label.col-form-label {
+  font-family: arial;
 }

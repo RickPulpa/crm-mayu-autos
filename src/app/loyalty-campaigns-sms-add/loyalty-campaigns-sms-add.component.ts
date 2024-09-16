@@ -8,6 +8,7 @@ import { EncuestaService } from '../shared/services/encuesta.service'
 import { Router } from '@angular/router';
 
 import Swal from 'sweetalert2'
+import { validateHeaderValue } from 'http';
 @Component({
   selector: 'app-loyalty-campaigns-sms-add',
   templateUrl: './loyalty-campaigns-sms-add.component.html',
@@ -15,6 +16,7 @@ import Swal from 'sweetalert2'
 })
 export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   prueba: boolean = false; 
+  asunto_dinamico: boolean = false; 
 
   campaign = {
     audience_id: null,
@@ -25,7 +27,9 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     encuesta_id: null,
     fecha_lanzamiento: null,
     fecha_fin: null,
-    prueba: 0
+    prueba: 0,
+    asunto_dinamico: 0
+
   }
 
   
@@ -119,6 +123,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   updateButtonsArray(): void {
     if (this.campaign.type === 5) {
       this.buttonsArray = [
+        /*
         { text: 'Agregar Modelo de Banner', value: '#MERGE_bienvenida_modelo_banner', class: 'btn-merge' },
         { text: 'Agregar Elección', value: '#MERGE_bienvenida_modelo_eleccion', class: 'btn-merge' },
         { text: 'Agregar Sensing', value: '#MERGE_bienvenida_has_sensing', class: 'btn-merge' },
@@ -126,19 +131,25 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
         { text: 'Agregar Vendedor', value: '#MERGE_bienvenida_vendedor', class: 'btn-merge' },
         { text: 'Agregar Jefe PV', value: '#MERGE_bienvenida_jefepv', class: 'btn-merge' },
         { text: 'Agregar Dealer', value: '#MERGE_bienvenida_dealer', class: 'btn-merge' },
+        { text: 'Agregar Link Dinámico', value: '#MERGE_link_dinamico', class: 'btn-merge' }, */
+
         { text: 'Agregar Link Campaña', value: '#MERGE_LINK', class: 'btn-merge' },
-        { text: 'Agregar Link Dinámico', value: '#MERGE_link_dinamico', class: 'btn-merge' },
 
       ];
     } else {
       this.buttonsArray = [
-        { text: 'Agregar Modelo', value: '#MERGE_modelo', class: 'btn-merge' },
-        { text: 'Agregar Dealer', value: '#MERGE_dealer_mailing', class: 'btn-merge' },
+       
         { text: 'Agregar Link Campaña', value: '#MERGE_LINK', class: 'btn-merge' },
-        { text: 'Agregar Link Dinámico', value: '#MERGE_link_dinamico', class: 'btn-merge' },
+        
+       
 
-        { text: 'ID de Encuesta', value: '#MERGE_id_encuesta', class: 'btn-merge' },
-        { text: 'Token', value: '#MERGE_token', class: 'btn-merge' }
+        /*
+          { text: 'Agregar Modelo', value: '#MERGE_modelo', class: 'btn-merge' },
+          { text: 'Agregar Dealer', value: '#MERGE_dealer_mailing', class: 'btn-merge' },
+          { text: 'Agregar Link Dinámico', value: '#MERGE_link_dinamico', class: 'btn-merge' },
+          { text: 'ID de Encuesta', value: '#MERGE_id_encuesta', class: 'btn-merge' },
+          { text: 'Token', value: '#MERGE_token', class: 'btn-merge' } 
+        */
       ];
     }
   }
@@ -169,7 +180,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     const res = <any>await this.audienceService.get_tipos_de_discriminacion_merge(this.campaign)
     if (res.success) {
       this.type_discriminacion_merges = res.res
-      console.log(this.type_discriminacion_merges)
     }
   }
 
@@ -185,10 +195,10 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
   async generate_merges(html) {
     const merges = this.extractMergeVariables(html)
-    console.log('merges', merges)
-    console.log('list_of_models :', this.list_of_models)
+    
     this.merges = []
     if (merges) {
+
       for (let index = 0; index < merges.length; index++) {
         const merge = merges[index];
         this.merges.push({
@@ -200,6 +210,15 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
         })
       }
 
+      if ( this.campaign.asunto_dinamico == 1) {
+        this.merges.push({
+          'name': "#MERGE_message_dinamico",
+          'type': 14,
+          'subtype': 1,
+          'validate': false,
+          'items': []
+        })  
+      }
 
       for (let i = 0; i < this.merges.length; i++) {
         if (this.list_of_models) {
@@ -226,7 +245,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   preSetearValues() {
     if (this.campaign.type == 5) {
       // Cuando es bienvenida
-      console.log('BIENVENIDA MERGES', this.merges)
       for (let i = 0; i < this.merges.length; i++) {
 
         switch (this.merges[i].name) {
@@ -299,7 +317,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
   add_campaign() {
     const res = this.extractMergeVariables(this.htmlContent)
-    console.log('MERGES : ', res)
   }
   
   extractMergeVariables(htmlContent: string): string[] {
@@ -312,12 +329,14 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
   async get_audience(audiencia) {
 
+    this.merges = []
+    this.mergeVariables = [];
+
     if (audiencia.id) {
       const res = <any>await this.audienceService.get_opciones_por_audiencia_sms(audiencia.id)
 
-
       if (res.success) {
-       
+    
         this.list_of_models = res.res
         this.test_audience = res.persons
 
@@ -331,6 +350,12 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
           this.test_audience[i].nombres = new_name
         }
 
+        if (this.campaign.asunto_dinamico) {
+          this.actualizar_asunto_dinamico(true);
+        } else {
+          this.actualizar_asunto_dinamico(false);
+        }
+
 
       }
     }
@@ -338,10 +363,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
   async addCampaign() {
 
-
-    console.log('CAMPAIGN', this.campaign)
-    console.log('test_audience', this.test_audience)
-    console.log('MERGES', this.merges)
     const validate_merges = this.pre_validate_merges(true)
 
 
@@ -373,6 +394,20 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       Swal.fire('Debe seleccionar el tipo de envio', '', 'error')
       return 0
     }
+
+    if (this.campaign.asunto_dinamico == 1) {
+        if (!this.campo_dinamico_validation) {
+          Swal.fire('Complete todos los mensajes por modelo ', '', 'error')
+          return 0
+        }
+    } else {
+      if (!this.htmlContent) {
+        Swal.fire('Ingrese un mensaje a enviar', '', 'error')
+        return 0
+      }
+    }
+    
+
 
     if (validate_merges) {
       // Swal.fire('Success - Debería grabar', '', 'success')
@@ -431,7 +466,9 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       encuesta_id: null,
       fecha_lanzamiento: null,
       fecha_fin: null,
-      prueba: 0
+      prueba: 0,
+      asunto_dinamico: 0
+
     }
     this.merges = []
     this.person_selected = null
@@ -443,6 +480,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   actualizar_tipo_envio(){
     this.actualizar_textarea();
     this.pre_validate_merges();
+    this.actualizar_mensajes_dinamicos();
+
   }
 
   pre_validate_merges(mostrarAlerta = false) {
@@ -493,7 +532,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
         this.merges[i].validate = true
       } else if (this.merges[i].type == 4) {
 
-        console.log("hola");
         // ENCUESTA
         let validate__tmp = true
 
@@ -505,7 +543,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
           }
         }
 
-        console.log("Pasó el punto 1");
 
 
         if (!this.campaign.encuesta_id) {
@@ -525,13 +562,11 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       }
     }
 
-    console.log(this.merges);
 
     return true
   }
 
   select_person(person) {
-    console.log(person)
     this.changePreview(person)
     let person_info = JSON.stringify(person)
     Swal.fire({
@@ -570,6 +605,154 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     }
   }
 
+  modelAsuntoValues: string[] = [];
+  modelCantidades: string[] = [];
+  campo_dinamico_validation: boolean = true;
+
+  addWordVariable(modelo: string, event: Event, word: string): void {
+
+      if(!this.modelAsuntoValues[modelo]){
+        this.modelAsuntoValues[modelo] = '';
+      }
+
+      var variable =this.modelAsuntoValues[modelo] + ' ' + word;
+
+      
+      this.updateModelValues(modelo, variable);
+  }
+  
+  onModelInputChange(modelo: string, event: Event, index: number): void {
+
+      const inputElement = event.target as HTMLInputElement;
+      var value = inputElement.value;
+
+      this.updateModelValues(modelo, value);
+  }
+  
+  updateModelValues(modelo: string, value: string): void {
+
+      const sanitizedValue = this.sanitizeText(value);
+      const cantidad = this.excludeMergeVariables(sanitizedValue);
+      
+      this.modelCantidades[modelo] = cantidad.length;
+      this.modelAsuntoValues[modelo] = sanitizedValue;
+      
+      this.actualizar_mensajes_dinamicos();
+  }
+  
+  actualizar_mensajes_dinamicos() {
+    
+    var contenido_tatal = "";
+    var contenidosArray = [];
+
+    // Iterar sobre todos los modelos en this.modelAsuntoValues
+    Object.keys(this.modelAsuntoValues).forEach(modelo => {
+
+        this.merges.forEach(merge => {
+
+            if (merge.name === "#MERGE_message_dinamico") {
+                merge.items.forEach(item => {
+                    
+                    // Verificar si el nombre del item coincide con el modelo actual
+                    if (item.nombre.modelo == modelo) {
+                        item.contenido = this.modelAsuntoValues[modelo]; // Asignar el valor correspondiente del modelo
+                    }
+
+                    // Agregar el contenido al array
+                    contenidosArray.push(item.contenido);
+                });
+            }
+        });
+    });
+
+    contenido_tatal = contenidosArray.join(' ');
+    this.generate_merges(contenido_tatal);
+
+    // Validar si todos los items de merges tienen contenido
+    this.merges.forEach(merge => {
+
+        if (merge.name === "#MERGE_message_dinamico") {
+            merge.items.forEach(item => {
+                // Actualizar contenido para cada modelo encontrado
+                if (this.modelAsuntoValues[item.nombre.modelo]) {
+                    item.contenido = this.modelAsuntoValues[item.nombre.modelo]; 
+                }
+            });
+
+            // Validar si todos tienen contenido
+            const allHaveContent = merge.items.every(item => item.contenido !== null && item.contenido.trim() !== '');
+            this.campo_dinamico_validation = allHaveContent;
+        }
+    });
+
+    console.log(this.merges);
+    console.log(this.modelAsuntoValues);
+}
+
+
+
+
+
+  onAsuntoDinamicoChange(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+    this.actualizar_asunto_dinamico(inputElement.checked);
+
+  }
+
+  actualizar_asunto_dinamico(check) {
+
+    if (check) {
+
+        this.merges = this.merges.filter(merge => merge.name !== "#MERGE_message_dinamico");
+
+        this.campaign.asunto_dinamico = 1;
+        this.htmlContent = "#MERGE_message_dinamico";
+
+        if (this.campaign.asunto_dinamico === 1) {
+            this.merges.push({
+                'name': "#MERGE_message_dinamico",
+                'type': 14,
+                'subtype': 1,
+                'validate': false,
+                'items': []
+            });
+        }
+
+        const mergeIndex = this.merges.findIndex(merge => merge.name === "#MERGE_message_dinamico");
+
+        if (mergeIndex !== -1 && this.list_of_models) {
+            for (let j = 0; j < this.list_of_models.length; j++) {
+                const modelo_to_add = {
+                    nombre: this.list_of_models[j],
+                    contenido: null,
+                    show: true
+                };
+                this.merges[mergeIndex].items.push(modelo_to_add);
+            }
+        }
+
+        this.campo_dinamico_validation = false;
+        this.modelAsuntoValues  = [];
+
+
+    } else {
+
+        this.campaign.asunto_dinamico = 0;
+        this.htmlContent = "";
+
+        const mergeIndex = this.merges.findIndex(merge => merge.name === "#MERGE_message_dinamico");
+        if (mergeIndex !== -1) {
+            this.merges.splice(mergeIndex, 1);
+        }
+
+        this.campo_dinamico_validation = true;
+        this.modelAsuntoValues  = [];
+
+    }
+
+}
+
+  
 
   changePreview(person) {
     this.template_preview = this.htmlContent;
@@ -582,7 +765,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
           break
         case 2:
           // MODELO
-          console.log('changePreview case 2')
           if (this.merges[i].subtype == 1) {
             var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
             this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
@@ -675,6 +857,16 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
 
           break;
+
+          case 14: 
+
+            var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
+            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+            this.template_preview = this.changePreview_dinamico_message(person, this.template_preview );
+           
+
+
+          break;
       }
     }
 
@@ -683,6 +875,123 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
   }
 
+  changePreview_dinamico_message(person, message) {
+    this.template_preview = message;
+
+    for (let i = 0; i < this.merges.length; i++) {
+      switch (this.merges[i].type) {
+        case 1:
+          // NOMBRE
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.nombres)
+          break
+        case 2:
+          // MODELO
+          if (this.merges[i].subtype == 1) {
+            var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
+            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+          } else if (this.merges[i].subtype == 2) {
+            var contenido = this.getMergeValueFromPersona(person, this.merges[i], true)
+            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+          }
+          break
+        case 3:
+          // TOKEN
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.oken)
+          break
+        case 5:
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_modelo_banner)
+          break;
+        case 6:
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_vendedor)
+          break;
+        case 7:
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_jefepv)
+          break;
+        case 8:
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_dealer)
+          break;
+        case 9:
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_modelo_eleccion)
+          break;
+        case 10:
+          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_has_sensing)
+          break;
+        case 11:
+
+          if (person.concesionario_id == 3) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'INDEPENDENCIA');
+          } else if (person.concesionario_id == 7) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'AREQUIPA');
+          } else if (person.concesionario_id == 8) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'HUANCAYO');
+          } else if (person.concesionario_id == 9) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'PIURA');
+          } else if (person.concesionario_id == 10) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'TRUJILLO');
+          } else if (person.concesionario_id == 13) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'LA MOLINA');
+          } else if (person.concesionario_id == 14) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'SAN ISIDRO');
+          } else if (person.concesionario_id == 18) {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'SAN MIGUEL');
+          } else {
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), '');
+          }
+
+
+          break;
+       
+          case 4:
+            this.template_preview = this.template_preview.replace(this.merges[i].name, this.campaign.encuesta_id)
+            break;
+          case 12:
+
+              var enlace = "https://autos.honda.com.pe/";
+
+              switch (this.campaign.type) {
+                case 3:
+                  if (this.campaign.encuesta_id) {
+                    enlace = "https://autos.honda.com.pe/encuesta/"+this.campaign.encuesta_id+"/"+person.token+"/";
+                  }
+                break;
+                case 1:
+                  enlace = "https://autos.honda.com.pe/sms/?sms_param="+person.token;
+                break;
+                case 2:
+                  enlace = "https://autos.honda.com.pe/recompra-honda/?sms_param="+person.token;
+                break;
+                case 8:
+                  enlace = "https://autos.honda.com.pe/sms/?sms_param="+person.token;
+                break;
+              }
+              
+            this.template_preview = this.template_preview.replace(this.merges[i].name, enlace)
+          break;
+          case 13: 
+
+            var link = "";
+            if (this.merges[i].link) {
+              link = this.merges[i].link;
+            }
+
+            this.template_preview = this.template_preview.replace(this.merges[i].name, link)
+
+
+          break;
+
+          case 14: 
+
+            var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
+            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+           
+          break;
+      }
+    }
+
+
+    return this.template_preview
+
+  }
 
   getMergeValueFromPersona(persona, merge, showAndHide = false) {
     for (let i = 0; i < merge.items.length; i++) {
@@ -726,10 +1035,15 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   }
   
   // Añadir palabra y actualizar textarea
-  addWord(word: string): void {
+
+
+
+  addWord(word: string ): void {
     this.htmlContent = (this.htmlContent ? this.htmlContent + ' ' : '') + word;
     this.actualizar_textarea();
   }
+
+
   
   // Manejar entrada del usuario y actualizar textarea
   handleInput(event: Event): void {
@@ -740,14 +1054,23 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   
   // Excluir variables de fusión del texto
   excludeMergeVariables(text: string): string {
-    return text.replace(/#MERGE_\w+/g, '');
+    if(text){
+      return text.replace(/#MERGE_\w+/g, '');
+    } else {
+      return text;
+    }
   }
   
   // Sanear texto eliminando acentos y caracteres especiales
   sanitizeText(text: string): string {
-    return text.normalize("NFD")
-              .replace(/[\u0300-\u036f]/g, "") // Eliminar acentos y diacríticos
-              .replace(/[ñÑ]/g, ''); // Eliminar 'ñ' y 'Ñ'
+    if(text){
+      return text.normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "") // Eliminar acentos y diacríticos
+      .replace(/[ñÑ]/g, ''); // Eliminar 'ñ' y 'Ñ'
+    } else {
+      return text;
+    }
+   
   }
 
   

@@ -163,6 +163,8 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   async make_filter() {
     this.filtros.start = 1
     this.filtros.length = 1
+    this.filtros.type = this.audiencia_type;
+
     Swal.showLoading()
 
     let res;
