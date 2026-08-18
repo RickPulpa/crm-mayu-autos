@@ -46,7 +46,7 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
 
 
   async loadAudiencesType(type) {
-    const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles(type)
+    const res = <any>await this.audienceService.get_all_audiences_by_type(type)
     if (res.success) {
       this.audiences = res.audiences
       console.log(this.audiences)
@@ -54,7 +54,7 @@ export class LoyaltyCampaignsAudienceComponent implements OnInit {
   }
 
   async loadAudiencesMarketing(type) {
-    const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles(type)
+    const res = <any>await this.audienceService.get_all_audiences_by_type(type)
     if (res.success) {
       this.audiences = res.audiences
       console.log(this.audiences)

@@ -77,6 +77,8 @@ export class SidebarComponent {
   async getModulos() {
     const data = new FormData()
     data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+    data.append('user_type_id', JSON.parse(localStorage.getItem("user")).user_type_id)
+
     const httpOptions = {
       headers: new HttpHeaders({
         'Content-Type': 'application/json',

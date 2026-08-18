@@ -3,7 +3,7 @@ import { CampaignService } from '../shared/services/campaign.service';
 import { lastValueFrom } from 'rxjs'
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { DecimalPipe } from '@angular/common';
 
 
@@ -32,14 +32,16 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
   constructor(
     private campaignService: CampaignService,
     private http: HttpClient,
-    private decimalPipe: DecimalPipe
+    private decimalPipe: DecimalPipe,
+    private NgbTooltipModule: NgbTooltipModule
+
 
   ) { 
 
     this.filtros = {}
 
-    if (localStorage.getItem("campaigns_filtros")) {
-      this.filtros = JSON.parse(localStorage.getItem("campaigns_filtros"))
+    if (localStorage.getItem("campaigns_wtsp_filtros")) {
+      this.filtros = JSON.parse(localStorage.getItem("campaigns_wtsp_filtros"))
     }
   
     this.default_values = {}
@@ -58,25 +60,29 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
 
 
   detallado_campaign = {
-    invitaciones: 0,
+    marketing: 0,
     planning:0,
     remarketing: 0,
     recompra: 0,
     referido: 0,
     encuesta: 0,
     bienvenida: 0,
+    brochure: 0,
+
     total: 0,
     otros: 0,
   }
 
   detallado_envio = {
-    invitaciones: 0,
+    marketing: 0,
     planning:0,
     remarketing: 0,
     recompra: 0,
     referido: 0,
     encuesta: 0,
     bienvenida: 0,
+    brochure: 0,
+
     total: 0,
     otros: 0,
   }
@@ -87,12 +93,78 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
     this.establecerMesAnioActual();
     this.setearFechas();
 
-
     this.load_values();
     this.load_campaigns();
+    this.load_saldo();
 
 
   }
+
+loadingSaldo: boolean = false;
+saldo_twilio
+saldo_mayu
+
+async load_saldo() {
+  this.loadingSaldo = true;
+
+  try {
+    const response_gasto: any =
+      await this.campaignService.campaign_service_gasto_whatsapp(this.filtros);
+
+    this.costo_total = parseFloat(response_gasto.costo_total).toFixed(2);
+    this.saldo_twilio = parseFloat(response_gasto.saldo_api).toFixed(2);
+
+    const response_saldo: any =
+      await this.campaignService.campaign_service_saldo_by_filter(this.filtros, 'whatsapp');
+
+    if (response_saldo.success) {
+      this.moneda = response_saldo.moneda;
+      this.saldo_mes = response_saldo.saldo_mes;
+
+      const calculo_saldo = this.saldo_mes - Number(this.costo_total);
+
+      // 🔒 guardamos el saldo del mes
+      this.saldo_mayu = calculo_saldo.toFixed(2);
+
+      // 🔒 saldo visible inicial
+      this.saldo = this.saldo_mayu;
+
+      this.tituloSaldo = 'Saldo';
+      this.isOriginalTitle = false;
+    }
+
+  } catch (error) {
+    console.error('Error cargando saldo', error);
+
+    this.saldo = '0.00';
+    this.saldo_mayu = '0.00';
+    this.saldo_twilio = '0.00';
+    this.tituloSaldo = 'Saldo';
+    this.isOriginalTitle = false;
+
+  } finally {
+    this.loadingSaldo = false;
+  }
+}
+
+
+verSaldoReal() {
+  if (this.loadingSaldo) return;
+
+  if (!this.isOriginalTitle) {
+    // Mostrar saldo Twilio
+    this.tituloSaldo = 'Saldo Actual Twilio';
+    this.saldo = this.saldo_twilio;
+  } else {
+    // Volver al saldo del mes
+    this.tituloSaldo = 'Saldo';
+    this.saldo = this.saldo_mayu;
+  }
+
+  this.isOriginalTitle = !this.isOriginalTitle;
+}
+
+
 
   fechaMin: string;
   fechaMax: string;
@@ -153,7 +225,7 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
   rerender(): void {
 
 
-    localStorage.setItem("campaigns_filtros", JSON.stringify(this.filtros))
+    localStorage.setItem("campaigns_wtsp_filtros", JSON.stringify(this.filtros))
 
 
     this.buttonFiltrarTexto = `Cargando...`
@@ -166,7 +238,7 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
 
   async load_values() {
 
-    const res = <any>await this.campaignService.campaign_service_init_general();
+    const res = <any>await this.campaignService.campaign_service_init_general('Whatsapp');
 
     if (res.success) {
 
@@ -202,7 +274,7 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
 
         if (this.guardar_saldo(saldo, mesAnio, "whatsapp")) {
           Swal.fire('Actualizado!', '', 'success');
-          this.load_campaigns();
+          this.load_saldo();
 
         }
 
@@ -222,19 +294,10 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
 
   tituloSaldo: string = 'Saldo';
   isOriginalTitle: boolean = true;
-  saldo_twilio;
-  saldo_mayu;
 
-  verSaldoReal() {
-    if (this.isOriginalTitle) {
-      this.tituloSaldo = 'Saldo Actual Twilio';
-      this.saldo = this.saldo_twilio;
-    } else {
-      this.tituloSaldo = 'Saldo';
-      this.saldo = this.saldo_mayu;
-    }
-    this.isOriginalTitle = !this.isOriginalTitle; // Alterna entre verdadero y falso
-  }
+
+  reporte;
+  cancel_campaign_view: boolean = false;
 
   async load_campaigns() {
     Swal.showLoading()
@@ -244,52 +307,54 @@ export class LoyaltyCampaignsWhatsappComponent implements OnInit {
     if (res.success) {
 
       this.campaigns = res.campaigns;
+      this.cancel_campaign_view = res.cancel_campaign_view;
+      this.reporte = res.reporte.por_tipo;
 
-      this.costo_total = parseFloat(res.costo_total).toFixed(2) ;
-      this.saldo_twilio = parseFloat(res.saldo_api).toFixed(2);
-
-      const response_saldo = <any>await this.campaignService.campaign_service_saldo_by_filter(this.filtros, "whatsapp");
-
-      if (response_saldo.success) {
-        this.moneda = response_saldo.moneda;
-        this.saldo_mes = response_saldo.saldo_mes;
-        var calculo_saldo = this.saldo_mes - this.costo_total;
-        this.saldo_mayu = calculo_saldo.toFixed(2) 
-        this.saldo = this.saldo_mayu;
-        this.tituloSaldo = 'Saldo' ;
-
-      }
-   
-
-      this.detallado_campaign = {
-        invitaciones:res.detallado_leads.invitaciones  ? res.detallado_leads.invitaciones  : 0 ,
-        planning:res.detallado_leads.planning  ? res.detallado_leads.planning  : 0 ,
-
-        remarketing: res.detallado_leads.remarketing  ? res.detallado_leads.remarketing  : 0 ,
-        recompra: res.detallado_leads.recompra ? res.detallado_leads.recompra  : 0 ,
-        referido: res.detallado_leads.referidos ? res.detallado_leads.referidos  : 0 ,
-        encuesta: res.detallado_leads.encuesta ? res.detallado_leads.encuesta  : 0 ,
-        bienvenida: res.detallado_leads.bienvenida ? res.detallado_leads.bienvenida  : 0 ,
-        total: res.detallado_leads.total ? res.detallado_leads.total  : 0 ,
-        otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 ,
-      }
-
-      this.detallado_envio = {
-        invitaciones:res.detallado_envios.invitaciones  ? res.detallado_envios.invitaciones  : 0 ,
-        planning:res.detallado_envios.planning  ? res.detallado_envios.planning  : 0 ,
-
-        remarketing: res.detallado_envios.remarketing  ? res.detallado_envios.remarketing  : 0 ,
-        recompra: res.detallado_envios.recompra ? res.detallado_envios.recompra  : 0 ,
-        referido: res.detallado_envios.referidos ? res.detallado_envios.referidos  : 0 ,
-        encuesta: res.detallado_envios.encuesta ? res.detallado_envios.encuesta  : 0 ,
-        bienvenida: res.detallado_envios.bienvenida ? res.detallado_envios.bienvenida  : 0 ,
-        total: res.detallado_envios.total ? res.detallado_envios.total  : 0 ,
-        otros: res.detallado_envios.otro ? res.detallado_envios.otro  : 0 ,
-      }
 
     }
     Swal.close()
   }
+
+    async desactivarCampaign(campaignId: number, status: string) {
+      console.log("inicia función");
+    
+      const result = await Swal.fire({
+        title: '¿Está seguro?',
+        text: 'Desea desactivar esta campaña',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, desactivar',
+        cancelButtonText: 'Cancelar'
+      });
+    
+      if (result.isConfirmed) {
+        try {
+          const res = await this.campaignService.desactivarCampaign(campaignId, status, "Whatsapp");
+          
+          if (res.success) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Campaña desactivada',
+              text: res.message || 'La campaña se desactivó correctamente'
+            });
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: res.message || 'No se pudo desactivar la campaña'
+            });
+          }
+        } catch (error) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Ocurrió un error al desactivar la campaña'
+          });
+        }
+      }
+    }
 
 }
 

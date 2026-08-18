@@ -12,9 +12,12 @@ import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstra
 export class ModalProgramarLlamadaHourpickerComponent implements OnInit {
 
   @Input() fecha
+  @Input() testride
+
   time = { hour: 13, minute: 30 };
   activeButton: string = 'Test-Drive'
   meridian = true;
+  testride_boolean = true;
 
   toggleMeridian() {
     this.meridian = !this.meridian;
@@ -31,6 +34,11 @@ export class ModalProgramarLlamadaHourpickerComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
+    if (this.testride) {
+      this.testride_boolean = false;
+    }
+    this.setActiveButton('Llamada');
   }
 
 

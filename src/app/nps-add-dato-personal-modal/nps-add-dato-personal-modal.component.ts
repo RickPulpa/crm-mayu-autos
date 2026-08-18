@@ -25,7 +25,9 @@ export class NpsAddDatoPersonalModalComponent implements OnInit {
     { id: 1, name: 'Texto' },
     { id: 2, name: 'Texto Grande' },
     { id: 3, name: 'Seleccionable (select)' },
-    { id: 4, name: 'Seleccionable (radio)' }
+    { id: 4, name: 'Seleccionable (radio)' },
+    { id: 5, name: 'Fecha' }
+
   ];
 
   is_loading = false;

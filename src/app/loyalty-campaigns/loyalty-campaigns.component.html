@@ -1,238 +1,71 @@
 <app-breadcrumb [title]="'Campañas'" [items]="['Campañas']"></app-breadcrumb>
 
+
+<div *ngIf="reporte" class="card-body">
+    <table class="table table-bordered">
+      <thead class="thead-honda">
+        <tr>
+          <th class="text-center" title="Nombre de la campaña"  ></th>
+          <th class="text-center" title="Cantidad de mensajes o correos enviados" placement="top" 
+          ngbTooltip="Cantidad de envios realizados durante las fechas en cuestión (filtro)" 
+          [container]="'body'">Cantidad</th>
+          <th class="text-center" title="Audiencia total de la campaña" placement="top" 
+          ngbTooltip="Total de la audiencia seleccionada al momento de generarla" 
+          [container]="'body'">Audiencia</th>
+          <th class="text-center" title="Mensajes enviados en la campaña" placement="top" 
+          ngbTooltip="Total de envíos satisfactorios enviados" 
+          [container]="'body'">Enviados</th>
+          <th class="text-center" title="Mensajes que rebotaron" placement="top" 
+          ngbTooltip="Total de usuarios a los que rebotó y no le llegó el mail" 
+          [container]="'body'">Rebotes</th>
+          <th class="text-center" title="Número de aperturas" placement="top" 
+          ngbTooltip="Total de aperturas que tuvo el mail" 
+          [container]="'body'">Apertura N</th>
+          <th class="text-center" title="Porcentaje de aperturas" placement="top" 
+          ngbTooltip="Total de aperturas que tuvo el mail en %" 
+          [container]="'body'">Apertura %</th>
+          <th class="text-center" title="Número de clics" placement="top" 
+          ngbTooltip="Total de clicks que tuvo el mail" 
+          [container]="'body'">Click N</th>
+          <th class="text-center" title="Porcentaje de clics" placement="top" 
+          ngbTooltip="Total de clicks que tuvo el mail en %" 
+          [container]="'body'">Click %</th>
+          <th class="text-center" title="Número de leads generados" placement="top" 
+          ngbTooltip="Total de leads que ingresaron por esa campaña" 
+          [container]="'body'">Leads</th>
+          <th class="text-center" title="Gasto total de la campaña" placement="top" 
+          ngbTooltip="Total del gasto generado" 
+          [container]="'body'">Gasto</th>
+          <th class="text-center" title="Efectividad de la campaña" placement="top" 
+          ngbTooltip="Total de efectivdad que es el % del total de leads obtenido entre el total de los enviados" 
+          [container]="'body'">Efectividad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reporte" [ngClass]="{ 'table-danger': r.Nombre === 'Total' }">
+          <td class="text-center table-danger" >{{ r.Nombre }}</td>
+          <td class="text-center ">{{ formatNumber(r.Cantidad) }}</td>
+          <td class="text-center">{{ formatNumber(r.Audiencia) }}</td>
+          <td class="text-center">{{ formatNumber(r.Enviados) }}</td>
+          <td class="text-center">{{ formatNumber(r.Rebotes) }}</td>
+          <td class="text-center">{{ formatNumber(r['Apertura N']) }}</td>
+          <td class="text-center">{{ formatDecimal(r['Apertura %']) }} %</td>
+          <td class="text-center">{{ formatNumber(r['Click N']) }}</td>
+          <td class="text-center">{{ formatDecimal(r['Click %']) }} %</td>
+          <td class="text-center">{{ formatNumber(r.Leads) }}</td>
+          <td class="text-center">{{ formatDecimal(r.Gasto) }} USD</td>
+          <td class="text-center">{{ formatDecimal(r.Efectidad) }} %</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+<div id="mensaje-costo">
+    No se tomarán en cuenta Campañas de Prueba
+</div>
+  
 <div class="row resumen-leads">
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        
-        <div class="card o-hidden">
-            <div class="bg-frio b-r-4 card-body text-white">
-                <div class="media static-top-widget">
 
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Remarketing</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.remarketing)}}</h5>
-                            </div>
-                            <div class="col-6  estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.remarketing)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-    </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-tibio b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Recompra</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.recompra)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.recompra)}}</h5>
-                            </div>
-                        </div>
-                    </div>
-
-                
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-caliente b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Referidos</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.referido)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.referido)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-pendiente b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-              
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Encuesta</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.encuesta)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.encuesta)}}</h5>
-                            </div>
-                        </div>
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-venta b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Bienvenida</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.bienvenida)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.bienvenida)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="btn-invitaciones b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Invitaciones</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.invitaciones)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.invitaciones)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="btn-planning b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Planning</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.planning)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.planning)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-total b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">0tros</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.otros)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.otros)}}</h5>
-                            </div>
-                        </div>
-                    </div>
-
-                    
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-        <div class="card o-hidden">
-            <div class="bg-reprogramado b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-               
-         
-
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Total</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.total)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.total)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-
-
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div class="col-4">
         <div class="card o-hidden">
@@ -291,6 +124,9 @@
     
     
 </div>
+
+
+
 
 <div class="col-12">
     <div class="card-body card-body-filtros">
@@ -463,16 +299,20 @@
                                 <th class="text-center" scope="col">Lanzamiento Programado</th>
                                 <th class="text-center" scope="col">Fin de Campaña</th>
                                 <th class="text-center" scope="col">Reporte</th>
+                                <th class="text-center" scope="col"  *ngIf="cancel_campaign_view" >Acción</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let c of campaigns">
                                 <td>{{c.name}}</td>
                                 <td class="text-center">{{c.created_time}}</td>
+                                
                                 <td class="text-center">
                                     <span class="badge badge-{{c.type_color}}">{{c.type_name}}</span>
                                 </td>
+
                                 <td class="text-center">{{c.cantidadPersonas}}</td>
+                                
                                 <td class="text-center">{{c.successfulDeliveries}}</td>
 
                                 <td class="text-center">
@@ -503,17 +343,26 @@
                                         <div class="help" data-container="body" placement="left"
                                             ngbTooltip="Solo podrás el reporte de la campaña cuando esta sea enviada">
                                             <i class="fa fa-info-circle" aria-hidden="true"></i>
-
                                         </div>
                                  
+                                    </div>
+
+                                </td>
+
+                                <td class="text-center" *ngIf="cancel_campaign_view">
+
+                                    <button type="button" class="btn btn-primary-honda" (click)="desactivarCampaign(c.id, 'Cancelar')" *ngIf="c.status == 'Programada' || c.status == 'Cargando' || c.status == 'Creada' "> 
+                                      <span>Cancelar Envío <i class="fa fa-ban" aria-hidden="true"></i>  </span>
+                                    </button>
+
+                                    <div *ngIf="c.status == 'Enviada' || c.status == 'Cancelada'" class="text-muted">
+                                        <i class="fa fa-info-circle" aria-hidden="true" ngbTooltip="No puedes realizar acciones en campañas enviadas o canceladas."></i>
                                     </div>
 
                                 </td>
                             </tr>
                         </tbody>
                     </table>
-
-
                 </div>
             </div>
         </div>

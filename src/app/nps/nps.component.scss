@@ -1,0 +1,41 @@
+
+/* Estilos para dispositivos móviles */
+@media screen and (max-width: 768px) {
+    .table-concesionarios {
+        /* Asegura que la tabla pueda hacer scroll horizontal */
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-concesionarios th,
+    .table-concesionarios td {
+        /* Define anchos máximos y mínimos para las celdas */
+        min-width: 120px;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Ajusta específicamente el ancho de la primera columna */
+    .table-concesionarios th:first-child,
+    .table-concesionarios td:first-child {
+        min-width: 120px;
+        max-width: 200px;
+    }
+
+    /* Ajusta el ancho de las columnas de acciones */
+    .table-concesionarios th:last-child,
+    .table-concesionarios td:last-child {
+        min-width: 80px;
+    }
+
+    /* Asegura que los badges se muestren correctamente */
+    .badge {
+        white-space: nowrap;
+        display: inline-block;
+    }
+}
+

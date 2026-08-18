@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import {Input,  Component, OnInit } from '@angular/core'
 import { TemplateService } from '../shared/services/template.service'
 import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import Swal from 'sweetalert2';
@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 export class ModalSelectWhatsappTemplateComponent implements OnInit {
 
   public htmlContent: string | null = null;
-
+ 
   template = {
     id: 0
   }
@@ -60,10 +60,35 @@ export class ModalSelectWhatsappTemplateComponent implements OnInit {
     }
 
   }
-
+  html_b;
   change_template(template) {
     this.template = template
     this.htmlContent = template.html
+    this.htmlContent = this.htmlContent.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
+    this.htmlContent = this.htmlContent.replace(/\n/g, '<br>');
+
+    var html_button = '';
+
+    if (template.type == "reply") {
+
+      const optionsArray = JSON.parse(template.options);
+
+      if (optionsArray) {
+        optionsArray.forEach((option, index) => {
+            html_button += `
+                <div class="bg-white mt-2 rounded p-2 text-primary" style="text-align: center;">
+                  <center> ${option} </center>
+                </div>
+            `;
+        });
+      }
+      
+    }
+
+
+    this.html_b = html_button;
+
+
   }
 
 }

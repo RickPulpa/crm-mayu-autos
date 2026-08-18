@@ -20,6 +20,8 @@
             <iframe [srcdoc]="htmlContent" width="100%" height="600px"></iframe>
         </div>
     </div>
+
+    
     <div class="form-group buttons" *ngIf="!is_loading">
         <button [attr.disabled]="is_loading? true:null" class="btn btn-primary"
             (click)="onSubmit()">Seleccionar</button>

@@ -8,14 +8,20 @@ import { Input, Component, OnInit } from '@angular/core';
 export class ModalPreviewTemplateLoyaltyWhatsappComponent implements OnInit {
 
   @Input() public html_sent
+  @Input() public html_button
 
-  html
-
+  html;
+  html_b;
   constructor() {
   }
 
+
   ngOnInit() {
-    this.html = this.html_sent
+
+    
+    this.html = this.html_sent;
+    this.html_b = this.html_button;
+
     console.log(this.html)
   }
 

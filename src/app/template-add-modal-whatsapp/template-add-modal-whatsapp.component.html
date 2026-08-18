@@ -1,35 +1,173 @@
 <div class="container">
-    <div class="form-group">
-        <h2>Crear plantilla Whatsapp</h2>
+  <div class="form-group">
+    <h2>Crear plantilla Whatsapp</h2>
+  </div>
+
+  <div class="row">
+
+    <!-- NOMBRE -->
+    <div class="col-12 col-md-6">
+      <div class="form-group">
+        <label>Nombre de la plantilla</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="template.name"
+        />
+      </div>
     </div>
-    <div class="row">
-        <div class="col-12 col-md-6">
-            <div class="form-group">
-                <label for="template">Ingrese el nombre de la plantilla</label>
-                <input type="text" class="form-control" id="template" [(ngModel)]="template.name">
-            </div>
-        </div>
 
-
-        <div class="m-t-10 col-12" *ngIf="mergeVariables.length > 0">
-            <h6>Se encontró {{mergeVariables.length}} campo(s) dinámico(s) en este template.</h6>
-            <ul>
-                <li class="merge" *ngFor="let merge of mergeVariables">{{merge}}</li>
-            </ul>
-        </div>
-
-
-        <div class="col-12 m-t-20">
-            <div class="form-group">
-                <label class="col-form-label pt-0">Ingrese mensaje <span class="font-danger">*</span></label>
-                <textarea class="form-control" (input)="highlightWords($event.target.value)"></textarea>
-            </div>
-        </div>
-
-
+    <!-- IMAGEN -->
+    <div class="col-12 mt-3">
+      <label>
+        <input type="checkbox" [(ngModel)]="enableImage" />
+        Incluir imagen
+      </label>
     </div>
-    <div class="form-group buttons">
-        <button [attr.disabled]="is_loading? true:null" class="btn btn-primary" (click)="onSubmit()">Agregar</button>
-        <button class="btn btn-secondary" (click)="onCancel()">Cancelar</button> 
+
+    <div class="col-12 col-md-6" *ngIf="enableImage">
+      <div class="form-group">
+        <label>URL de la imagen</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="template.image"
+          placeholder="https://..."
+        />
+      </div>
     </div>
+
+    <!-- BOTÓN -->
+    <div class="col-12 mt-3">
+      <label>
+        <input type="checkbox" [(ngModel)]="enableButton" />
+        Incluir botón
+      </label>
+    </div>
+
+    <div class="col-12 col-md-6" *ngIf="enableButton">
+      <div class="form-group">
+        <label>Texto del botón</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="buttonText"
+          placeholder="Ver más"
+        />
+      </div>
+    </div>
+
+<div class="col-12 col-md-6" *ngIf="enableButton">
+  <div class="form-group">
+    <label>URL completa del botón</label>
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="buttonFullUrl"
+      (input)="onButtonUrlChange($event.target.value)"
+      placeholder="https://site.com/?wts_param=#MERGE_token"
+    />
+    <small class="text-muted">
+      El sistema extraerá automáticamente el parámetro como merge
+    </small>
+  </div>
+</div>
+
+<!-- Mostrar las partes divididas -->
+<div class="col-12 col-md-6" *ngIf="enableButton && buttonBaseUrl">
+  <div class="form-group">
+    <label>URL Base (solo para referencia)</label>
+    <input
+      type="text"
+      class="form-control"
+      [value]="buttonBaseUrl"
+      readonly
+      disabled
+    />
+    <small class="text-muted">Parte 1: URL base sin parámetros</small>
+  </div>
+</div>
+
+<div class="col-12 col-md-6" *ngIf="enableButton">
+  <div class="form-group">
+    <label>URL del botón</label>
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="buttonFullUrl"
+      (input)="onButtonUrlChange($event.target.value)"
+      placeholder="https://site.com/?wts_param=#MERGE_token"
+    />
+    <small class="text-muted">
+      El sistema dividirá automáticamente la URL en base y parámetro
+    </small>
+  </div>
+</div>
+
+
+
+    <!-- TEXTO -->
+    <div class="col-12 mt-4">
+      <div class="form-group">
+        <label>Mensaje <span class="font-danger">*</span></label>
+        <textarea
+          class="form-control"
+          rows="5"
+          (input)="highlightWords($event.target.value)"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- MERGES DETECTADOS -->
+    <div class="col-12 mt-3" *ngIf="allMergesArray.length">
+      <h6>MERGES acumulados:</h6>
+      <ul>
+        <li *ngFor="let merge of allMergesArray">{{ merge }}</li>
+      </ul>
+    </div>
+
+    <!-- CONTENT SID (TWILIO) -->
+    <div class="col-12 col-md-6 mt-3">
+      <div class="form-group">
+        <label>Content SID (Twilio)</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="template.contentSid"
+          placeholder="HXxxxxxxxxxxxxxxxx"
+        />
+        <small class="text-muted">
+          Template aprobado en Twilio
+        </small>
+      </div>
+    </div>
+
+    <!-- PREVIEW MERGES TWILIO -->
+    <div class="col-12 mt-2" *ngIf="allMergesArray.length">
+      <div class="alert alert-warning p-3">
+        <strong>⚠️ Twilio usará este formato de merges:</strong>
+        <pre class="mt-2 mb-0 bg-light p-2 rounded text-dark">
+{{ getTwilioMergePreview() }}
+        </pre>
+        <small class="text-muted">
+          Procura que tus templates en Twilio usen variables numéricas
+          (<code>{{'{{1}}'}}</code>, <code>{{'{{2}}'}}</code>, etc.)
+        </small>
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="form-group buttons mt-3">
+      <button
+        class="btn btn-primary"
+        [disabled]="is_loading"
+        (click)="onSubmit()"
+      >
+        Agregar
+      </button>
+      <button class="btn btn-secondary" (click)="onCancel()">
+        Cancelar
+      </button>
+    </div>
+  </div>
 </div>

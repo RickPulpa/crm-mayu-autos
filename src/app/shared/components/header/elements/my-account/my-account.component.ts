@@ -28,15 +28,13 @@ export class MyAccountComponent implements OnInit {
   }
 
 
-  logoutFunc() {
-    // this.usersService.SignOut();
-    console.log('✅ Logout')
-    localStorage.removeItem('user');
-    localStorage.removeItem('lead_comercial__filtros')
-    localStorage.removeItem('tienda_selected')
-    this.userName = null
-    this.router.navigate(['auth/login']);
-  }
+ logoutFunc() {
+  console.log('✅ Logout');
+  localStorage.clear(); // elimina todo el localStorage
+  this.userName = null;
+  this.router.navigate(['auth/login']);
+}
+
 
   ngOnInit() {
   }

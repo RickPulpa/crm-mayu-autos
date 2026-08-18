@@ -90,7 +90,7 @@ rerender(): void {
 
 async load_values() {
 
-  const res = <any>await this.campaignService.campaign_service_init_general();
+  const res = <any>await this.campaignService.campaign_service_init_general('Email');
 
   if (res.success) {
 

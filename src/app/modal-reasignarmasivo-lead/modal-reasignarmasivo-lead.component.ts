@@ -24,6 +24,7 @@ export class ModalReasignarmasivoLeadComponent implements OnInit {
   @Input() private leads_selected
   @Input() private tienda_seleccionada
   @Input() private jwt
+  @Input() private origen
 
   constructor(
     private http: HttpClient,
@@ -33,14 +34,25 @@ export class ModalReasignarmasivoLeadComponent implements OnInit {
   async ngOnInit() {
     this.cantidad_leads = this.leads_selected.length
 
+
     const data = new FormData()
     data.append('jwt', this.jwt)
     data.append('lead_id', this.leads_selected[0])
-    const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_sellers_dispo_by_lead_id`, data))
 
-    if (response.success) {
-      this.vendedores_disponibles = response.sellers
+    console.log('origen', this.origen)
+    if (this.origen == 'semi-nuevos') {
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPISemiNuevo/get_sellers_dispo_by_lead_id`, data))
+      if (response.success) {
+        this.vendedores_disponibles = response.sellers
+      }
+    } else {
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_sellers_dispo_by_lead_id`, data))
+      if (response.success) {
+        this.vendedores_disponibles = response.sellers
+      }
     }
+
+  
   }
 
   async onSubmit() {
@@ -50,16 +62,32 @@ export class ModalReasignarmasivoLeadComponent implements OnInit {
     data.append('seller_id', this.data.seller_id + '')
     data.append('leads_selected', this.leads_selected)
 
-    const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/update_lead_reasignar_masive`, data))
-    this.is_loading = false
-    if (response.success) {
-      Swal.fire(response.message, '', 'success')
-      this.activeModalService.close({
-        'success': true
-      });
+    if (this.origen == 'semi-nuevos') {
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPISemiNuevo/update_lead_reasignar_masive`, data))
+      this.is_loading = false
+      if (response.success) {
+        Swal.fire(response.message, '', 'success')
+        this.activeModalService.close({
+          'success': true
+        });
+      } else {
+        Swal.fire(response.message, '', 'error')
+      }
+      return
     } else {
-      Swal.fire(response.message, '', 'error')
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/update_lead_reasignar_masive`, data))
+      this.is_loading = false
+      if (response.success) {
+        Swal.fire(response.message, '', 'success')
+        this.activeModalService.close({
+          'success': true
+        });
+      } else {
+        Swal.fire(response.message, '', 'error')
+      }
     }
+
+
 
 
     // console.log(this.data)

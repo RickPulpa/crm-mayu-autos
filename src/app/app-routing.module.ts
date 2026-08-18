@@ -8,6 +8,8 @@ import { content } from "./shared/routes/routes";
 
 import { AdminGuard } from './shared/guard/admin.guard';
 
+import { RolChoiseComponent } from './shared/components/rol-choise/rol-choise/rol-choise.component';
+
 const routes: Routes = [
   {
     path: '',
@@ -17,6 +19,9 @@ const routes: Routes = [
   {
     path: 'auth/login',
     component: LoginComponent
+  },
+  { path: 'rol_choice',
+    component: RolChoiseComponent 
   },
   {
     path: '',

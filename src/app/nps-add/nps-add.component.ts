@@ -12,6 +12,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpEventType } from '@angular/common/http';
+import { finished } from 'node:stream';
 
 
 const Swal = require('sweetalert2')
@@ -31,6 +32,7 @@ export class NpsAddComponent implements OnInit {
   preview_id
  
   iframeUrl: SafeResourceUrl;
+  encuestaUrl: SafeResourceUrl;
 
 
   tool_tips_tipo_pregunta = [
@@ -61,8 +63,14 @@ export class NpsAddComponent implements OnInit {
     {
       id: 5,
       title: "Lista Desplegable",
-      description: "Se desplegará una lista para que el usuario pueda elegir",
+      description: "Se dejará un campo de fecha para que el usuario pueda responder",
       imagen: 'assets/images/imagenes-ejemplo/lista_desplegable.png'
+    },
+    {
+      id: 6,
+      title: "Fecha",
+      description: "Se desplegará una lista para que el usuario pueda elegir",
+      imagen: 'assets/images/imagenes-ejemplo/fecha.png'
     },
   ]
 
@@ -97,6 +105,10 @@ export class NpsAddComponent implements OnInit {
     {
       id: 4,
       name: 'Seleccionable'
+    },
+    {
+      id: 5,
+      name: 'Fecha'
     }
   ]
 
@@ -157,6 +169,7 @@ export class NpsAddComponent implements OnInit {
       url: null,
       created_time: null,
       created_by: null,
+      exoneracion: false
     }
     this.preguntas = [];
 
@@ -267,7 +280,8 @@ export class NpsAddComponent implements OnInit {
     const res = await this.encuestaService.insertar_preview()
     if (res.success) {
       this.preview_id = res.preview_id
-      this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
+      this.encuestaUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
+      this.iframeUrl = this.sanitizeUrl('https://honda4w-ci.mayu.digital/Preview/'+this.preview_id);
 
     }
   }
@@ -305,14 +319,15 @@ export class NpsAddComponent implements OnInit {
       tipo_encuesta: this.encuesta.type,
       sub_type: encuesta_subtype,
       preguntas: this.preguntas,
-      preguntas_genericas: this.preguntas_genericas
+      preguntas_genericas: this.preguntas_genericas,
+      exoneracion: this.encuesta.exoneracion,
     }
 
 
     const res = await this.encuestaService.update_preview(encuesta)
     if (res.success) {
-      
-      this.iframeUrl = this.sanitizeUrl('https://autos.honda.com.pe/encuesta-prueba/'+this.preview_id+'/prueba/');
+            this.iframeUrl = this.sanitizeUrl('https://honda4w-ci.mayu.digital/Preview/'+this.preview_id);
+
 
     }
   }
@@ -416,7 +431,16 @@ export class NpsAddComponent implements OnInit {
 
     /** PUSHEANDO PREGUNTA */
     this.preguntas.push({
-      texto: '', titulo: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
+      texto: '', 
+      titulo: '', 
+      tipo: null, 
+      opciones: [], 
+      nuevaOpcion: '', 
+      subtipo: 1, 
+      finish: false,
+      required: true,
+      
+      uniqid: uniqid(),
       parent: {
         question_id: '',
         option_id: '',
@@ -548,6 +572,8 @@ export class NpsAddComponent implements OnInit {
     if (optionID != null) {
       this.preguntas.push({
         texto: '', titulo: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
+        finish: false,
+        required: true,
         parent: {
           question_id: questionID,
           option_id: optionID,
@@ -582,6 +608,8 @@ export class NpsAddComponent implements OnInit {
     } else {
       this.preguntas.push({
         texto: '', titulo: '', tipo: null, opciones: [], nuevaOpcion: '', subtipo: 1, uniqid: uniqid(),
+        finish: false,
+        required: true,
         parent: {
           question_id: '',
           option_id: '',
@@ -703,7 +731,9 @@ export class NpsAddComponent implements OnInit {
       tipo_encuesta: this.encuesta.type,
       sub_type: encuesta_subtype,
       preguntas: this.preguntas,
-      preguntas_genericas: this.preguntas_genericas
+      preguntas_genericas: this.preguntas_genericas,
+      exoneracion: this.encuesta.exoneracion
+
     }
 
 
@@ -766,12 +796,25 @@ export class NpsAddComponent implements OnInit {
     }
 
     console.log(1);
+
     for (const pregunta of this.preguntas) {
       console.log('PREGUNTA', pregunta)
+      
+
       if (!pregunta.texto) {
         Swal.fire('Ingrese nombre de la pregunta', '', 'error');
         return false
       }
+
+      if (!pregunta.tipo) {
+          Swal.fire(
+              'Seleccione un tipo de pregunta', 
+              'La pregunta "' + pregunta.texto + '" no tiene un tipo seleccionado.', 
+              'error'
+          );
+          return false;
+      }
+      
 
       if (pregunta.tipo == 2) {
         console.log(508, pregunta.subPregunta[0].has_subpregunta)

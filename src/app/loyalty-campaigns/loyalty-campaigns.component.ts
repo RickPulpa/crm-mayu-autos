@@ -3,7 +3,8 @@ import { CampaignService } from '../shared/services/campaign.service';
 import { lastValueFrom } from 'rxjs'
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+
 
 import { DecimalPipe } from '@angular/common';
 
@@ -12,42 +13,13 @@ import Swal from 'sweetalert2';
   selector: 'app-loyalty-campaigns',
   templateUrl: './loyalty-campaigns.component.html',
   styleUrls: ['./loyalty-campaigns.component.scss'],
-  providers: [DecimalPipe]
+  providers: [DecimalPipe],
 
 })
 export class LoyaltyCampaignsComponent implements OnInit {
 
   protected campaigns = [
-    // {
-    //   id: 1,
-    //   name: 'HONDA 4W - HONDA REMARKETING BBDD 1 14.09.23',
-    //   motivo: 'Motivo 1',
-    //   fecha: '2023-01-01 12:15:00',
-    //   created_by: 'Alessandra Lay',
-    //   cantidad_audiencia: 10456,
-    //   status: 'Enviado',
-    //   status_class: 'badge-success'
-    // },
-    // {
-    //   id: 2,
-    //   name: 'HONDA 4W - HONDA RECOMPRA 14.09.23',
-    //   motivo: 'Motivo 1',
-    //   fecha: '2023-12-01 12:15:00',
-    //   created_by: 'Fiorella Velita',
-    //   cantidad_audiencia: 9458,
-    //   status: 'Programado',
-    //   status_class: 'badge-secondary'
-    // },
-    // {
-    //   id: 3,
-    //   name: 'HONDA 4W - HONDA REFERIDOS 14.09.23',
-    //   motivo: 'Motivo 1',
-    //   fecha: '2023-01-01 12:15:00',
-    //   created_by: 'Alessandra Lay',
-    //   cantidad_audiencia: 16159,
-    //   status: 'Enviado',
-    //   status_class: 'badge-success'
-    // },
+ 
   ]
 
   // ARRAY CON FILTROS
@@ -65,13 +37,14 @@ export class LoyaltyCampaignsComponent implements OnInit {
   constructor(
     private campaignService: CampaignService,
     private http: HttpClient,
-    private decimalPipe: DecimalPipe
+    private decimalPipe: DecimalPipe,
+    private NgbTooltipModule: NgbTooltipModule
   ) { 
 
     this.filtros = {}
 
-    if (localStorage.getItem("campaigns_filtros")) {
-      this.filtros = JSON.parse(localStorage.getItem("campaigns_filtros"))
+    if (localStorage.getItem("campaigns_email_filtros")) {
+      this.filtros = JSON.parse(localStorage.getItem("campaigns_email_filtros"))
     }
   
     this.default_values = {}
@@ -91,25 +64,27 @@ export class LoyaltyCampaignsComponent implements OnInit {
   }
 
   detallado_campaign = {
-    invitaciones: 0,
+    marketing: 0,
     planning:0,
     remarketing: 0,
     recompra: 0,
     referido: 0,
     encuesta: 0,
     bienvenida: 0,
+    brochure: 0,
     total: 0,
     otros: 0
   }
 
   detallado_envio = {
-    invitaciones: 0,
+    marketing: 0,
     planning:0,
     remarketing: 0,
     recompra: 0,
     referido: 0,
     encuesta: 0,
     bienvenida: 0,
+    brochure: 0,
     total: 0,
     otros: 0,
   }
@@ -186,7 +161,7 @@ export class LoyaltyCampaignsComponent implements OnInit {
   rerender(): void {
 
 
-    localStorage.setItem("campaigns_filtros", JSON.stringify(this.filtros))
+    localStorage.setItem("campaigns_email_filtros", JSON.stringify(this.filtros))
 
 
     this.buttonFiltrarTexto = `Cargando...`
@@ -199,7 +174,7 @@ export class LoyaltyCampaignsComponent implements OnInit {
 
   async load_values() {
 
-    const res = <any>await this.campaignService.campaign_service_init_general();
+    const res = <any>await this.campaignService.campaign_service_init_general('Email');
 
     if (res.success) {
 
@@ -252,6 +227,8 @@ export class LoyaltyCampaignsComponent implements OnInit {
   }
 
 
+  reporte;
+  cancel_campaign_view: boolean = false;
 
   async load_campaigns() {
     Swal.showLoading();
@@ -260,6 +237,7 @@ export class LoyaltyCampaignsComponent implements OnInit {
 
     if (res.success) {
       this.campaigns = res.campaigns;
+      this.cancel_campaign_view = res.cancel_campaign_view;
 
       this.costo_total = parseFloat(res.costo_total).toFixed(2) ;
 
@@ -272,38 +250,57 @@ export class LoyaltyCampaignsComponent implements OnInit {
         var calculo_saldo = this.saldo_mes - this.costo_total;
         this.saldo = calculo_saldo.toFixed(2) 
       }
-      
-      
 
+      this.reporte = res.reporte.por_tipo;
 
-      this.detallado_campaign = {
-        invitaciones:res.detallado_leads.invitaciones  ? res.detallado_leads.invitaciones  : 0 ,
-        planning:res.detallado_leads.planning  ? res.detallado_leads.planning  : 0 ,
-
-        remarketing: res.detallado_leads.remarketing  ? res.detallado_leads.remarketing  : 0 ,
-        recompra: res.detallado_leads.recompra ? res.detallado_leads.recompra  : 0 ,
-        referido: res.detallado_leads.referidos ? res.detallado_leads.referidos  : 0 ,
-        encuesta: res.detallado_leads.encuesta ? res.detallado_leads.encuesta  : 0 ,
-        bienvenida: res.detallado_leads.bienvenida ? res.detallado_leads.bienvenida  : 0 ,
-        total: res.detallado_leads.total ? res.detallado_leads.total  : 0 ,
-        otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 
-      }
-
-      this.detallado_envio = {
-        invitaciones:res.detallado_envios.invitaciones  ? res.detallado_envios.invitaciones  : 0 ,
-        planning:res.detallado_envios.planning  ? res.detallado_envios.planning  : 0 ,
-        
-        remarketing: res.detallado_envios.remarketing  ? res.detallado_envios.remarketing  : 0 ,
-        recompra: res.detallado_envios.recompra ? res.detallado_envios.recompra  : 0 ,
-        referido: res.detallado_envios.referidos ? res.detallado_envios.referidos  : 0 ,
-        encuesta: res.detallado_envios.encuesta ? res.detallado_envios.encuesta  : 0 ,
-        bienvenida: res.detallado_envios.bienvenida ? res.detallado_envios.bienvenida  : 0 ,
-        total: res.detallado_envios.total ? res.detallado_envios.total  : 0 ,
-        otros: res.detallado_envios.otro ? res.detallado_envios.otro  : 0 ,
-      }
+  
 
     }
     Swal.close()
+  }
+
+
+
+
+  async desactivarCampaign(campaignId: number, status: string) {
+    console.log("inicia función");
+  
+    const result = await Swal.fire({
+      title: '¿Está seguro?',
+      text: 'Desea desactivar esta campaña',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Sí, desactivar',
+      cancelButtonText: 'Cancelar'
+    });
+  
+    if (result.isConfirmed) {
+      try {
+        const res = await this.campaignService.desactivarCampaign(campaignId, status, "Email");
+        
+        if (res.success) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Campaña desactivada',
+            text: res.message || 'La campaña se desactivó correctamente'
+          });
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: res.message || 'No se pudo desactivar la campaña'
+          });
+        }
+      } catch (error) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Ocurrió un error al desactivar la campaña'
+        });
+      }
+    }
   }
 
 }

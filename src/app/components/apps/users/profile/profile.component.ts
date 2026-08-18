@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { lastValueFrom } from 'rxjs';
+import { HttpClient } from "@angular/common/http";
+import Swal from 'sweetalert2';
+
 import {
   ButtonsConfig,
   ButtonsStrategy,
@@ -18,6 +22,8 @@ import {
   ModalGalleryRef,
   // AdvancedLayout,
 } from '@ks89/angular-modal-gallery';
+
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-profile',
@@ -45,7 +51,10 @@ export class ProfileComponent implements OnInit {
       })
   ]
 
-  constructor(private modalGalleryService: ModalGalleryService) {}
+  constructor(private modalGalleryService: ModalGalleryService,
+        private http: HttpClient
+    
+  ) {}
 
   libConfigPlainGalleryRow: PlainLibConfig = {
     plainGalleryConfig: {
@@ -61,6 +70,25 @@ export class ProfileComponent implements OnInit {
       currentImage: images[index]
     }) as ModalGalleryRef;
   }
+
+  user;
+  roles;
+  editableUser;
+
+   async datos_usuario() {
+  
+      const jwt = JSON.parse(localStorage.getItem("user")).jwt
+      const data = new FormData()
+      data.append('jwt', jwt)
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}UserAPI/get_info_by_session`, data))
+
+      this.user = response.usuario;
+      this.roles = response.roles;
+      this.editableUser = response.usuario;
+      console.log(response);
+    
+    }
+
 
   buttonsConfigDefault: ButtonsConfig = {
     visible: true,
@@ -89,15 +117,7 @@ export class ProfileComponent implements OnInit {
     ]
   };
 
-  // customPlainGalleryRowDescConfig: PlainGalleryConfig = {
-  //   strategy: PlainGalleryStrategy.CUSTOM,
-  //   layout: new AdvancedLayout(-1, true)
-  // };
 
-  // openImageModalRowDescription(image: Image) {
-  //   const index: number = this.getCurrentIndexCustomLayout(image, this.images);
-  //   this.customPlainGalleryRowDescConfig = Object.assign({}, this.customPlainGalleryRowDescConfig, { layout: new AdvancedLayout(index, true) });
-  // }
 
   private getCurrentIndexCustomLayout(image: Image, images: Image[]): number {
     return image ? images.indexOf(image) : -1;
@@ -151,6 +171,98 @@ export class ProfileComponent implements OnInit {
     }
   }
 
-  ngOnInit() { }
+  isEditing = false;
+
+  editName() {
+    console.log('Editando nombre');
+    this.isEditing = true;
+    this.editableUser = { ...this.user }; // Restaurar valores actuales
+  }
+
+  async saveName() {
+    console.log('Guardando cambios');
+    this.user = { ...this.editableUser }; // Guardar los cambios
+
+    const jwt = JSON.parse(localStorage.getItem("user")).jwt
+
+    const data = new FormData()
+    data.append('jwt', jwt)
+    data.append('user_id', this.user.id);
+    data.append('name', this.user.name);
+    data.append('last_name', this.user.last_name);
+
+    const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}UserAPI/update_name_user`, data))
+
+
+    this.isEditing = false;
+  }
+
+  cancelEdit() {
+    console.log('Cancelando edición');
+    this.isEditing = false;
+  }
+
+  ngOnInit() {
+
+    this.datos_usuario();
+   }
+
+
+   isResettingPassword = false;
+   password = { old: '', new: '' };
+ 
+   resetPassword() {
+     console.log('Mostrando campos para cambiar contraseña');
+     this.isResettingPassword = true;
+   }
+ 
+
+   async savePassword() {
+    console.log('Guardando nueva contraseña:', this.password);
+
+    const data = new FormData();
+    const jwt = JSON.parse(localStorage.getItem("user")).jwt;
+    data.append('jwt', jwt);
+    data.append('old_password', this.password.old);
+    data.append('new_password', this.password.new);
+
+    try {
+      const response: any = await lastValueFrom(this.http.post(`${environment.url_api}UserAPI/reset_password`, data));
+
+      if (response.success) {
+        Swal.fire({
+          title: 'Éxito',
+          text: response.message,
+          icon: 'success',
+          confirmButtonText: 'Aceptar'
+        });
+
+        this.isResettingPassword = false;
+        this.password = { old: '', new: '' }; // Resetear campos
+      } else {
+        Swal.fire({
+          title: 'Error',
+          text: response.message,
+          icon: 'error',
+          confirmButtonText: 'Intentar de nuevo'
+        });
+      }
+    } catch (error) {
+      Swal.fire({
+        title: 'Error',
+        text: 'Hubo un problema con la solicitud. Inténtelo nuevamente.',
+        icon: 'error',
+        confirmButtonText: 'Cerrar'
+      });
+    }
+
+  
+  }
+ 
+   cancelReset() {
+     console.log('Cancelando cambio de contraseña');
+     this.isResettingPassword = false;
+     this.password = { old: '', new: '' }; // Resetea los campos
+   }
 }
 

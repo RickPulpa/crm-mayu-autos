@@ -14,6 +14,7 @@ import { ModalReasignarLeadComponent } from '../../modal-reasignar-lead/modal-re
 import { ModalSeeUtmsHistoryComponent } from '../../modal-see-utms-history/modal-see-utms-history.component';
 import { ModalProgramarLlamadaComponent } from '../../modal-programar-llamada/modal-programar-llamada.component';
 import { ConfiguracionesService } from '../../configuraciones.service'
+import {ModalLlamadaLeadComponent} from '../../components/modal-llamada-lead/modal-llamada-lead.component';
 
 
 const Swal = require('sweetalert2')
@@ -76,6 +77,9 @@ export class LeadDetalleComponent implements OnInit {
   sendMail: Boolean = false
 
   payloadForm
+
+  nueva_nota: string = ''; 
+  comentarios_lead: any
 
   respuesta_generica
 
@@ -246,8 +250,42 @@ export class LeadDetalleComponent implements OnInit {
     }
   }
 
+  settings = {
+    emailStatus: true,     // Estado inicial para comunicaciones por Email
+    callStatus: true,     // Estado inicial para comunicaciones por Llamada
+    whatsappStatus: true   // Estado inicial para comunicaciones por WhatsApp
+  };
+
+  
+
   async ngOnInit() {
     this.showLeadDetail()
+
+    this.traer_setting();
+  }
+
+  async traer_setting(){
+
+    const data = new FormData();
+    data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt);
+  
+    try {
+      const response: any = await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_setting_general`, data));
+    
+      if (response.success) {
+        // Mapeo de los datos recibidos a settings_edit
+        response.data.forEach(setting => {
+          if (this.settings.hasOwnProperty(setting.media)) {
+            this.settings[setting.media] = setting.active == "1"; // Convertir "1" en true y "0" en false
+          }
+        });
+      }
+
+      console.log(this.settings);
+    } catch (error) {
+      console.error("Error al obtener los datos:", error);
+    }
+
   }
 
   async showLeadDetail() {
@@ -279,6 +317,7 @@ export class LeadDetalleComponent implements OnInit {
     let retries = 0;
     const maxRetries = 5;
     var response = null
+    
     while (retries < maxRetries) {
       try {
 
@@ -429,6 +468,7 @@ export class LeadDetalleComponent implements OnInit {
       this.payloadForm = response.payload
       this.telefono = response.lead.celular
 
+      this.comentarios_lead = <any>response.comentarios
 
 
       if (this.lead.utms) {
@@ -476,24 +516,21 @@ export class LeadDetalleComponent implements OnInit {
   }
 
   async make_call() {
-    const configuration = await this.findConfiguration('Llamada');
-    if (configuration && configuration.status == 1) {
-      console.log('normal puedes llamar')
-    } else {
-      console.log('cannot call')
-    }
-
-    return
+    console.log('make_call')
+    console.log(this.telefono)
 
     if (!this.on_call) {
-      this.texto_button_call = `Cargando <i class="icofont icofont-motor-biker"></i>`
+      this.texto_button_call = `Cargando <i class="icofont icofont-mobile-phone"></i>`
+
       Twilio.Device.connect({
         To: this.telefono,
         statusCallback: `${environment.url_api}MakeCall/status_callback`
       })
+
     } else {
       Twilio.Device.disconnectAll()
     }
+
   }
 
   async programar_llamada() {
@@ -513,12 +550,23 @@ export class LeadDetalleComponent implements OnInit {
     })
   }
 
-  redireccionarConNuevoId(nuevoId = '') {
-    const nuevaUrl = `/leads/tienda/13/${nuevoId}`;
-    this.router.navigateByUrl(nuevaUrl);
-    this.lead_id = nuevoId
-    this.showLeadDetail()
-    // window.location.reload()
+  async redireccionarConNuevoId(nuevoId = '') {
+
+    const data = new FormData()
+
+    data.append('lead_id', nuevoId)
+    data.append('jwt', this.jwt)
+    const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_dealer_id`, data))
+
+
+    if (response.success) {
+      const nuevaUrl = `/leads/tienda/${response.concesionario_id}/${nuevoId}`;
+      this.router.navigateByUrl(nuevaUrl);
+      this.lead_id = nuevoId
+      this.showLeadDetail()
+      // window.location.reload()
+    }
+   
   }
 
 
@@ -627,5 +675,116 @@ export class LeadDetalleComponent implements OnInit {
     var sDisplay = s > 0 ? s + (s == 1 ? " segundo" : " segundos") : ""
     return dDisplay + hDisplay + mDisplay + sDisplay;
   }
+
+
+    /* AGREGADO */
+
+    isCollapsed: boolean = false;
+
+    toggleCollapse() {
+      this.isCollapsed = !this.isCollapsed;
+    }
+  
+
+    async guardarNota() {
+  
+      if(this.nueva_nota){
+  
+        if(this.user_type_id == 2){
+  
+          this.actualizar();
+  
+        }
+  
+        const data = new FormData()
+        
+        data.append('jwt', this.jwt)
+        data.append('tienda_id', this.tienda_id)
+        data.append('lead_id', this.lead_id)
+        data.append('nota', this.nueva_nota)
+        data.append('lead', JSON.stringify(this.lead_to_update))
+        data.append('nota', this.nueva_nota)
+    
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/new_comment_lead`, data))
+    
+        if(response.success){
+          
+          this.nueva_nota = "";
+    
+    
+          const lead_response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_lead_detalle_by_id`, data))
+    
+          this.comentarios_lead = <any>lead_response.comentarios
+    
+        }
+      }
+  
+  
+  
+    }
+  
+    formatearEstadoCliente(estadoCliente: string): string {
+      // Convertir a minúsculas y eliminar espacios en blanco
+      return estadoCliente.toLowerCase().replace(/\s/g, '');
+    }
+    
+    /* LLAMADA TRANSCRIPT */   
+    
+    async  make_call_transcript() {
+      // Mostrar un diálogo de confirmación con SweetAlert
+      const confirmResult = await Swal.fire({
+        title: '¿Estás seguro de iniciar la llamada?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, iniciar llamada',
+        cancelButtonText: 'Cancelar'
+      });
+    
+      // Si el usuario confirmó la llamada
+      if (confirmResult.isConfirmed) {
+
+        this.llamar_funcion();
+      } else {
+        console.log('Llamada cancelada');
+      }
+    }
+
+
+      llamar_funcion() {
+
+        console.log(this.lead);
+
+        const dialogRef = this.modalService.open(ModalLlamadaLeadComponent, {
+          size: 'xl',
+          backdrop: 'static',  // Esto evita que el modal se cierre al hacer clic fuera de él
+          keyboard: false  
+        });
+
+
+      console.log(this.lead.celular);
+        dialogRef.componentInstance.lead_id = this.lead_id;
+        dialogRef.componentInstance.jwt = this.jwt;
+        dialogRef.componentInstance.tienda_id = this.lead.concesionario_id;
+        dialogRef.componentInstance.celular = this.lead.celular;
+        dialogRef.componentInstance.nombres = this.lead.nombres;
+        dialogRef.componentInstance.modelo = this.lead.modelo;
+    
+      
+        // Escuchar cuando el modal se cierra
+        dialogRef.result.then(
+          (result) => {
+            // Se ejecuta cuando el modal se cierra exitosamente
+            console.log('Modal cerrado con:', result);
+            this.getLeadData(this.lead_id, this.tienda_id);
+          },
+          (reason) => {
+            // Se ejecuta cuando el modal se cierra por cualquier motivo (dismissed)
+            console.log('Modal cerrado con motivo:', reason);
+          }
+        );
+      }
+
+      
+
 }
 

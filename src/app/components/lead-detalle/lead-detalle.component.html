@@ -62,25 +62,40 @@
                             <hr>
                             <div class="contactarse">
                                 <div class="row">
-                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="telefono">
+
+                                    <!-- CALL -->
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="telefono && settings.callStatus">
                                         <span>
                                             <button [innerHTML]="texto_button_call" (click)="make_call()" class="btn"
                                                 [ngClass]="{'btn-info':!on_call == true, 'btn-danger':on_call == true}"></button>
                                         </span>
                                     </div>
-                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="telefono">
+
+                                    <!-- CALL TRANSCRIPTION -->
+
+                                 
+                                    <div class="col-12 opciones" *ngIf="telefono && !settings.callStatus">
+                                        <span>
+                                            <button [innerHTML]="texto_button_call" (click)="make_call_transcript()" class="btn"
+                                                [ngClass]="{'btn-info':!on_call == true, 'btn-danger':on_call == true}"></button>
+                                        </span>
+                                    </div>
+                                
+                                    <div class="col-12 opciones" *ngIf="telefono && settings.whatsappStatus">
                                         <span>
                                             <a [routerLink]="'whatsapp'" class="btn btn-success">Whatsapp<br><i
                                                     class="icofont icofont-brand-whatsapp"></i></a>
                                         </span>
                                     </div>
-                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="sendMail">
+
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="sendMail && settings.emailStatus">
                                         <span>
                                             <a [routerLink]="'mail'" class="btn btn-secondary">Email <i
                                                     class="icofont icofont-send-mail"></i></a>
                                         </span>
                                     </div>
-                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="sendMail">
+
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 opciones" *ngIf="sendMail && settings.emailStatus">
                                         <span>
                                             <button (click)="send_cotizacion()" class="btn btn-warning">
                                                 Enviar cotización
@@ -88,6 +103,7 @@
                                             </button>
                                         </span>
                                     </div>
+
                                     <div class="col-12 opciones">
                                         <span>
                                             <a [routerLink]="'history'" class="btn btn-danger">Historial de
@@ -198,22 +214,84 @@
                                 </div>
                                 <div class="form-group" *ngIf="user_type_id != 2">
                                     <label for="last_edit"><u>Última edición:</u></label>
-                                    <!-- <input id="last_edit" type="text" class="form-control text-center"
-                                        [(ngModel)]="tiempos.last_edit" disabled> -->
+                                    
                                     <p>{{tiempos.last_edit ? tiempos.last_edit : '-'}}</p>
                                 </div>
+                                
+
                                 <div class="form-group col-12">
-                                    <label for="comentarios">Comentarios</label>
-                                    <textarea [disabled]="user_type_id != 2" [(ngModel)]="lead_to_update.comentarios"
-                                        class="form-control" name="" id="comentarios" cols="30" rows="10"></textarea>
+                                    <label for="comentarios">Comentario Cliente</label>
+                                    <textarea [disabled] [(ngModel)]="lead_to_update.comentarios"
+                                        class="form-control" name="" id="comentarios_cliente" cols="30" rows="5" disabled ></textarea>
                                 </div>
-                                <div class="form-group button-options col-12 m-b-15" *ngIf="user_type_id == 2">
-                                    <button class="btn btn-primary" (click)="actualizar()">Guardar <i
-                                            class="icofont icofont-save"></i></button>
-                                    <button class="btn btn-success" (click)="programar_llamada()">Ver mi
-                                        calendario <i class="icofont icofont-ui-calendar"></i></button>
+
+                                <div class="form-group col-12" *ngIf="user_type_id == 2">
+                                    <label for="notas">Crear Nueva Nota <i class="fa fa-plus-circle" aria-hidden="true"></i></label>
+                                    <textarea class="form-control" name="" id="comentarios" cols="30" rows="5" [(ngModel)]="nueva_nota"></textarea>
+                                </div>
+
+                    
+
+                                <div class="form-group row col-12 m-b-15"  *ngIf="user_type_id == 2"   >
+                                    <div class="col-6">
+
+                                        <button class="form-group btn btn-success col-12" (click)="guardarNota()" [disabled]="!nueva_nota.trim()">
+                                            <i class="icofont icofont-comment"></i> Guardar Nota
+                                        </button>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <button class="btn btn-danger col-12" (click)="actualizar()">
+                                          Guardar Cambios
+                                        </button>
+                                    </div>
+                           
+                                </div>
+
+                                <div class="form-group row col-12 m-b-15"  >
+                                  
+
+                                    <div class="col-12 mb-2" *ngIf="user_type_id == 2">
+                                        <button class="btn btn-success col-12" (click)="programar_llamada()" >Ver mi
+                                            calendario <i class="icofont icofont-ui-calendar"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="col-12 mb-2" *ngIf="comentarios_lead && comentarios_lead.length > 0">
+                                        <button class="form-group btn btn-info col-12" (click)="toggleCollapse()">
+                                            <i class="icofont icofont-speech-comments"></i>
+                                            {{ isCollapsed ? 'Mostrar Notas' : 'Ocultar Notas' }}
+                                        </button>
+                                    </div>
+                                    
+                                </div>
+
+                                <div id="comentariosCollapse" class="m-b-15" *ngIf="comentarios_lead && comentarios_lead.length > 0">
+
+                                    <h4 *ngIf="!isCollapsed" >Comentarios:</h4>
+                                    
+                                    <div class="card card-body" [ngClass]="{'collapse': isCollapsed}" >
+
+
+                                        <div *ngFor="let comentario of comentarios_lead" class="mt-2">
+                                            <!-- Encabezado con el estado del cliente -->
+                                            <div class="border-bottom mb-3">
+                                                <p class="font-weight-bold mb-1">Estado del Lead: {{comentario.estado_cliente}}</p>
+                                            </div>
+
+                                            <!-- Contenido del comentario -->
+                                            <div [ngClass]="' border rounded p-3 ribbon-bg-' + formatearEstadoCliente(comentario.estado_cliente)" >
+                                                <p class="mb-2" style="font-size: 11px;">{{comentario.accion}}</p>
+                                                <p class="mb-2" style="font-size: 14px;">{{comentario.comentario}}</p>
+                                                <p class="mb-0 " style="font-size: 10px;">{{comentario.created_time}}</p>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
                                 </div>
                             </div>
+
+
 
                             <div class="col-12" *ngIf="lead.utms">
                                 <h4><u>UTMS:</u></h4>

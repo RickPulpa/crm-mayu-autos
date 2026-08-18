@@ -1,0 +1,242 @@
+<app-breadcrumb [title]="'Importar desde Excel'"
+    [items]="['Modelos', 'Importar desde Excel']"></app-breadcrumb>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="card mb-0">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12">
+                        <h5><u>Importar Vehículos desde Excel:</u></h5>
+                       
+                        <p>
+                            Aquí puede subir un archivo Excel para importar múltiples vehículos de un modelo seminuevo.
+                            Asegúrese de que el archivo siga el formato correcto según la guía al final de esta página.
+                        </p>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="row dropzone-custom" *ngIf="rows.length == 0">
+                    <div class="col-sm-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>SUBA AQUÍ SU ARCHIVO DE EXCEL:</h5>
+                            </div>
+                            <div class="card-body">
+                                <ngx-dropzone (change)="onSelect($event)" [multiple]="false" *ngIf="!file">
+                                    <ngx-dropzone-label>
+                                        <div class="dz-message needsclick">
+                                            <i class="icon-cloud-up"></i>
+                                            <h6>Arrastre aquí su archivo Excel</h6>
+                                            <span class="bold">(Formatos: .xlsx, .xls, .csv)</span>
+                                        </div>
+                                    </ngx-dropzone-label>
+                                </ngx-dropzone>
+
+                                <div class="progress mt-3" *ngIf="uploadProgress > 0">
+                                    <div class="progress-bar" role="progressbar" 
+                                         [style.width]="uploadProgress + '%'"
+                                         [attr.aria-valuenow]="uploadProgress" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100">
+                                        {{ uploadProgress }}%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" *ngIf="rows.length > 0">
+                    <div class="col-12 mb-3">
+                        <div class="alert" [ngClass]="{
+                            'alert-danger': filasConError.size > 0,
+                            'alert-success': filasConError.size === 0
+                        }">
+                            <h5>
+                                Se encontraron {{rows.length}} registros 
+                                <span *ngIf="filasConError.size > 0">
+                                    - <strong class="text-danger">{{filasConError.size}} con errores (en rojo)</strong>
+                                </span>
+                            </h5>
+                            <p *ngIf="filasConError.size > 0" class="mb-0">
+                                Las filas con errores no se importarán. Puede corregirlas directamente en la tabla.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>#</th>
+                                        <th *ngFor="let cabecera of cabeceras">
+                                            {{ obtenerNombreColumna(cabecera) }}
+                                        </th>
+                                        <th>Errores</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let row of rows_to_show; let i = index" 
+                                        [class.table-danger]="filasConError.has(row.index)">
+                                        <td>{{ row.index + 1 }}</td>
+                                        <td *ngFor="let cabecera of cabeceras">
+                                       
+                                             <div *ngIf="editandoCelda?.fila === row.index && editandoCelda?.columna === cabecera">
+
+                                                <!-- SELECT PARA COLUMNAS ESPECIALES -->                                                
+                                                <select *ngIf="esColumnaSelect(cabecera)"
+                                                        class="form-control form-control-sm"
+                                                        [(ngModel)]="valorEditando">
+                                                    <option [ngValue]="null">Seleccione</option>
+                                                    <option *ngFor="let opt of columnasSelect[cabecera]"
+                                                            [ngValue]="opt.value">
+                                                    {{ opt.label }}
+                                                    </option>
+                                                </select>
+
+                                                <!-- TEXTAREA SOLO PARA imagen_url -->
+                                                <textarea *ngIf="cabecera === 'imagen_url'"
+                                                        class="form-control form-control-sm"
+                                                        rows="3"
+                                                        [(ngModel)]="valorEditando"
+                                                        (keyup.enter)="guardarEdicion()"
+                                                        (keyup.escape)="cancelarEdicion()"
+                                                        autofocus>
+                                                </textarea>
+
+                                                <!-- INPUT NORMAL PARA EL RESTO -->
+                                                <input *ngIf="!esColumnaSelect(cabecera) && cabecera !== 'imagen_url'"
+                                                    type="text"
+                                                    class="form-control form-control-sm"
+                                                    [(ngModel)]="valorEditando"
+                                                    (keyup.enter)="guardarEdicion()"
+                                                    (keyup.escape)="cancelarEdicion()"
+                                                    autofocus>
+
+
+                                                <div class="mt-1">
+                                                    <button class="btn btn-sm btn-success" (click)="guardarEdicion()">
+                                                    <i class="fa fa-check"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-secondary ml-1" (click)="cancelarEdicion()">
+                                                    <i class="fa fa-times"></i>
+                                                    </button>
+                                                </div>
+
+                                            </div>
+
+                                           <div *ngIf="!(editandoCelda?.fila === row.index && editandoCelda?.columna === cabecera)"
+                                                (click)="iniciarEdicion(row.index, cabecera, row[cabecera])"
+                                                [class.text-danger]="tieneError(row.index, cabecera)"
+                                                style="cursor: pointer; min-height: 24px;">
+                                            {{ obtenerValorVisible(cabecera, row[cabecera]) }}
+                                            </div>
+
+                                        </td>
+                                        <td>
+                                            <div *ngIf="erroresValidacion[row.index]">
+                                                <small class="text-danger">
+                                                    <ul class="mb-0 pl-3">
+                                                        <li *ngFor="let error of erroresValidacion[row.index]">{{ error }}</li>
+                                                    </ul>
+                                                </small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="alert alert-warning" *ngIf="rows.length > 10">
+                            <i class="fas fa-info-circle"></i>
+                            Mostrando los primeros 10 registros de {{rows.length}} totales
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3" *ngIf="rows.length > 0">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between">
+                            <button (click)="reset()" class="btn btn-secondary">
+                                <i class="fas fa-redo"></i> Cargar otro archivo
+                            </button>
+                            <button (click)="importarVehiculos()" 
+                                    class="btn btn-primary"
+                                    [disabled]="filasConError.size === rows.length">
+                                <i class="fas fa-file-import"></i> 
+                                Importar {{rows.length - filasConError.size}} vehículos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+
+<div class="card mt-3">
+  <div class="card-header bg-dark text-white">
+    <strong>📘 Guía de columnas para el archivo Excel</strong>
+
+    <button class="btn btn-success m-3" (click)="exportarExcel()">
+        Descargar Plantilla de Excel
+    </button>
+
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Columna en Excel</th>
+          <th>¿Obligatorio?</th>
+          <th>Tipo</th>
+          <th>Opciones permitidas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let col of columnasGuia">
+       
+            <td> <code> {{ col.label }} </code> 
+                <div *ngIf="col.nota" class="text-warning small mt-1">
+                    ⚠ {{ col.nota }}
+                </div>
+            </td>
+            <td>
+                <span *ngIf="col.obligatoria; else opcional"
+                        class="badge bg-danger">
+                    Obligatoria
+                </span>
+
+                <ng-template #opcional>
+                    <span class="badge bg-success">
+                    Opcional
+                    </span>
+                </ng-template>
+            </td>
+
+            <td>
+                <span *ngIf="col.tipo === 'Selección'" class="badge bg-primary">Selección</span>
+                <span *ngIf="col.tipo === 'Texto libre'" class="badge bg-secondary">Texto</span>
+                <span *ngIf="col.tipo === 'Fecha'" class="badge bg-info text-white">Fecha</span>
+                <span *ngIf="col.tipo === 'Gran texto'" class="badge bg-secondary">Gran texto</span>
+
+            </td>
+
+          <td>
+            <small *ngIf="col.opciones; else noOptions">
+              {{ col.opciones }}
+            </small>
+            <ng-template #noOptions>—</ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

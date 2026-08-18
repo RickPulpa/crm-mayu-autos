@@ -1,0 +1,391 @@
+<app-breadcrumb [title]="'Semi Nuevos'" [items]="['Semi Nuevos']"></app-breadcrumb>
+
+
+
+<div class="container">
+   
+</div>
+ <div class="form-group">
+        <nav class="breadcrumb-nav">
+            <a [routerLink]="'/tiendas-modelos-semi-nuevos/'"> ← Ir atrás </a>
+        </nav>
+    </div>
+
+    <div class="col-12">
+        <div class="card-body card-body-filtros">
+      
+            <div class="buttons">
+
+    <!-- Filtros -->
+    <button
+        type="button"
+        class="btn btn-info button_filter__collapse"
+        (click)="isCollapsed = !isCollapsed"
+        [attr.aria-expanded]="!isCollapsed"
+        aria-controls="collapseExample">
+
+        <span>Filtros</span>
+        <app-feather-icons [icon]="'filter'"></app-feather-icons>
+
+    </button>
+
+    <!-- Agregar -->
+    <button
+        type="button"
+        class="btn btn-primary button_filter__collapse"
+        (click)="CrearProducto()">
+
+        <span>Agregar</span>
+        <app-feather-icons [icon]="'plus-circle'"></app-feather-icons>
+
+    </button>
+
+    <!-- Acciones -->
+<div ngbDropdown>
+    <button
+        type="button"
+        class="btn btn-warning button_filter__collapse"
+        ngbDropdownToggle>
+
+        <app-feather-icons [icon]="'settings'"></app-feather-icons>
+        <span>  Acciones</span>
+
+    </button>
+
+    <div ngbDropdownMenu>
+        <button ngbDropdownItem (click)="cambiarEstadoSeleccionados(1)">
+            Habilitar seleccionados
+        </button>
+
+        <button ngbDropdownItem (click)="cambiarEstadoSeleccionados(0)">
+            Deshabilitar seleccionados
+        </button>
+    </div>
+</div>
+
+    <!-- Importar -->
+    <button
+        type="button"
+        class="btn btn-success button_filter__collapse"
+        (click)="ImportarProductos()">
+
+        <span>Importar Productos</span>
+        <app-feather-icons [icon]="'upload-cloud'"></app-feather-icons>
+
+    </button>
+
+</div>
+            <div id="collapseExample" [ngbCollapse]="isCollapsed">
+                <div class="card mb-0">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <h5><u>Filtros </u></h5>
+                            </div>
+
+                            
+                            <div class="col-12 col-md-6">
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label">Fecha Creación - Inicio</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits"
+                                            [(ngModel)]="filtros.fecha_inicio"
+                                            id="example-datetime-local-input" type="date">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label">Fecha Creación - Fin</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits"
+                                            [(ngModel)]="filtros.fecha_fin"
+                                            id="example-datetime-local-input" type="date">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6" *ngIf="!tienda_selected && userType == 8">
+                                <div class="form-group">
+                                    <div class="col-form-label">Dealer</div>
+
+                                    <ng-select
+                                    [items]="dealers"
+                                    bindLabel="nombre"
+                                    bindValue="concesionario_id"
+                                    placeholder="Seleccionar dealer(s)"
+                                    [(ngModel)]="filtros.dealers"
+                                    [multiple]="true">
+                                    </ng-select>
+
+                                </div>
+                            </div>
+
+
+                            
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">Combustible</div>
+                                    <ng-select   bindValue="id" bindLabel="name" [items]="opcionesCombustible"
+                                        class="js-example-basic-multiple" placeholder=""
+                                        [(ngModel)]="filtros.combustible" [multiple]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">Motor</div>
+                                    <ng-select   bindValue="id" bindLabel="name" [items]="opcionesMotor"
+                                        class="js-example-basic-multiple" placeholder=""
+                                        [(ngModel)]="filtros.motor" [multiple]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">Tracción</div>
+                                    <ng-select   bindValue="id" bindLabel="name" [items]="opcionesTraccion"
+                                        class="js-example-basic-multiple" placeholder=""
+                                        [(ngModel)]="filtros.traccion" [multiple]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">Transmisión</div>
+                                    <ng-select   bindValue="id" bindLabel="name" [items]="opcionesTransmision"
+                                        class="js-example-basic-multiple" placeholder=""
+                                        [(ngModel)]="filtros.transmision" [multiple]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">Tipo de Seminuevo</div>
+                                    <ng-select   bindValue="id" bindLabel="name" [items]="tiposSeminuevo"
+                                        class="js-example-basic-multiple" placeholder=""
+                                        [(ngModel)]="filtros.is_certificado" [multiple]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <div class="col-form-label">Placa Seminuevo</div>
+                                            <input class="form-control" type="text"
+                                                [(ngModel)]="filtros.placa_sm" placeholder="">
+                                        </div>
+                                    </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">Estado</div>
+                                    <ng-select 
+                                        bindValue="id" 
+                                        bindLabel="name" 
+                                        [items]="opcionesHabilitado" 
+                                        class="js-example-basic-multiple" 
+                                        placeholder="Seleccione el estado"
+                                        [(ngModel)]="filtros.status">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-form-label">¿Modelo Vendido?</div>
+                                    <ng-select   bindValue="id" bindLabel="name" [items]="modeloVendido"
+                                        class="js-example-basic-multiple" placeholder=""
+                                        [(ngModel)]="filtros.vendido" [multiple]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label">Fecha Venta - Deste</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits"
+                                            [(ngModel)]="filtros.fecha_venta_inicio"
+                                            id="example-datetime-local-input" type="date">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group row">
+                                    <label class="col-sm-3 col-form-label">Fecha Venta - Hasta</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control digits"
+                                            [(ngModel)]="filtros.fecha_venta_fin"
+                                            id="example-datetime-local-input" type="date">
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-12">
+                                <h5><u>Filtros adicionales</u></h5>
+                    
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            <div class="col-form-label">Por texto</div>
+                                            <input class="form-control" type="text"
+                                                [(ngModel)]="filtros.texto" placeholder="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 col-md-6 div-button_filter">
+                                
+                                <button id="make_filter" type="button" class="btn btn-primary"
+                                    (click)="rerender()" [attr.aria-expanded]="!isCollapsed"
+                                    aria-controls="collapseExample"
+                                    [attr.disabled]="buttonFiltrarTexto != 'Filtrar' ? true:null">
+                                    <span>{{buttonFiltrarTexto}}</span>
+                                </button>
+
+
+                                <button type="button" class="btn btn-outline-secondary ms-2"
+                                    (click)="resetFiltros()">
+                                    <i class="fa fa-undo"></i> Limpiar
+                                </button>
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="text-first">
+                            <b>  Total Modelos : </b> {{ detallado_person.total }}
+                        </div>
+                    
+                
+                    </div>
+                    <div class="card-body">
+
+                        <div class="container m-5">
+
+                    
+                        
+                    
+                        
+                        <table class="table table-concesionarios">
+                            <thead>
+                                <tr>
+            
+                                    <th class="text-center">
+                                        <input type="checkbox"
+                                            (change)="toggleAll($event)">
+                                    </th>
+
+                                    <th class="text-center" scope="col">Imagen</th>
+                                    <th class="text-center" scope="col">Nombres</th>
+                                    <th class="text-center" scope="col">Precio en dólares</th>
+                                    <th class="text-center" scope="col">Precio en Soles</th>
+                                    <th class="text-center" scope="col">Dealer</th>
+                                    <th class="text-center" scope="col">Status</th>
+
+                                    <th class="text-center" scope="col">Placa Seminuevo</th>
+                                    <th class="text-center" scope="col">Tipo de Seminuevo</th>
+                                    <th class="text-center" scope="col">¿Vendido?</th>
+
+                                    <th class="text-center" scope="col">Trade-in</th>
+                                    <th class="text-center" scope="col">Fecha de venta</th>
+
+                                    <th class="text-center" scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let c of products">
+
+                                    <td class="text-center">
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="c.selected"
+                                            (change)="updateSelection(c)"
+                                        />
+                                    </td>
+                                    <td class="text-center" >
+                                        <img *ngIf="c.photo; else defaultImage" [src]="c.photo" alt="Imagen existente" [style.height.px]="20">
+                                        <ng-template #defaultImage>
+                                            <img src="https://static.vecteezy.com/system/resources/thumbnails/004/776/092/small_2x/photo-icon-or-picture-icon-image-sign-and-symbol-vector.jpg" alt="Imagen por defecto" [style.height.px]="20">
+                                        </ng-template>
+                                    </td>
+
+
+
+                                    <td class="text-center" >{{ c.is_certificado == 2 ? c.modelos_otras_marcas : c.nombre }}</td>
+                                    <td class="text-center" >${{formatDecimal(c.price)}}</td>
+                                    <td class="text-center" >S/.{{formatDecimal(convertirADolaresASoles(c.price))}}</td>
+                                    <td class="text-center" >{{c.dealer}}</td>
+
+                                    <td class="text-center" >
+                                        <p [ngClass]="c.active == '1' ? 'activo' : 'desactivado'" >{{c.active == '1' ? 'Activo' : 'Desactivado'}}</p>
+                                    </td>
+
+                                    <td class="text-center" >{{c.placa_sm}}</td>
+                                    <td class="text-center">{{ getTipoSeminuevo(c.is_certificado) }}</td>
+
+                                    <td class="text-center">
+                                    {{ c.vendido == 1 ? 'Vendido' : 'No vendido' }}
+                                    </td>
+
+            <td class="text-center">
+            {{ c.tradeIn && c.tradeIn !== '0000-00-00 00:00:00' ? c.tradeIn : '—' }}
+            </td>
+
+            <td class="text-center">
+            {{ c.date_vendido && c.date_vendido !== '0000-00-00 00:00:00' ? c.date_vendido : '—' }}
+            </td>
+
+
+
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center">
+                                            <!-- 
+                                        <button (click)="openDeleteConfirmationModal(c.id)" class="btn btn-danger me-2" aria-label="Eliminar">
+                                            <i class="fa fa-trash-o"></i> Eliminar
+                                        </button>
+                                        -->
+                                        <button (click)="openEditonfirmationModal(c.id, c.concesionario_id)" class="btn btn-primary me-2" aria-label="Editar">
+                                            <i class="fa fa-pencil"></i> Editar
+                                        </button>
+                                        </div>
+                                    </td>
+                                    
+                                    
+                                    
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core'
 import { AudienceService } from '../shared/services/audience.service'
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap'
 import { ModalSelectTemplateComponent } from '../modal-select-template/modal-select-template.component'
@@ -8,6 +8,7 @@ import { CampaignService } from '../shared/services/campaign.service'
 import { EncuestaService } from '../shared/services/encuesta.service'
 import { Router } from '@angular/router';
 
+import { InvitacionesService } from '../shared/services/invitaciones.service'
 
 import Swal from 'sweetalert2'
 
@@ -31,7 +32,9 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     fecha_lanzamiento: null,
     fecha_fin: null,
     prueba: 0,
-    asunto_dinamico: 0
+    asunto_dinamico: 0,
+    equipo_honda: 0,
+    bbdd: 0
 
   }
 
@@ -62,7 +65,11 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     },
     {
       id: 7,
-      name: 'Invitaciones'
+      name: 'Marketing'
+    },
+    {
+      id: 9,
+      name: 'Postventa'
     }
   ]
 
@@ -89,7 +96,10 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private campaignService: CampaignService,
     private encuestaService: EncuestaService,
-    public router: Router
+    public router: Router,
+    private cdr: ChangeDetectorRef,
+    private invitacionesService:InvitacionesService,
+    
   ) {
     this.typeOfDiscriminacion = [
       {
@@ -108,9 +118,13 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
   }
 
   init() {
+    this.loadEquipoHonda()
     this.loadAudiences()
     this.loadTiposDeDiscriminacionMerge()
     this.loadEncuestas()
+
+    this.loadBBDDInvitaciones()
+
   }
 
   minDate(): string {
@@ -146,6 +160,17 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     const res = <any>await this.audienceService.get_all_audiences__disponibles()
     if (res.success) {
       this.list_of_audiences = res.audiences
+    }
+  }
+
+  equipoHonda;
+  async loadEquipoHonda() {
+    const res = <any>await this.audienceService.get_equipo_honda()
+
+    if (res.success) {
+      this.equipoHonda = res.persons
+
+      console.log(this.equipoHonda);
     }
   }
 
@@ -336,6 +361,7 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     if (audiencia.id) {
       const res = <any>await this.audienceService.get_opciones_por_audiencia(audiencia.id)
 
+      console.log(res);
       if (res.success) {
         this.campaign.template = null
         this.merges = []
@@ -364,6 +390,7 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     const validate_merges = this.pre_validate_merges(true)
 
 
+    console.log(this.campaign);
 
     if (!this.campaign.name) {
       Swal.fire('Debe escribir el nombre de la campaña', '', 'error')
@@ -402,6 +429,12 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       return 0
     }
 
+    if (!this.campaign.template) {
+      Swal.fire('Debe seleccionar un template para el envío', '', 'error')
+      return 0
+    }
+
+
     if (validate_merges) {
       // Swal.fire('Success - Debería grabar', '', 'success')
 
@@ -432,6 +465,73 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     console.log(this.campaign.prueba);
 
   }
+
+  previous_test_audience: any[] | null = null;
+
+  onEquipoHonda(event: Event): void {
+
+    this.person_selected = null;
+    const inputElement = event.target as HTMLInputElement;
+  
+    // Almacenar una copia de la versión anterior de test_audience
+    if (!this.previous_test_audience) {
+      this.previous_test_audience = [...this.test_audience];
+    }
+  
+    if (inputElement.checked) {
+      this.campaign.equipo_honda = 1;
+  
+      // Crear una copia de la plantilla base para los nuevos elementos
+      const baseStructure = this.test_audience.length > 0 ? { ...this.test_audience[0] } : {};
+  
+      this.equipoHonda.forEach((equipo: any) => {
+        const existingIndex = this.test_audience.findIndex(
+          (audience: any) => audience.correo_electronico === equipo.correo_electronico
+        );
+  
+        if (existingIndex !== -1) {
+            this.test_audience[existingIndex] = {
+            ...this.test_audience[existingIndex],
+            ...equipo,
+            honda: 1,
+          };
+        } else {
+          // Añadir un nuevo elemento basado en la plantilla
+          const newEntry = {
+            ...baseStructure,
+            ...equipo,
+            honda: 1,
+            id: equipo.id || null,
+            nombres: equipo.nombres,
+            celular: equipo.celular,
+            correo_electronico: equipo.correo_electronico,
+            dni: equipo.dni || null,
+          };
+          this.test_audience.push(newEntry);
+        }
+      });
+    } else {
+      this.test_audience = [...(this.previous_test_audience || [])];
+      this.previous_test_audience = null;
+      this.campaign.equipo_honda = 0;
+    }
+  
+    const audiencia_ordenada = this.test_audience.sort((a, b) => {
+      if (a.honda === b.honda) return 0;
+      return b.honda - a.honda; // Priorizar `honda = 1`
+    });
+
+    console.log(audiencia_ordenada);
+
+    this.test_audience = [...audiencia_ordenada];
+  
+    this.cdr.detectChanges();
+  
+    console.log(this.test_audience);
+  }
+  
+  
+  
 
 
   onAsuntoDinamicoChange(event: Event): void {
@@ -510,7 +610,10 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       fecha_lanzamiento: null,
       fecha_fin: null,
       prueba: 0,
-      asunto_dinamico: 0
+      asunto_dinamico: 0,
+      equipo_honda: 0,
+      bbdd: 0
+
     }
     this.merges = []
     this.person_selected = null
@@ -519,7 +622,15 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
     this.list_of_audiences = []
   }
 
+
+  actualizar_tipo_envio(){
+    this.pre_validate_merges();
+    this.resetBBDD();
+
+  }
   pre_validate_merges(mostrarAlerta = false) {
+
+
     for (let i = 0; i < this.merges.length; i++) {
       if (this.merges[i].type == 1) {
         // NOMBRE
@@ -588,6 +699,10 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
         this.merges[i].validate = true
       }
     }
+
+
+
+
     return true
   }
 
@@ -609,18 +724,19 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
   }
 
   ver_preview() {
-    console.log(this.person_selected)
     if (this.person_selected !== null) {
       var person = {}
       for (let i = 0; i < this.test_audience.length; i++) {
         const persona = this.test_audience[i];
         if (persona.id === this.person_selected) {
           person = persona
+
           break
         }
       }
 
       const html_to_send = this.changePreview(person)
+      console.log(html_to_send);
 
       const dialogRef = this.modalService.open(ModalPreviewTemplateLoyaltyComponent, {
         size: 'xl',
@@ -651,40 +767,40 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
       switch (this.merges[i].type) {
         case 1:
           // NOMBRE
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.nombres)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.nombres)
           break
         case 2:
           // MODELO
           console.log('changePreview case 2')
           if (this.merges[i].subtype == 1) {
             var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
-            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), contenido)
           } else if (this.merges[i].subtype == 2) {
             var contenido = this.getMergeValueFromPersona(person, this.merges[i], true)
-            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), contenido)
           }
           break
         case 3:
           // TOKEN
-          this.template_preview = this.template_preview.replace(this.merges[i].name, 'TOKEN_GENERADO')
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), 'TOKEN_GENERADO')
           break
         case 5:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_modelo_banner)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_modelo_banner)
           break;
         case 6:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_vendedor)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_vendedor)
           break;
         case 7:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_jefepv)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_jefepv)
           break;
         case 8:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_dealer)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_dealer)
           break;
         case 9:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_modelo_eleccion)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_modelo_eleccion)
           break;
         case 10:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_has_sensing)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_has_sensing)
           break;
         case 11:
 
@@ -737,6 +853,163 @@ export class LoyaltyCampaignsAddComponent implements OnInit {
   }
 
 
+   // BBDD Invitaciones
+  
+    bbdds;
+    async loadBBDDInvitaciones() {
+      const res = <any>await this.invitacionesService.get_bbdd_invitaciones()
+      if (res.success) {
+        this.bbdds = res.bbdds
+      }
+    }
+  
+    module_dealers: any = [];
+    dealers: any = [];
+    selectedDealers: number[] = [];  // Variable para almacenar los dealers seleccionados
+    modulo_dealers: any = [];
+  
+  
+    async select_bbdd(event) {
+      console.log('Evento recibido:', event);  // Verifica la estructura del evento
+      
+      this.modulo_dealers = [];
+      this.selectedDealers = []; // Limpiar los dealers seleccionados cuando cambias de base de datos
+    
+      const selectedId = event.id;  // Esto te dará el ID del elemento seleccionado
+      this.campaign.bbdd = selectedId;
+
+      const res = <any>await this.invitacionesService.get_dealers_bbdd_invitaciones(selectedId);
+      if (res.success) {
+        this.modulo_dealers = res.dealers_modulo;
+        this.dealers = res.dealers; // Todos los dealers disponibles para el select
+    
+        // Establecer los dealers seleccionados inicialmente
+        // Esto asegura que los dealers en modulo_dealers estén seleccionados por defecto
+        this.selectedDealers = this.modulo_dealers.map(dealer => dealer.id);
+      }
+    }
+    
+    
+    
+    async crear_bbdd() {
+      Swal.fire({
+        title: 'Crear Base de Datos',
+        html: `<input id="nombreBBDD" class="swal2-input" placeholder="Nombre de la base de datos">`,
+        confirmButtonText: 'Crear',
+        showCancelButton: true,
+        focusConfirm: false,
+        preConfirm: async () => {
+          const nombre = (document.getElementById('nombreBBDD') as HTMLInputElement).value;
+    
+          if (!nombre) {
+            Swal.showValidationMessage('El nombre es obligatorio');
+            return false;
+          }
+    
+          const valido = await this.validarBBDD(nombre);
+    
+          if (!valido) {
+            Swal.showValidationMessage('Nombre de base de datos inválido o ya existe');
+            return false;
+          }
+    
+          return nombre;
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const nombre = result.value;
+    
+          // Mostrar Swal de carga mientras se crea la base de datos
+          Swal.fire({
+            title: 'Creando base de datos...',
+            text: 'Esto puede tardar unos momentos.',
+            icon: 'info',
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            }
+          });
+    
+          this.crearBBDD(nombre); // Llamamos a la función de crear base de datos
+        }
+      });
+    }
+    
+    async crearBBDD(nombre) {
+      const res = <any>await this.invitacionesService.insert_bbdd_invitacion(nombre);
+      console.log(res);
+    
+      if (res.success) {
+        this.loadBBDDInvitaciones();
+    
+        Swal.fire({
+          title: "¡Base de Datos Creada Exitosamente!",
+          text: "La base de datos y su módulo asociado han sido creados correctamente. Ahora está disponible en el selector de bases de datos.",
+          icon: "success"
+        });
+        return true;
+      } else {
+        Swal.fire({
+          title: "¡Ups! Algo salió mal",
+          text: "Hubo un problema al intentar crear la base de datos. Por favor, inténtalo más tarde o contacta al soporte si el problema persiste.",
+          icon: "error"
+        });
+        return false;
+      }
+    }
+    
+    async validarBBDD(nombre) {
+      const res = <any>await this.invitacionesService.validate_bddd(nombre);
+      console.log(res);
+    
+      if (res.success) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+    
+    async guardarSeleccion() {
+      console.log('Entrando en guardarSeleccion()');
+      console.log('Dealers seleccionados:', this.selectedDealers);
+    
+      try {
+        const res = <any>await this.invitacionesService.update_dealers_modulo_by_id(this.campaign.bbdd, this.selectedDealers);
+    
+        if (res.success) {
+          Swal.fire({
+            title: '¡Actualización exitosa!',
+            text: 'Los permisos de visualización para los dealers se actualizaron correctamente.',
+            icon: 'success',
+            confirmButtonText: 'Perfecto'
+          });
+        } else {
+          Swal.fire({
+            title: 'Algo salió mal',
+            text: res.message || 'No fue posible guardar los cambios. Intenta nuevamente.',
+            icon: 'error',
+            confirmButtonText: 'Entendido'
+          });
+        }
+    
+      } catch (error) {
+        console.error('Error al guardar selección:', error);
+        Swal.fire({
+          title: 'Error inesperado',
+          text: 'Ocurrió un problema al conectar con el servidor. Por favor, verifica tu conexión e inténtalo más tarde.',
+          icon: 'error',
+          confirmButtonText: 'Cerrar'
+        });
+      }
+    }
+    
+    resetBBDD(){
+      this.campaign.bbdd = 0
+      this.selectedDealers = [];
+      this.dealers = [];
+    }
+  
 
 
 }
+

@@ -33,12 +33,12 @@
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <label for="">Seleccione el tipo de envio</label>
-                                <ng-select (change)="pre_validate_merges()" bindValue="id" bindLabel="name"
+                                <ng-select (change)="actualizar_tipo_envio()" bindValue="id" bindLabel="name"
                                     [items]="type_of_envio" class="js-example-basic-multiple"
                                     [(ngModel)]="campaign.type">
                                 </ng-select>
                             </div>
-                        </div>
+                        </div> 
 
 
                         <div class="col-12 col-md-12">
@@ -59,6 +59,60 @@
                                 </ng-select>
                             </div>
                         </div>
+
+                        <div class="col-12 col-md-12 m-2"  *ngIf="campaign.type == 7" >
+
+                            <hr>
+
+                            <h5> Almacenamiento de campaña Marketing </h5>
+
+                            <div class=" mt-3 row mb-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                      <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <label class="mb-0">Dónde guardar los registros de la campaña</label>
+                                        <button (click)="crear_bbdd()" type="button" class="btn btn-danger btn-sm">Nuevo +</button>
+                                      </div>
+                                      <ng-select [(ngModel)]="campaign.bbdd" (change)="select_bbdd($event)" bindValue="id" bindLabel="nombre" [items]="bbdds" class="js-example-basic-multiple">
+                                      </ng-select>
+                                    </div>
+                                </div>
+        
+                                
+                                <div class="col-12 col-md-6" >
+                                    <div class="form-group">
+    
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="mb-0">Concesionarios autorizados para ver los registros                                        </label>
+                                            <button *ngIf="dealers.length > 0" (click)="guardarSeleccion()" type="button" class="btn btn-danger btn-sm">
+                                                Guardar
+                                              </button>
+                                        </div>
+    
+                                      
+                                      <!-- Desactivamos el ng-select si campaign.bbdd no está seleccionado -->
+                                      <ng-select 
+                                        [multiple]="true"
+                                        bindValue="id" 
+                                        bindLabel="name"
+                                        [items]="dealers" 
+                                        [(ngModel)]="selectedDealers" 
+                                        class="js-example-basic-multiple"
+                                        [disabled]="!campaign.bbdd"> <!-- Desactivar si no hay base de datos seleccionada -->
+                                      </ng-select>
+                                      
+                                      
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                            </div>
+
+                           
+
+                        </div>
+
 
                         <div class="form-group">
                             <div class="buttons">
@@ -82,7 +136,6 @@
 
                                             </div>
                                             <div class="form-group" *ngIf="merges[i].type == 2">
-                         
                                
                                                 <div class="row" *ngFor="let model of list_of_models; let j = index">
                                                     <div class="form-group row">
@@ -96,12 +149,12 @@
                                                                 type="text" [(ngModel)]="merges[i].items[j].contenido"
                                                                 (ngModelChange)="pre_validate_merges()" placeholder="">
 
-                                          
                                                         </div>
                                                     </div>
 
 
                                                 </div>
+
                                             </div>
                                         </div>
                                     </div>

@@ -18,6 +18,8 @@ export class TemplateEditModalWhatsappComponent implements OnInit {
   }
 
   htmlContent = ''
+  htmlContentValor = ''
+
   is_loading = true
 
   mergeVariables = []
@@ -44,6 +46,9 @@ export class TemplateEditModalWhatsappComponent implements OnInit {
 
         this.mergeVariables = this.extractMergeVariables(this.template.html); // Extraer y almacenar las variables
 
+        this.htmlContentValor = this.template.html;
+        this.htmlContentValor = this.htmlContentValor.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
+        this.htmlContentValor = this.htmlContentValor.replace(/\n/g, '<br>');
 
 
       }

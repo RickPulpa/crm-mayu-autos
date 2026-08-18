@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Ajustes Comunicaciones Leads</h5>
+
+                    <div class="mt-3">
+
+                        <!-- Opción para comunicaciones por Email -->
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="form-label" for="email">Se permitirán comunicaciones por Email</label>
+                            <i ngbTooltip="Si desactivas esta opción, el usuario no podrá recibir comunicaciones por email."
+                                class="fa fa-fw fa-info-circle"></i>
+                            <br>
+                            <label class="switch">
+                                <input id="email" [(ngModel)]="settings_edit.emailStatus" type="checkbox"
+                                (change)="toggleCommunication()">
+                                <span class="switch-state"></span>
+                            </label>
+                        </div>
+
+                        <!-- Opción para comunicaciones por Llamada -->
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="form-label" for="llamada">Se permitirán comunicaciones por Llamada</label>
+                            <i ngbTooltip="Si desactivas esta opción, el usuario no podrá recibir comunicaciones por llamada."
+                                class="fa fa-fw fa-info-circle"></i>
+                            <br>
+                            <label class="switch">
+                                <input id="llamada" [(ngModel)]="settings_edit.callStatus" type="checkbox"
+                                (change)="toggleCommunication()">
+                                <span class="switch-state"></span>
+                            </label>
+                        </div>
+
+                        <!-- Opción para comunicaciones por WhatsApp -->
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="form-label" for="whatsapp">Se permitirán comunicaciones por WhatsApp</label>
+                            <i ngbTooltip="Si desactivas esta opción, el usuario no podrá recibir comunicaciones por WhatsApp."
+                                class="fa fa-fw fa-info-circle"></i>
+                            <br>
+                            <label class="switch">
+                                <input id="whatsapp" [(ngModel)]="settings_edit.whatsappStatus" type="checkbox"
+                                (change)="toggleCommunication()">
+                                <span class="switch-state"></span>
+                            </label>
+                        </div>
+                        
+                    </div>
+                    
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

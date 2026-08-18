@@ -211,7 +211,7 @@
                                                     </div>
                                                     <div class="col-12 col-md-6">
                                                         <div class="form-group">
-                                                            <div class="col-form-label">Modelo de moto</div>
+                                                            <div class="col-form-label">Modelo</div>
                                                             <ng-select [items]="default_values.modelo"
                                                                 class="js-example-basic-multiple" placeholder=""
                                                                 [(ngModel)]="filtros.modelo" [multiple]="true">
@@ -228,6 +228,9 @@
                                                             </ng-select>
                                                         </div>
                                                     </div>
+
+
+
                                                     <div class="col-12 col-md-6">
                                                         <div class="form-group">
                                                             <div class="col-form-label">Seleccione plataforma</div>
@@ -265,6 +268,8 @@
                                                             </ng-select>
                                                         </div>
                                                     </div>
+
+                                                    
                                                     <div class="col-12">
                                                         <h5><u>Filtros UTMS</u></h5>
                                                     </div>
@@ -361,7 +366,7 @@
                                             </thead>
                                             <tbody *ngIf="persons?.length != 0">
                                                 <tr *ngFor="let lead of persons" class="tr-mobile">
-                                                    <div class="imagen-container">
+                                                    <div class="imagen-container" *ngIf="lead.moto_imagen">
                                                         <img class="imagen-moto" src="{{lead.moto_imagen}}"
                                                             alt="Imagen de {{lead.auto_modelo}}">
                                                     </div>
@@ -397,8 +402,8 @@
                                                             <some-element class="mobile-detail" *ngSwitchCase="7">
                                                                 {{lead.plataforma}}
                                                             </some-element>
-                                                            <some-element class="mobile-detail" *ngSwitchCase="8">
-                                                                <img class="imagen-moto-desktop"
+                                                            <some-element class="mobile-detail" *ngSwitchCase="8" >
+                                                                <img class="imagen-moto-desktop"  *ngIf="lead.moto_imagen"
                                                                     src="{{lead.moto_imagen}}"
                                                                     alt="Imagen de auto {{lead.modelo}}">
                                                                 {{lead.modelo}}
@@ -459,21 +464,24 @@
                         <h5>¡Seleccione concesionario!</h5><span>Debe elegir un concesionario para ver los leads.</span>
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-concesionarios">
+
+                        <div class="card-header" *ngIf="user_type_id == 8"  >
+                            <a [routerLink]="['/leads/all-registros']"> VER TODOS LOS REGISTROS <i class="fa fa-arrow-circle-right"></i></a>
+                        </div>
+
+                        <table datatable [dtOptions]="dtOptionsCampus" [dtTrigger]="dtTriggerCampus" class="table table-concesionarios" >
                             <thead>
                                 <tr>
-                                    <th scope="col">Región</th>
-                                    <th scope="col">Departamento</th>
-                                    <th scope="col">Provincia</th>
-                                    <th scope="col">Nombre del concesionario</th>
-                                    <th scope="col">Ir</th>
+                                    <th>Región</th>
+                             
+                                    <th>Nombre del concesionario</th>
+                                    <th>Ir</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let tienda of tiendas">
                                     <th scope="row">{{tienda.region}}</th>
-                                    <td>{{tienda.departamento_id}}</td>
-                                    <td>{{tienda.provincia_id}}</td>
+                                    
                                     <td>{{tienda.name}}</td>
                                     <td>
                                         <a [routerLink]="[tienda.id]"><i class="fa fa-arrow-circle-right"></i></a>

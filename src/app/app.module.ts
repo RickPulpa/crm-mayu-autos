@@ -141,6 +141,26 @@ import { LoyaltyCampaignsSmsComponent } from './loyalty-campaigns-sms/loyalty-ca
 import { LoyaltyCampaignsSmsAddComponent } from './loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
 import { ReporteConsumoComponent } from './reporte-consumo/reporte-consumo.component';
 import { ModalPreviewTemplateLoyaltySMSComponent } from './modal-preview-template-loyalty-sms/modal-preview-template-loyalty-sms.component';
+import { ModelosSemiNuevosComponent } from './modelos-semi-nuevos/modelos-semi-nuevos.component';
+import { CreateModeloSemiNuevoComponent } from './create-modelo-semi-nuevo/create-modelo-semi-nuevo.component';
+import { EditModeloSemiNuevoComponent } from './edit-modelo-semi-nuevo/edit-modelo-semi-nuevo.component';
+import { TiendasModelosSemiNuevosComponent } from './tiendas-modelos-semi-nuevos/tiendas-modelos-semi-nuevos.component';
+import { LeadsSemiNuevosComponent } from './leads-semi-nuevos/leads-semi-nuevos.component';
+import { SelectTiendaLeadsSemiNuevosComponent } from './select-tienda-leads-semi-nuevos/select-tienda-leads-semi-nuevos.component';
+import { LeadsDetalleSemiNuevosComponentComponent } from './leads-detalle-semi-nuevos-component/leads-detalle-semi-nuevos-component.component';
+import { ModalLlamadaComponentComponent } from './modal-llamada-component/modal-llamada-component.component';
+import { ModalLlamadaComponent } from './modal-llamada/modal-llamada.component';
+import { HistoryComunicationSemiNuevosComponent } from './history-comunication-semi-nuevos/history-comunication-semi-nuevos.component';
+import { ModalLlamadasTelefonicasDetailSemiNuevosComponent } from './modal-llamadas-telefonicas-detail-semi-nuevos/modal-llamadas-telefonicas-detail-semi-nuevos.component';
+import { ModalProgramarLLamadaSemiNueviComponent } from './modal-programar-llamada-semi-nuevi/modal-programar-llamada-semi-nuevi.component';
+import { ModalProgramarLLamadaSemiNuevoComponent } from './modal-programar-llamada-semi-nuevo/modal-programar-llamada-semi-nuevo.component';
+import { TableDetalleLeadComponent } from './table-detalle-lead/table-detalle-lead.component';
+import { ModalLlamadaLeadComponent } from './components/modal-llamada-lead/modal-llamada-lead.component';
+import { AjustesComponent } from './components/ajustes/ajustes.component';
+import { SeminuevosModeloAddFromExcelComponent } from './seminuevos-modelo-add-from-excel/seminuevos-modelo-add-from-excel.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { LogicGoteoTiendasComponent } from './logic-goteo-tiendas/logic-goteo-tiendas.component';
+import { LogicGoteoComponent } from './logic-goteo/logic-goteo.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, "./assets/i18n/", ".json");
@@ -235,9 +255,29 @@ export function HttpLoaderFactory(http: HttpClient) {
     LoyaltyCampaignsSmsComponent,
     LoyaltyCampaignsSmsAddComponent,
     ReporteConsumoComponent,
-    ModalPreviewTemplateLoyaltySMSComponent
+    ModalPreviewTemplateLoyaltySMSComponent,
+    ModelosSemiNuevosComponent,
+    CreateModeloSemiNuevoComponent,
+    EditModeloSemiNuevoComponent,
+    TiendasModelosSemiNuevosComponent,
+    LeadsSemiNuevosComponent,
+    SelectTiendaLeadsSemiNuevosComponent,
+    LeadsDetalleSemiNuevosComponentComponent,
+    ModalLlamadaComponentComponent,
+    ModalLlamadaComponent,
+    HistoryComunicationSemiNuevosComponent,
+    ModalLlamadasTelefonicasDetailSemiNuevosComponent,
+    ModalProgramarLLamadaSemiNueviComponent,
+    ModalProgramarLLamadaSemiNuevoComponent,
+    TableDetalleLeadComponent,
+    ModalLlamadaLeadComponent,
+    AjustesComponent,
+    SeminuevosModeloAddFromExcelComponent,
+    LogicGoteoTiendasComponent,
+    LogicGoteoComponent
   ],
   imports: [
+    DragDropModule,
     BrowserModule,
     FormsModule,
     ReactiveFormsModule,

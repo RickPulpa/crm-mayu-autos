@@ -1,0 +1,47 @@
+<div class="container mt-5 mb-5">
+    <div class="form-group col-12">
+        <h2>Llamar</h2>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body row" >
+                    <div class="col-4">
+                        <h5 class="card-title">Nombre Cliente</h5>
+                        <p class="card-text">{{nombre_lead}}</p>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="card-title">Número de teléfono</h5>
+                        <p class="card-text">{{celular_lead}}</p>
+                    </div>
+
+                    <div class="col-4">
+                        <h5 class="card-title">Modelo a Cotizar</h5>
+                        <p class="card-text">{{modeloData}}</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="row mt-2">
+        <div class="col-md-12">
+
+            <div class="form-group">
+                <label for="comentario">Resumen de Llamada:</label>
+                <textarea class="form-control" id="comentario" rows="3" placeholder="Escribe aquí tu comentario..." [(ngModel)]="resumenLlamada"></textarea>
+            </div>
+
+            <div class="col-12 ">
+                <button class="m-2 btn btn-primary" [disabled]="resumenLlamada.trim() == ''" (click)="guardarLlamada(1)">Registrar Llamada </button>
+                <button class="m-2 btn btn-info" (click)="guardarLlamada(0)">Cliente no contestó </button>
+                <button class="m-2 btn btn-success" (click)="programar_llamada()">Agendar Llamada <i class="icofont icofont-ui-calendar"></i></button>
+            </div>
+
+
+        </div>
+    </div>
+</div>

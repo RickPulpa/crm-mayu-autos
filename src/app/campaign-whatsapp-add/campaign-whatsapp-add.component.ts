@@ -8,6 +8,8 @@ import { CampaignService } from '../shared/services/campaign.service'
 import { EncuestaService } from '../shared/services/encuesta.service'
 import { Router } from '@angular/router';
 
+import { InvitacionesService } from '../shared/services/invitaciones.service'
+
 
 import Swal from 'sweetalert2'
 
@@ -41,7 +43,8 @@ export class CampaignWhatsappAddComponent implements OnInit {
     encuesta_id: null,
     fecha_lanzamiento: null,
     fecha_fin: null,
-    prueba: 0
+    prueba: 0,
+    bbdd: 0
   }
 
   type_of_envio = [
@@ -71,7 +74,15 @@ export class CampaignWhatsappAddComponent implements OnInit {
     },
     {
       id: 7,
-      name: 'Invitaciones'
+      name: 'Marketing'
+    },
+    {
+      id: 8,
+      name: 'Brochure'
+    },
+    {
+      id: 9,
+      name: 'Postventa'
     }
   ]
 
@@ -98,6 +109,8 @@ export class CampaignWhatsappAddComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private campaignService: CampaignService,
     private encuestaService: EncuestaService,
+    private invitacionesService:InvitacionesService,
+
     public router: Router
   ) {
     this.typeOfDiscriminacion = [
@@ -120,6 +133,9 @@ export class CampaignWhatsappAddComponent implements OnInit {
     this.loadAudiences()
     this.loadTiposDeDiscriminacionMerge()
     this.loadEncuestas()
+
+    this.loadBBDDInvitaciones()
+
   }
 
   minDate(): string {
@@ -406,7 +422,8 @@ export class CampaignWhatsappAddComponent implements OnInit {
       encuesta_id: null,
       fecha_lanzamiento: null,
       fecha_fin: null,
-      prueba: 0
+      prueba: 0,
+      bbdd: 0
 
     }
     this.merges = []
@@ -416,7 +433,20 @@ export class CampaignWhatsappAddComponent implements OnInit {
     this.list_of_audiences = []
   }
 
+  actualizar_tipo_envio(){
+  
+    console.log("hola mundo");
+
+    console.log(this.campaign.type);
+
+    this.pre_validate_merges();
+    this.resetBBDD();
+
+  }
+
   pre_validate_merges(mostrarAlerta = false) {
+
+
     for (let i = 0; i < this.merges.length; i++) {
       if (this.merges[i].type == 1) {
         // NOMBRE
@@ -483,6 +513,9 @@ export class CampaignWhatsappAddComponent implements OnInit {
         this.merges[i].validate = true
       }
     }
+
+
+
     return true
   }
 
@@ -632,6 +665,163 @@ export class CampaignWhatsappAddComponent implements OnInit {
   }
 
 
+    // BBDD Invitaciones
+  
+    bbdds;
+    async loadBBDDInvitaciones() {
+      const res = <any>await this.invitacionesService.get_bbdd_invitaciones()
+      if (res.success) {
+        this.bbdds = res.bbdds
+      }
+    }
+  
+    module_dealers: any = [];
+    dealers: any = [];
+    selectedDealers: number[] = [];  // Variable para almacenar los dealers seleccionados
+    modulo_dealers: any = [];
+  
+  
+    async select_bbdd(event) {
+      console.log('Evento recibido:', event);  // Verifica la estructura del evento
+      
+      this.modulo_dealers = [];
+      this.selectedDealers = []; // Limpiar los dealers seleccionados cuando cambias de base de datos
+    
+      const selectedId = event.id;  // Esto te dará el ID del elemento seleccionado
+      this.campaign.bbdd = selectedId;
+
+      
+      const res = <any>await this.invitacionesService.get_dealers_bbdd_invitaciones(selectedId);
+      if (res.success) {
+        this.modulo_dealers = res.dealers_modulo;
+        this.dealers = res.dealers; // Todos los dealers disponibles para el select
+    
+        // Establecer los dealers seleccionados inicialmente
+        // Esto asegura que los dealers en modulo_dealers estén seleccionados por defecto
+        this.selectedDealers = this.modulo_dealers.map(dealer => dealer.id);
+      }
+    }
+    
+    
+    
+    async crear_bbdd() {
+      Swal.fire({
+        title: 'Crear Base de Datos',
+        html: `<input id="nombreBBDD" class="swal2-input" placeholder="Nombre de la base de datos">`,
+        confirmButtonText: 'Crear',
+        showCancelButton: true,
+        focusConfirm: false,
+        preConfirm: async () => {
+          const nombre = (document.getElementById('nombreBBDD') as HTMLInputElement).value;
+    
+          if (!nombre) {
+            Swal.showValidationMessage('El nombre es obligatorio');
+            return false;
+          }
+    
+          const valido = await this.validarBBDD(nombre);
+    
+          if (!valido) {
+            Swal.showValidationMessage('Nombre de base de datos inválido o ya existe');
+            return false;
+          }
+    
+          return nombre;
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const nombre = result.value;
+    
+          // Mostrar Swal de carga mientras se crea la base de datos
+          Swal.fire({
+            title: 'Creando base de datos...',
+            text: 'Esto puede tardar unos momentos.',
+            icon: 'info',
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            }
+          });
+    
+          this.crearBBDD(nombre); // Llamamos a la función de crear base de datos
+        }
+      });
+    }
+    
+    async crearBBDD(nombre) {
+      const res = <any>await this.invitacionesService.insert_bbdd_invitacion(nombre);
+      console.log(res);
+    
+      if (res.success) {
+        this.loadBBDDInvitaciones();
+    
+        Swal.fire({
+          title: "¡Base de Datos Creada Exitosamente!",
+          text: "La base de datos y su módulo asociado han sido creados correctamente. Ahora está disponible en el selector de bases de datos.",
+          icon: "success"
+        });
+        return true;
+      } else {
+        Swal.fire({
+          title: "¡Ups! Algo salió mal",
+          text: "Hubo un problema al intentar crear la base de datos. Por favor, inténtalo más tarde o contacta al soporte si el problema persiste.",
+          icon: "error"
+        });
+        return false;
+      }
+    }
+    
+    async validarBBDD(nombre) {
+      const res = <any>await this.invitacionesService.validate_bddd(nombre);
+      console.log(res);
+    
+      if (res.success) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+    
+    async guardarSeleccion() {
+      console.log('Entrando en guardarSeleccion()');
+      console.log('Dealers seleccionados:', this.selectedDealers);
+    
+      try {
+        const res = <any>await this.invitacionesService.update_dealers_modulo_by_id(this.campaign.bbdd, this.selectedDealers);
+    
+        if (res.success) {
+          Swal.fire({
+            title: '¡Actualización exitosa!',
+            text: 'Los permisos de visualización para los dealers se actualizaron correctamente.',
+            icon: 'success',
+            confirmButtonText: 'Perfecto'
+          });
+        } else {
+          Swal.fire({
+            title: 'Algo salió mal',
+            text: res.message || 'No fue posible guardar los cambios. Intenta nuevamente.',
+            icon: 'error',
+            confirmButtonText: 'Entendido'
+          });
+        }
+    
+      } catch (error) {
+        console.error('Error al guardar selección:', error);
+        Swal.fire({
+          title: 'Error inesperado',
+          text: 'Ocurrió un problema al conectar con el servidor. Por favor, verifica tu conexión e inténtalo más tarde.',
+          icon: 'error',
+          confirmButtonText: 'Cerrar'
+        });
+      }
+    }
+    
+    resetBBDD(){
+      this.campaign.bbdd = 0
+      this.selectedDealers = [];
+      this.dealers = [];
+    }
+  
 
 
 }

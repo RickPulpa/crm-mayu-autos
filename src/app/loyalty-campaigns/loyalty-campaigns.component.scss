@@ -91,7 +91,7 @@ p.sub-tittle.m-0 {
 }
 
 
-.bg-invitaciones, .btn-invitaciones {
+.bg-marketing, .btn-marketing {
     background-color: #eca541 !important;
 }
 
@@ -103,3 +103,78 @@ p.sub-tittle.m-0 {
 .btn-planning.b-r-4.card-body {
     background: #8c2076!important;
 }
+
+.table-bordered > :not(caption) > * {
+    border-width: 1px 0;
+    border: #000000 1px solid;
+}
+
+.table-bordered td, .table-bordered th {
+    border-color: #000000;
+}
+
+
+
+.thead-honda{
+    background-color: #a90f11;
+}
+
+.table th {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+#mensaje-costo {
+    background-color: #f9f9f9; /* Color de fondo suave */
+    border-left: 5px solid #a90f11; /* Barra izquierda de color para destacar */
+    padding: 15px; /* Espaciado interno */
+    margin: 20px 0; /* Espaciado superior e inferior */
+    font-family: Arial, sans-serif; /* Fuente legible */
+    font-size: 16px; /* Tamaño de fuente cómodo */
+    color: #333; /* Color de texto */
+    border-radius: 5px; /* Bordes ligeramente redondeados */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Sombra ligera para dar profundidad */
+}
+
+
+
+/* Estilos para dispositivos móviles */
+@media screen and (max-width: 768px) {
+    .table {
+        /* Asegura que la tabla pueda hacer scroll horizontal */
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table th,
+    .table td {
+        /* Define anchos máximos y mínimos para las celdas */
+        min-width: 120px;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Ajusta específicamente el ancho de la primera columna */
+    .table th:first-child,
+    .table td:first-child {
+        min-width: 120px;
+        max-width: 200px;
+    }
+
+    /* Ajusta el ancho de las columnas de acciones */
+    .table th:last-child,
+    .table td:last-child {
+        min-width: 80px;
+    }
+
+    /* Asegura que los badges se muestren correctamente */
+    .badge {
+        white-space: nowrap;
+        display: inline-block;
+    }
+}
+

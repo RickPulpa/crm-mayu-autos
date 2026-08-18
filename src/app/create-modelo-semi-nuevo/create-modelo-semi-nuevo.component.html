@@ -1,0 +1,691 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<app-breadcrumb [title]="'Modelos'" [items]="['Modelos','Crear Modelo']"></app-breadcrumb>
+
+<div class="container">
+    <div class="form-group">
+        <nav class="breadcrumb-nav">
+
+            <a *ngIf="tienda_selected" [routerLink]="'/modelos-semi-nuevos/' + tienda_selected"> ← Volver a Productos </a>
+            <a *ngIf="!tienda_selected" [routerLink]="'/modelos-semi-nuevos-all'"> ← Volver a Productos </a>
+
+            
+        </nav>
+    </div>
+</div>
+
+
+
+<div class="container">
+    <div class="form-group">
+        <h2>Crear Nuevo Vehículo</h2>
+    </div>
+    <div class="row">
+
+
+        <!-- ============================= -->
+        <!-- INFORMACIÓN GENERAL -->
+        <!-- ============================= -->
+        <div class="row mb-4 border-bottom pb-2">
+        <h5><i class="fas fa-car  me-2"></i>Información general</h5>
+
+
+        <!-- Concesionario -->
+        <div class="col-12 col-md-4 mt-2" *ngIf="!tienda_selected && user_type_id == 8">
+        <label for="concesionario">
+            Concesionario
+        </label>
+
+        <div class="input-group">
+            <span class="input-group-text">
+            <i class="fas fa-store"></i>
+            </span>
+
+            <select
+            id="concesionario"
+            class="form-control"
+            [(ngModel)]="vehiculo_a_crear.concesionario_id"
+            name="concesionario_id"
+            >
+            <option value="" disabled selected>Seleccionar concesionario</option>
+
+            <option *ngFor="let dealer of dealers" [value]="dealer.concesionario_id">
+                {{ dealer.nombre }} - {{ dealer.distrito }}
+            </option>
+            </select>
+        </div>
+        </div>
+
+
+        <!-- Nombre Modelo Honda -->
+        <div class="col-12 col-md-4 mt-2">
+
+            <label for="nombreModelo">
+                Nombre Modelo Honda
+                {{ vehiculo_a_crear.is_certificado == 2 && vehiculo_a_crear.modelos_otras_marcas ? '(' + vehiculo_a_crear.modelos_otras_marcas + ')' : '' }}
+            </label>
+            
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                <select id="nombreModelo" class="form-control" [(ngModel)]="vehiculo_a_crear.nombre">
+                <option value="" disabled> Ej: Civic </option>
+                <option value="" > -  </option>
+
+                <option *ngIf="isNombreOtro()" [value]="vehiculo_a_crear.nombre">
+                    {{ vehiculo_a_crear.nombre }} (Otro)
+                </option>
+                <option *ngFor="let modelo of modelos" [value]="modelo.name">
+                    {{ modelo.name }}
+                </option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Nombre Modelo Honda -->
+        <div class="col-12 col-md-4 mt-2" *ngIf="vehiculo_a_crear.is_certificado !== 2">
+            <label for="nombreModelo">Versión Honda</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                <input type="text" id="color" class="form-control" [(ngModel)]="vehiculo_a_crear.version">
+            </div>
+        </div>
+
+
+
+        <!-- Año modelo -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="anio">Año modelo</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                <select id="anio" class="form-control" [(ngModel)]="vehiculo_a_crear.anio">
+                <option value="" disabled> Ej: 2024 </option>
+                <option *ngFor="let year of anios" [value]="year">{{ year }}</option>
+                </select>
+            </div>
+        </div>
+
+
+        <!-- Estado -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="active">Estado Publicación</label>
+            <select class="form-control" id="active" [(ngModel)]="vehiculo_a_crear.active">
+            <option [value]="1">Activo</option>
+            <option [value]="0">Inactivo</option>
+            </select>
+        </div>
+
+        <!-- Tipo -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="tipoVehiculo">Tipo de vehículo</label>
+            <select class="form-control" id="tipoVehiculo" [(ngModel)]="vehiculo_a_crear.tipo">
+            <option *ngFor="let tipo of opcionesTipo" [value]="tipo">{{ tipo }}</option>
+            </select>
+        </div>
+
+        <!-- Color -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="color">Color</label>
+            <input type="text" id="color" class="form-control" [(ngModel)]="vehiculo_a_crear.color">
+        </div>
+
+        <!-- Tipo de Seminuevo -->
+        <div class="col-12 col-md-4 mt-2">
+        <label for="is_certificado" class="form-label">Tipo de Seminuevo</label>
+        <select
+            id="is_certificado"
+            class="form-control"
+            [(ngModel)]="vehiculo_a_crear.is_certificado"
+        >
+            <option [ngValue]="1">Honda Seminuevos Certificados</option>
+            <option [ngValue]="0">Honda Seminuevos</option>
+            <option [ngValue]="2">Otras marcas</option>
+
+        </select>
+        </div>
+
+        <!-- Trade-In -->
+        <div class="col-12 col-md-4 mt-2">
+        <label for="trade_in" class="form-label">Trade-In (fecha)</label>
+        <input
+            type="date"
+            id="trade_in"
+            class="form-control"
+            [(ngModel)]="vehiculo_a_crear.tradeIn"
+            name="trade_in"
+        />
+        </div>
+
+
+
+        <!-- Años de Garantía -->
+        <div class="col-12 col-md-4 mt-2">
+        <label for="year_garantia" class="form-label">Garantía Extendida Certificado</label>
+        <select
+            id="year_garantia"
+            class="form-control"
+            [(ngModel)]="vehiculo_a_crear.year_garantia"
+            [disabled]="vehiculo_a_crear.is_certificado !== 1"
+        >
+            <option [ngValue]="1">1</option>
+            <option [ngValue]="2">2</option>
+        </select>
+        </div>
+
+        <!-- Marca -->
+        <div class="col-12 col-md-4 mt-2" *ngIf="vehiculo_a_crear.is_certificado == 2" >
+            <label for="marca_id" class="form-label">Otras Marcas</label>
+            <select
+            id="marca_id"
+            class="form-control"
+            [(ngModel)]="vehiculo_a_crear.marca"
+            [disabled]="vehiculo_a_crear.is_certificado !== 2"
+            required
+            >
+                <option value="0" hidden>Seleccione una marca</option>
+                <option
+                    *ngFor="let marca of marcas"
+                    [ngValue]="marca.id"
+                >
+                    {{ marca.marca }}
+                </option>
+            </select>
+        </div>
+
+        <!-- Modelo Otras Marcas -->
+        <div class="col-12 col-md-4 mt-2" *ngIf="vehiculo_a_crear.is_certificado == 2">
+            <label for="cilindrada">Nombre Modelo Otras Marcas</label>
+            <input type="text" id="cilindrada" class="form-control"  [(ngModel)]="vehiculo_a_crear.modelos_otras_marcas">
+        </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- VENTA -->
+        <!-- ============================= -->
+
+        <div class="row mb-4 border-bottom pb-2">
+            <h5><i class="fas fa-tag me-2"></i>Venta</h5>
+
+            <!-- Transmisión -->
+            <!-- Checkbox vendido -->
+           <div class="col-12 col-md-4 mt-2">
+  <label class="d-block mb-1">¿Vendido?</label>
+
+  <label class="switch">
+    <input 
+      type="checkbox"
+      [(ngModel)]="vehiculo_a_crear.vendido"
+      (change)="onVendidoChange()">
+    <span class="slider"></span>
+  </label>
+</div>
+
+
+            <!-- Fecha de venta -->
+            <div class="col-12 col-md-4 mt-2">
+                <label>Fecha de venta</label>
+                <input 
+                    type="date" 
+                    class="form-control"
+                    [(ngModel)]="vehiculo_a_crear.date_vendido"
+                    [disabled]="!vehiculo_a_crear.vendido"
+                >
+            </div>
+
+        </div>
+
+
+
+        <!-- ============================= -->
+        <!-- MOTOR Y TRANSMISIÓN -->
+        <!-- ============================= -->
+        <div class="row mb-4 border-bottom pb-2">
+        <h5><i class="fas fa-cogs  me-2"></i>Motor y transmisión</h5>
+
+        <!-- Cilindrada -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="cilindrada">Cilindrada (L)</label>
+            <input type="number" id="cilindrada" class="form-control" step="0.1" min="0" [(ngModel)]="vehiculo_a_crear.cilindrada">
+        </div>
+
+        <!-- Motor -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="motor">Motor</label>
+            <select class="form-control" id="motor" [(ngModel)]="vehiculo_a_crear.motor">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option *ngFor="let motor of opcionesMotor" [value]="motor">{{ motor }}</option>
+            </select>
+        </div>
+
+        <!-- Tracción -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="traccion">Tracción</label>
+            <select class="form-control" id="traccion" [(ngModel)]="vehiculo_a_crear.traccion">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option *ngFor="let traccion of opcionesTraccion" [value]="traccion">{{ traccion }}</option>
+            </select>
+        </div>
+
+        <!-- Transmisión -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="transmision">Transmisión</label>
+            <select class="form-control" id="transmision" [(ngModel)]="vehiculo_a_crear.transmision">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option *ngFor="let transmision of opcionesTransmision" [value]="transmision">{{ transmision }}</option>
+            </select>
+        </div>
+        </div>
+
+
+        
+
+        <!-- ============================= -->
+        <!-- EQUIPAMIENTO Y TECNOLOGÍA -->
+        <!-- ============================= -->
+        <div class="row mb-4 border-bottom pb-2">
+        <h5><i class="fas fa-microchip  me-2"></i>Equipamiento</h5>
+
+        <!-- Android Auto / Apple CarPlay -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="androidApple">Android Auto / Apple CarPlay</label>
+            <select class="form-control" id="androidApple" [(ngModel)]="vehiculo_a_crear.android_apple">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Bluetooth -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="bluetooth">Bluetooth</label>
+            <select class="form-control" id="bluetooth" [(ngModel)]="vehiculo_a_crear.bluetooth">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Pantalla táctil -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="pantalla">¿Pantalla táctil?</label>
+            <div class="input-group">
+                <!-- Select más pequeño -->
+                <div style="width: 30%;">
+                <select class="form-control" [(ngModel)]="pantallaHabilitada" (change)="onPantallaChange()">
+                    <option [ngValue]="true">Sí</option>
+                    <option [ngValue]="false">No</option>
+                </select>
+                </div>
+
+                <!-- Input más grande -->
+                <input
+                type="number"
+                class="form-control"
+                id="pantalla"
+                placeholder="Ej: 7"
+                [(ngModel)]="vehiculo_a_crear.pantalla"
+                [disabled]="!pantallaHabilitada"
+                min="0"
+                step="0.1"
+                style="width: 70%;"
+                />
+            </div>
+        </div>
+
+
+
+        <!-- Cámara de retroceso -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="camaraRetroceso">Cámara de retroceso</label>
+            <select class="form-control" id="camaraRetroceso" [(ngModel)]="vehiculo_a_crear.camara_retroceso">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Aire acondicionado -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="aire">Aire acondicionado</label>
+            <select class="form-control" id="aire" [(ngModel)]="vehiculo_a_crear.aire_acondicionado">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Sensores de proximidad -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="sensores">Sensores de proximidad</label>
+            <select class="form-control" id="sensores" [(ngModel)]="vehiculo_a_crear.sensores">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="Delantero">Delantero</option>
+            <option value="Posterior">Posterior</option>
+            <option value="Delantero y posterior">Delantero y posterior</option>
+            <option value="No">No</option>
+            </select>
+        </div>
+        </div>
+
+        <!-- ============================= -->
+        <!-- SEGURIDAD -->
+        <!-- ============================= -->
+        <div class="row mb-4 border-bottom pb-2">
+        <h5><i class="fas fa-shield-alt me-2"></i>Seguridad</h5>
+
+        <!-- Airbags -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="airbags">Airbags</label>
+            <div class="input-group">
+                <!-- Select más pequeño -->
+                <div style="width: 30%;">
+                <select class="form-control " [(ngModel)]="airbagsHabilitada" (change)="onAirbagsChange()">
+                    <option [ngValue]="true">Sí</option>
+                    <option [ngValue]="false">No</option>
+                </select>
+                </div>
+
+                <!-- Input más grande -->
+                <input
+                type="number"
+                class="form-control"
+                id="airbags"
+                placeholder="Ej: 7"
+                [(ngModel)]="vehiculo_a_crear.airbags"
+                [disabled]="!airbagsHabilitada"
+                min="0"
+                step="0.1"
+                style="width: 70%;"
+                />
+            </div>
+        </div>
+
+
+        <!-- Único dueño -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="unicoDueno">Único dueño</label>
+            <select class="form-control" id="unicoDueno" [(ngModel)]="vehiculo_a_crear.unicoDueno">
+            <option [value]="true">Sí</option>
+            <option [value]="false">No</option>
+            </select>
+        </div>
+        </div>
+
+        <!-- ============================= -->
+        <!-- Precio, Placa y kilometraje -->
+        <!-- ============================= -->
+        <div class="row mb-4">
+        <h5><i class="fas fa-dollar-sign  me-2"></i>Precio, Placa y kilometraje</h5>
+
+        <!-- Precio -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="precioDolares">Precio en dólares (${{ formatDecimal(vehiculo_a_crear.precio) }} → S/{{ formatDecimal(precioEnSoles) }})</label>
+            <input type="text" id="precioDolares" class="form-control" placeholder="Ingrese el precio"
+            [(ngModel)]="vehiculo_a_crear.precio" (input)="convertirADolaresASoles()"
+            maxlength="6" pattern="\d*" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6);">
+        </div>
+
+        <!-- Kilometraje -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="km">Kilometraje</label>
+            <input type="number" class="form-control" id="km" placeholder="Ingrese el kilometraje"
+            [(ngModel)]="vehiculo_a_crear.km" pattern="\d*" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6);">
+        </div>
+
+        <!-- Placa -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="km">Placa Seminuevo</label>
+            <input type="text" class="form-control" id="placa" placeholder="Ingrese el Placa Seminuevo"
+            [(ngModel)]="vehiculo_a_crear.placa_sm" >
+        </div>
+
+        <!-- Combustible -->
+        <div class="col-12 col-md-4 mt-2">
+            <label for="combustible">Combustible</label>
+            <select class="form-control" id="combustible" [(ngModel)]="vehiculo_a_crear.combustible">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option *ngFor="let combustible of opcionesCombustible" [value]="combustible">{{ combustible }}</option>
+            </select>
+        </div>
+        </div>
+
+
+
+
+        <hr>
+    <!-- 
+        <div class="row">
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-group">
+                        <div class="form-group">
+                            <h5>Miniatura</h5>
+                            <label for="imagenProducto">
+                                Tamaño requerido: 686 píxeles de ancho x 500 píxeles de alto, con una resolución mínima de 150 DPI.
+                            </label>
+                        </div>
+                        
+                        
+                        <input type="file" 
+                               class="form-control" 
+                               id="imagenProducto" 
+                               (change)="onFileSelected($event)" 
+                               accept="image/png, image/jpeg, image/jpg, image/gif">
+    
+                                <div class="mb-3 mt-2"  style="width:150px; padding: 10px;" *ngIf="imagePreview" >
+                                    <div class="image-preview position-relative">
+                                        <img  [src]="imagePreview" alt="Imagen del Producto" class="img-thumbnail" style="width: 100%;">
+            
+                                        <br>
+        
+                                        <button 
+                                        type="button"
+                                        class="btn-close position-absolute"
+                                        (click)="clearImage()"
+                                        >
+                                            &times;
+                                        </button>
+                                    </div>
+                                </div>
+                               
+    
+                    </div>
+                </div>
+            </div>
+        </div>
+    <hr>
+    -->
+    
+
+
+
+    <!-- Specs -->
+
+    <!--
+    <div class="col-12">
+        <div class="form-group">
+
+            <div class="form-group" >
+                <h5>Especificaciones</h5>
+                <label for="imagenProducto">Ingrese las especificaciones técnicas o detalles relevantes</label>
+            </div>
+
+            <button type="button" class="btn btn-primary ml-2" (click)="addSpec()"> Agregar + </button>
+
+      
+            <div *ngFor="let spec of vehiculo_a_crear.specs; let i = index" class="mt-2">
+                <div class="input-group mb-2">
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    (click)="moveSpecUp(i)"
+                    [disabled]="i === 0" 
+                >
+                    ↑
+                </button>
+            
+                <button
+                    type="button"
+                    class="btn btn-success ms-2" 
+                    (click)="moveSpecDown(i)"
+                    [disabled]="i === vehiculo_a_crear.specs.length - 1" 
+                >
+                    ↓
+                </button>
+            
+                <input
+                    type="text"
+                    class="form-control ms-2" 
+                    [(ngModel)]="spec.value"
+                    placeholder="Agregue una especificación"
+                />
+            
+                <button
+                    type="button"
+                    class="btn btn-danger ms-2" 
+                    (click)="removeSpec(i)"
+                >
+                    Eliminar
+                </button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <hr>
+    -->
+
+    <!-- Legal -->
+
+    <!-- 
+    <div class="col-12">
+        <div class="form-group">
+            <div class="form-group" >
+                <h5>Información Legal</h5>
+            </div>
+            <textarea class="form-control" id="legal" rows="3" placeholder="Ingrese información legal" [(ngModel)]="vehiculo_a_crear.legal"></textarea>
+        </div>
+    </div>
+        <hr>
+
+    -->
+
+
+    <!-- Fotos -->
+    <div class="col-12">
+        <div class="form-group">
+            <h3>Galería</h3>
+            
+        </div>
+        
+        <div class="col-12 col-md-12">
+            <div class="form-group">
+                <label for="fotos">Tamaño requerido por imagen: 1280 pixeles base X 1040 pixeles altura, resolución 150 dpi.</label>
+                <!-- Input de archivo oculto -->
+                <input
+                    type="file"
+                    class="form-control"
+                    id="fotos"
+                    multiple
+                    (change)="onFotosSelected($event)"
+                    accept="image/png, image/jpeg, image/jpg, image/gif"
+                    style="display: none;"
+                />
+            </div>
+            
+            <!-- Área de drop mejorada -->
+            <div 
+                class="col-12 col-md-12 drop-area" 
+                (click)="triggerFileInput()"
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onDrop($event)">
+                <div class="dz-message needsclick">
+                    <i class="icon-cloud-up"></i>
+                    <h6>Seleccione o arrastre imágenes para la galería.</h6>
+                    <span class="bold">(Máximo 13)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cantidad de imágenes seleccionadas o mensaje de no seleccionadas -->
+        <div class="mt-3">
+            <p class="text-muted" *ngIf="vehiculo_a_crear.fotos.length === 0">Sin imágenes seleccionadas</p>
+            <p class="text-muted" *ngIf="vehiculo_a_crear.fotos.length > 0">
+                <strong>{{ vehiculo_a_crear.fotos.length }}</strong> imágenes seleccionadas.
+            </p>
+        </div>
+
+        
+
+        <div class="col-12">
+            <div 
+                class="image-list"
+                cdkDropList
+                cdkDropListOrientation="vertical"
+                [cdkDropListData]="vehiculo_a_crear.fotos"
+                (cdkDropListDropped)="drop($event)"
+            >
+                <div
+                class="image-item"
+                *ngFor="let image of vehiculo_a_crear.fotos; let i = index"
+                cdkDrag
+                [cdkDragData]="image"
+                [cdkDragStartDelay]="150"
+                >
+                <div class="image-preview" cdkDragHandle>
+
+                    <!-- eliminar -->
+                    <button
+                    type="button"
+                    class="btn-close"
+                    (click)="removeImage(i); $event.stopPropagation()"
+                    >
+                    ×
+                    </button>
+
+                    <div class="image-content">
+
+                    <button
+                        class="btn-move"
+                        (click)="moveImage(i, 'up'); $event.stopPropagation()"
+                        [disabled]="i === 0"
+                    >
+                        ↑
+                    </button>
+
+                    <img 
+                        [src]="image.url"
+                        alt="Preview"
+                        class="preview-img"
+                    />
+
+                    <button
+                        class="btn-move"
+                        (click)="moveImage(i, 'down'); $event.stopPropagation()"
+                        [disabled]="i === vehiculo_a_crear.fotos.length - 1"
+                    >
+                        ↓
+                    </button>
+
+                    </div>
+
+                </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    
+    </div>
+
+    <!-- Botones -->
+    <div class="form-group buttons">
+        <button [attr.disabled]="is_loading ? true : null" class="btn btn-primary" (click)="onSubmit()">Agregar Vehículo</button>
+        <button class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    </div>
+</div>

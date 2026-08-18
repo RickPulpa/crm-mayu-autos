@@ -10,17 +10,22 @@
                         <h5>¡Gestión de usuarios!</h5>
                         <button (click)="agregar_usuario_modal()" class="btn btn-primary m-t-10">Agregar +</button>
                     </div>
-                    <div class="table-responsive">
-                        <table class="table table-concesionarios">
+
+
+
+                    <div class="table-responsive p-4">
+
+                        <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="table table-concesionarios">
                             <thead>
-                                <tr>
-                                    <th scope="col">Nombres</th>
-                                    <th scope="col">Usuario</th>
-                                    <th scope="col">Rol</th>
-                                    <th scope="col">Concesionario</th>
-                                    <th scope="col">Editar</th>
-                                    <th scope="col">Actividad</th>
-                                </tr>
+                              <tr>
+                                <th>Nombres</th>
+                                <th>Usuario</th>
+                                <th>Rol</th>
+                                <th>Status</th>
+                                <th>Concesionario</th>
+                                <th>Editar</th>
+                                <th>Actividad</th>
+                              </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let usuario of usuarios" class="tr-mobile">
@@ -32,6 +37,13 @@
                                     </td>
                                     <td>
                                         <div class="td-mobile">Rol</div>{{usuario.user_type_name}}
+                                    </td>
+                                    <td>
+                                        <div class="td-mobile">Status</div>
+                                        <span class="badge badge-primary" >
+                                            {{usuario.status == "1" ? "Activo" : "Desactivado"}}
+                                        </span>
+
                                     </td>
                                     <td>
                                         <div class="td-mobile">Concesionario</div>
@@ -49,7 +61,14 @@
                                 </tr>
                             </tbody>
                         </table>
+                        
                     </div>
+
+
+                    
+
+
+
                 </div>
             </div>
         </div>
@@ -94,6 +113,29 @@
 
                             </div>
                         </div>
+
+                        <div class="rol-campo">
+                            <h5><u>Roles:</u></h5>
+                            <div class="row">
+                                <div class="col-12 col-md-6 col-lg-4" *ngFor="let c of roles_disponibles; index as i">
+                                    <label class="card" for="rol_{{i}}">
+                                        <div class="media p-20">
+                                            <div class="radio radio-primary me-3 ms-2">
+                                                <input id="rol_{{i}}" type="checkbox" name="rol[]"
+                                                    (change)="selectRol($event)" [checked]="c.asignado == 1"
+                                                    value="{{c.id}}">
+                                            </div>
+                                            <div class="media-body">
+                                                <h6 class="mt-0 mega-title-badge">{{c.name}}
+                                                </h6>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                              
+                            </div>
+                        </div>
+
                         <div class="concesionarios-campo">
                             <h5><u>Concesionarios:</u></h5>
                             <div class="row">
@@ -109,9 +151,7 @@
                                                 <h6 class="mt-0 mega-title-badge">{{c.name}}<span
                                                         class="badge badge-primary pull-right digits">{{c.region}}</span>
                                                 </h6>
-                                                <p>
-                                                    {{c.departamento_id}} - {{c.provincia_id}} - {{c.distrito_name}}
-                                                </p>
+                                                
                                             </div>
                                         </div>
                                     </label>

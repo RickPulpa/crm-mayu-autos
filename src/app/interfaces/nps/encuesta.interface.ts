@@ -7,5 +7,6 @@ export interface Encuesta {
     dias_disponible: number,
     url: string,
     created_time: Date,
-    created_by: number
+    created_by: number,
+    exoneracion: boolean
 }  

@@ -1,0 +1,661 @@
+<div *ngIf="tienda_seleccionada >= 0; then thenBlock else elseBlock"></div>
+<ng-template #thenBlock>
+    <app-breadcrumb [title]="'Registros'" [items]="['Registros', 'Leads Modelos Semi Nuevos']"
+        [active_item]="nombre_tienda_seleccionada">
+    </app-breadcrumb>
+    <div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="container contenedor-leads">
+                        <div class="row detalle-leads">
+                            <h5 class="m-t-5" *ngIf="user_type_id == 3">Concesionario : {{campus_name}}</h5>
+
+
+
+
+
+
+
+
+                            <div class="col-12">
+                                <div class="card-body card-body-filtros">
+                                    <div class="buttons">
+                                        <button type="button" class="btn btn-primary-honda button_filter__collapse"
+                                            (click)="isCollapsed = !isCollapsed" [attr.aria-expanded]="!isCollapsed"
+                                            aria-controls="collapseExample">
+                                            <span>Filtros</span>
+                                            <app-feather-icons [icon]="'filter'"></app-feather-icons>
+
+                                        </button>
+                                       
+                                        <button  type="button"
+                                            class="btn btn-venta button_filter__collapse" (click)="exportar()"
+                                            aria-controls="collapseExample">
+                                            <span>Exportar</span>
+                                            <app-feather-icons [icon]="'file-text'"></app-feather-icons>
+                                        </button>
+                                        
+
+                                        <button type="button"
+                                            class="btn btn-info button_filter__collapse"
+                                            (click)="isResumenCollapsed = !isResumenCollapsed"
+                                            [attr.aria-expanded]="!isResumenCollapsed">
+
+                                            <span>Resumen de Leads</span>
+                                            <app-feather-icons [icon]="'eye'"></app-feather-icons>
+                                        </button>
+
+
+
+                                        <button *ngIf="user_type_id != 2" type="button"
+                                            class="btn btn-success button_filter__collapse"
+                                            (click)="abrirModalReasignarLeads()">
+
+                                            <span>Reasignar</span>
+                                            <app-feather-icons [icon]="'user'"></app-feather-icons>
+                                        </button>
+
+
+                                    </div>
+
+
+
+                                    <div [ngbCollapse]="isResumenCollapsed">
+                                        <div class="row resumen-leads single-line">
+
+                                            <!-- PENDIENTE -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-pendiente b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'loader'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Pendiente</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.pendientes}}" from="0" duration="1">
+                                                                    {{detallado_leads.pendientes}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="loader"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- REPROGRAMADOS -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-reprogramado b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'clock'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Reprogramados</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.reprogramados}}" from="0" duration="1">
+                                                                    {{detallado_leads.reprogramados}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="clock"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- FRÍOS -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-frio b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'cloud-snow'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Fríos</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.frios}}" from="0" duration="1">
+                                                                    {{detallado_leads.frios}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="cloud-snow"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- TIBIOS -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-tibio b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'cloud-lightning'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Tibios</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.tibios}}" from="0" duration="1">
+                                                                    {{detallado_leads.tibios}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="cloud-lightning"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- CALIENTES -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-caliente b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'coffee'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Caliente</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.calientes}}" from="0" duration="1">
+                                                                    {{detallado_leads.calientes}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="coffee"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- VENTAS -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-venta b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'dollar-sign'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Venta</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.ventas}}" from="0" duration="1">
+                                                                    {{detallado_leads.ventas}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="dollar-sign"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- TOTAL -->
+                                            <div class="col-auto">
+                                                <div class="card o-hidden">
+                                                    <div class="bg-car-total bg-total b-r-4 card-body text-white">
+                                                        <div class="media static-top-widget">
+                                                            <div class="align-self-center text-center">
+                                                                <app-feather-icons [icon]="'users'"></app-feather-icons>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <span class="nombre-estado-cliente m-0">Total</span>
+                                                                <h4 class="number-estado-cliente mb-0 counter"
+                                                                    CountTo="{{detallado_leads.total}}" from="0" duration="1">
+                                                                    {{detallado_leads.total}}
+                                                                </h4>
+                                                                <i class="icon-bg" data-feather="users"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+
+
+                                    <div id="collapseExample" [ngbCollapse]="isCollapsed">
+                                        <div class="card mb-0">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <h5><u>Filtros A</u></h5>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Fecha de
+                                                                inicio</label>
+                                                            <div class="col-sm-9">
+                                                                <input class="form-control digits"
+                                                                    [(ngModel)]="filtros.fecha_inicio"
+                                                                    id="example-datetime-local-input" type="date">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Fecha de fin</label>
+                                                            <div class="col-sm-9">
+                                                                <input class="form-control digits"
+                                                                    [(ngModel)]="filtros.fecha_fin"
+                                                                    id="example-datetime-local-input" type="date">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">¿Respondió llamada?</div>
+                                                            <ng-select [items]="default_values.respondio_llamada"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.respondio_llamada"
+                                                                [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Estado del cliente</div>
+                                                            <ng-select [items]="default_values.estado_cliente"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.estado_cliente" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Estado de Gestión de Lead</div>
+
+                                                            <ng-select
+                                                                [items]="default_values.respuestas_genericas"
+                                                                bindLabel="name"
+                                                                bindValue="id"
+                                                                class="js-example-basic-multiple"
+                                                                placeholder="Seleccione"
+                                                                [(ngModel)]="filtros.respuesta_generica"
+                                                                [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+                                                  
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Motivo no interés</div>
+
+                                                            <ng-select
+                                                                [items]="default_values.motivo_no_interes"
+                                                                bindLabel="name"
+                                                                bindValue="id"
+                                                                class="js-example-basic-multiple"
+                                                                placeholder="Seleccione"
+                                                                [(ngModel)]="filtros.motivo_no_interes"
+                                                                [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+                                                      <div class="col-12 col-md-6" *ngIf="user_type_id != 2">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Seleccione el vendedor</div>
+                                                           <ng-select
+                                                            [items]="default_values.vendedores"
+                                                            [(ngModel)]="filtros.vendedores"
+                                                            bindValue="id"
+                                                            [multiple]="true"
+                                                            placeholder="Seleccione vendedor"
+                                                            >
+                                                            <ng-template ng-option-tmp let-item="item">
+                                                                {{ item.name }} {{ item.last_name }}
+                                                            </ng-template>
+
+                                                            <ng-template ng-label-tmp let-item="item">
+                                                                {{ item.name }} {{ item.last_name }}
+                                                            </ng-template>
+                                                            </ng-select>
+
+                                                        </div> 
+                                                    </div>
+
+
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Tipo de vehículo</div>
+
+                                                            <ng-select
+                                                            [items]="certificadoOptions"
+                                                            bindLabel="label"
+                                                            bindValue="value"
+                                                            [(ngModel)]="filtros.is_certificado"
+                                                            [multiple]="true"
+                                                            placeholder="Seleccione tipo">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+                                                    
+                                                    <!-- 
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Modelo</div>
+                                                            <ng-select [items]="default_values.modelo"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.modelo" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                  
+
+                                                    -->
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Seleccione plataforma</div>
+                                                            <ng-select [items]="default_values.plataforma"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.plataforma" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Seleccione formulario (Landing)
+                                                            </div>
+                                                            <ng-select [items]="default_values.fuente"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.fuente" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Tipo de filtro</div>
+                                                            <ng-select [items]="default_values.tipo_filtro"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.tipo_filtro" [multiple]="false">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6" *ngIf="tienda_seleccionada <= 0">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">Región</div>
+                                                            <ng-select [items]="default_values.region"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.region" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+                                                    
+                                                    <div class="col-12">
+                                                        <h5><u>Filtros UTMS</u></h5>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">UTM Source</div>
+                                                            <ng-select [items]="default_values.utm_source"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.utm_source" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">UTM Medium</div>
+                                                            <ng-select [items]="default_values.utm_medium"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.utm_medium" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">UTM Campaign</div>
+                                                            <ng-select [items]="default_values.utm_campaign"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.utm_campaign" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="col-form-label">UTM Term/Content</div>
+                                                            <ng-select [items]="default_values.utm_term"
+                                                                class="js-example-basic-multiple" placeholder=""
+                                                                [(ngModel)]="filtros.utm_term" [multiple]="true">
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <h5><u>Filtros adicionales</u></h5>
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group">
+                                                                <div class="media">
+                                                                    <label class="col-form-label m-r-10">¿Es
+                                                                        financiamiento?</label>
+                                                                    <div class="media-body text-end icon-state">
+                                                                        <label class="switch">
+                                                                            <input
+                                                                                [value]="default_values.financiamiento"
+                                                                                [(ngModel)]="filtros.financiamiento"
+                                                                                type="checkbox"><span
+                                                                                class="switch-state"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group">
+                                                                <div class="form-group">
+                                                                    <div class="col-form-label">Por texto</div>
+                                                                    <input class="form-control" type="text"
+                                                                        [(ngModel)]="filtros.texto" placeholder="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6 div-button_filter">
+                                                        <button id="make_filter" type="button" class="btn btn-primary"
+                                                            (click)="rerender()" [attr.aria-expanded]="!isCollapsed"
+                                                            aria-controls="collapseExample"
+                                                            [attr.disabled]="buttonFiltrarTexto != 'Filtrar' ? true:null">
+                                                            <span>{{buttonFiltrarTexto}}</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                           
+
+                            
+                            <div class="col-12">
+                                <div >
+                                    <div class="custom-datatable table-responsive">
+                                       
+                                        <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+                                            class="row-border hover table pulpa-datatable-responsive display">
+
+
+                                            <thead>
+                                                
+                                                <tr>
+
+
+                                                   <th *ngFor="let cabecera of tableCabeceras"
+                                                        [ngStyle]="cabecera.id == 1 ? {'width.px': 90, 'text-align': 'left'} : null"
+                                                        style="text-align: center;"
+                                                    >
+                                                    <input *ngIf="cabecera.id == 1"
+                                                            type="checkbox"
+                                                            [checked]="isAllSelected()"
+                                                            (click)="$event.stopPropagation()"
+                                                            (change)="toggleSelectAll($event)"
+                                                    />
+
+                                                    {{ cabecera.name }}
+                                                    </th>
+
+                                                </tr>
+                                            </thead>
+                                            
+                                            <tbody *ngIf="persons?.length != 0">
+
+ 
+
+                                                <tr *ngFor="let lead of persons"
+                                                    class="tr-mobile row-click"
+                                                    (click)="irDetalle(lead.id)">
+
+                                                    <div class="imagen-container">
+                                                        <img class="imagen-moto" src="{{lead.moto_imagen}}" alt="Imagen de {{lead.auto_modelo}}">
+                                                    </div>
+
+                                                
+
+                                                    <th *ngFor="let cabecera of tableCabeceras">
+
+                                                        <div class="descripcion">{{cabecera.name}}</div>
+
+                                                        <container-element [ngSwitch]="cabecera.id">
+
+                                                           <some-element
+                                                                class="mobile-detail mobile-check"
+                                                                *ngSwitchCase="1"
+                                                                (click)="$event.stopPropagation()"
+                                                                >
+                                                                <input
+                                                                    type="checkbox"
+                                                                    [checked]="selectedLeads.has(lead.id)"
+                                                                    (change)="toggleLead(lead.id, $event)"
+                                                                />
+
+                                                                <span class="badge rounded-pill {{lead.bg_class}}">
+                                                                    {{ lead.estado_cliente | uppercase }}
+                                                                </span>
+                                                            </some-element>
+
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="2">
+                                                                {{lead.nombres}} {{lead.apellidos}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="3">
+                                                                {{lead.celular}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="4">
+                                                                {{lead.correo_electronico}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="5">
+                                                                {{lead.tipo_doc}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="6">
+                                                                {{lead.dni}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="7">
+                                                                {{lead.created_time}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="8">
+                                                                {{lead.plataforma}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="9">
+                                                                {{lead.modelo_certificado}}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="17">
+                                                            {{ getRespuestaGenericaName(lead.respuesta_generica) }}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="18">
+                                                            {{ getMotivoNoInteresName(lead.motivo_no_interes) }}
+                                                            </some-element>
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="10">
+                                                                <img class="imagen-moto-desktop"
+                                                                    src="{{lead.moto_imagen}}"
+                                                                    alt="Imagen de auto {{lead.modelo_nombre}}">
+                                                                {{lead.modelo_nombre}}
+                                                            </some-element>
+
+
+                                                            <some-element class="mobile-detail" *ngSwitchCase="16">
+                                                            {{ lead.nombre_vendedor }} {{ lead.apellido_vendedor }}
+                                                            </some-element>
+
+
+                                                            <!-- Placa -->
+                                                            <some-element class="mobile-detail" *ngSwitchCase="12">
+                                                            {{ lead.modelo_placa }}
+                                                            </some-element>
+
+                                                            <!-- Precio de venta -->
+                                                            <some-element class="mobile-detail" *ngSwitchCase="13">
+                                                            {{ lead.modelo_price | currency:'USD' }}
+                                                            </some-element>
+
+
+                                                            <some-element class="mobile-detail acciones" *ngSwitchCase="11" (click)="$event.stopPropagation()">
+
+                                                                 <!-- Ver detalle (arriba) -->
+                                                                <button 
+                                                                    class="btn btn-venta me-2"
+                                                                    style="font-size: 12px;"
+                                                                    (click)="irDetalle(lead.id); $event.stopPropagation()">
+                                                                    Ver detalle <i class="fa fa-arrow-circle-right lead-option"></i>
+                                                                </button>
+
+                                                                <br><br>
+
+                                                                <!-- Eliminar solo si NO es vendedor -->
+                                                                <button 
+                                                                    *ngIf="user_type_id != 2" 
+                                                                    class="btn btn-primary-honda"
+                                                                    style="font-size: 12px;"
+                                                                    (click)="eliminarLead(lead.id); $event.stopPropagation()">
+                                                                    Eliminar <i class="fa fa-trash lead-option"></i>
+                                                                </button>
+                                                            </some-element>
+
+                                                        </container-element>
+                                                    </th>
+
+                                                </tr>
+
+                                            </tbody>
+
+                                            <tbody *ngIf="persons?.length == 0">
+                                                <tr>
+                                                    <td colspan="3" class="no-data-available">¡Cargando!</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</ng-template>
+<ng-template #elseBlock>
+
+</ng-template>

@@ -17,6 +17,7 @@ export class ModalReasignarLeadComponent implements OnInit {
   is_loading = false
   @Input() private lead_id
   @Input() private jwt
+  @Input() private fuente
 
   vendedores = []
 
@@ -39,12 +40,23 @@ export class ModalReasignarLeadComponent implements OnInit {
     data.append('jwt', this.jwt)
     data.append('lead_id', this.lead_id)
     this.lead_to_update.lead_id = this.lead_id
-    const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_sellers_dispo_by_lead_id`, data))
-    if (response.success) {
-      this.vendedores = response.sellers
-      this.actual_seller_id = response.actual_seller_id
+
+    if (this.fuente == 'semi_nuevos') { 
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPISemiNuevo/get_sellers_dispo_by_lead_id`, data))
+      if (response.success) {
+        this.vendedores = response.sellers
+        this.actual_seller_id = response.actual_seller_id
+      } else {
+        console.log(response.message)
+      } 
     } else {
-      console.log(response.message)
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_sellers_dispo_by_lead_id`, data))
+      if (response.success) {
+        this.vendedores = response.sellers
+        this.actual_seller_id = response.actual_seller_id
+      } else {
+        console.log(response.message)
+      } 
     }
   }
 
@@ -59,6 +71,39 @@ export class ModalReasignarLeadComponent implements OnInit {
       Swal.fire('Es el mismo vendedor', '', 'warning')
       return false
     } else {
+
+    if (this.fuente == 'semi_nuevos') { 
+        
+      this.is_loading = true
+      const data = new FormData()
+      data.append('jwt', this.jwt)
+      data.append('lead_to_update', JSON.stringify(this.lead_to_update))
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPISemiNuevo/update_lead_reasignar_single`, data))
+      this.is_loading = false
+      if (response.success) {
+        Swal.fire(response.message, '', 'success')
+        this.activeModalService.close(response);
+      } else {
+        Swal.fire(response.message, '', 'error')
+      }
+    } else {
+        
+      this.is_loading = true
+      const data = new FormData()
+      data.append('jwt', this.jwt)
+      data.append('lead_to_update', JSON.stringify(this.lead_to_update))
+      const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/update_lead_reasignar_single`, data))
+      this.is_loading = false
+      if (response.success) {
+        Swal.fire(response.message, '', 'success')
+        this.activeModalService.close(response);
+      } else {
+        Swal.fire(response.message, '', 'error')
+      }
+
+    }
+
+
       this.is_loading = true
       const data = new FormData()
       data.append('jwt', this.jwt)

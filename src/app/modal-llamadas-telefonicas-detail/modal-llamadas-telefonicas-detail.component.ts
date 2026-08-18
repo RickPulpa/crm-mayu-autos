@@ -16,6 +16,7 @@ export class ModalLlamadasTelefonicasDetailComponent implements OnInit {
   comunicacion: any = {
     'attachment' : ''
   }
+  
 
   constructor(
     private http: HttpClient

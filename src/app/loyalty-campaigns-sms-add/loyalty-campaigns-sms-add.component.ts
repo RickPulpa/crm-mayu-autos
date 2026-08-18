@@ -7,6 +7,9 @@ import { CampaignService } from '../shared/services/campaign.service'
 import { EncuestaService } from '../shared/services/encuesta.service'
 import { Router } from '@angular/router';
 
+
+import { InvitacionesService } from '../shared/services/invitaciones.service'
+
 import Swal from 'sweetalert2'
 import { validateHeaderValue } from 'http';
 @Component({
@@ -28,7 +31,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     fecha_lanzamiento: null,
     fecha_fin: null,
     prueba: 0,
-    asunto_dinamico: 0
+    asunto_dinamico: 0,
+    bbdd: 0
 
   }
 
@@ -61,11 +65,15 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     },
     {
       id: 7,
-      name: 'Invitaciones'
+      name: 'Marketing'
     },
     {
       id: 8,
       name: 'Brochure'
+    },
+    {
+      id: 9,
+      name: 'Postventa'
     }
   ]
 
@@ -92,6 +100,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private campaignService: CampaignService,
     private encuestaService: EncuestaService,
+    private invitacionesService:InvitacionesService,
     public router: Router
   ) {
     this.typeOfDiscriminacion = [
@@ -116,6 +125,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     this.loadEncuestas()
     this.updateButtonsArray()
 
+    this.loadBBDDInvitaciones()
+
   }
 
   buttonsArray;
@@ -123,15 +134,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
   updateButtonsArray(): void {
     if (this.campaign.type === 5) {
       this.buttonsArray = [
-        /*
-        { text: 'Agregar Modelo de Banner', value: '#MERGE_bienvenida_modelo_banner', class: 'btn-merge' },
-        { text: 'Agregar Elección', value: '#MERGE_bienvenida_modelo_eleccion', class: 'btn-merge' },
-        { text: 'Agregar Sensing', value: '#MERGE_bienvenida_has_sensing', class: 'btn-merge' },
-        { text: 'Agregar Token', value: '#MERGE_token', class: 'btn-merge' },
-        { text: 'Agregar Vendedor', value: '#MERGE_bienvenida_vendedor', class: 'btn-merge' },
-        { text: 'Agregar Jefe PV', value: '#MERGE_bienvenida_jefepv', class: 'btn-merge' },
-        { text: 'Agregar Dealer', value: '#MERGE_bienvenida_dealer', class: 'btn-merge' },
-        { text: 'Agregar Link Dinámico', value: '#MERGE_link_dinamico', class: 'btn-merge' }, */
+
 
         { text: 'Agregar Link Campaña', value: '#MERGE_LINK', class: 'btn-merge' },
 
@@ -141,15 +144,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
        
         { text: 'Agregar Link Campaña', value: '#MERGE_LINK', class: 'btn-merge' },
         
-       
-
-        /*
-          { text: 'Agregar Modelo', value: '#MERGE_modelo', class: 'btn-merge' },
-          { text: 'Agregar Dealer', value: '#MERGE_dealer_mailing', class: 'btn-merge' },
-          { text: 'Agregar Link Dinámico', value: '#MERGE_link_dinamico', class: 'btn-merge' },
-          { text: 'ID de Encuesta', value: '#MERGE_id_encuesta', class: 'btn-merge' },
-          { text: 'Token', value: '#MERGE_token', class: 'btn-merge' } 
-        */
+      
       ];
     }
   }
@@ -182,6 +177,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       this.type_discriminacion_merges = res.res
     }
   }
+
+ 
 
   async loadAudiences() {
     const res = <any>await this.audienceService.get_all_audiences_by_type_disponibles('SMS')
@@ -270,11 +267,25 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
             this.merges[i].type = 8
             break;
           case '#MERGE_LINK':
+          case '#MERGE_link':
+
             this.merges[i].type = 12
             break;
+
           case '#MERGE_link_dinamico':
+          case '#MERGE_link_black_list':
+
             this.merges[i].type = 13
+            break;
+
+          case '#MERGE_texto_dinamico':
+          case '#MERGE_Fecha_Vigencia':
+          case '#MERGE_Fecha':
+
+
+            this.merges[i].type = 15
           break;
+
         }
       }
 
@@ -307,7 +318,11 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
             break;
           case '#MERGE_link_dinamico':
             this.merges[i].type = 13
-            break;
+          break;
+
+          case '#MERGE_texto_dinamico':
+            this.merges[i].type = 15
+          break;
 
         }
       }
@@ -360,6 +375,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       }
     }
   }
+
+
 
   async addCampaign() {
 
@@ -467,7 +484,8 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       fecha_lanzamiento: null,
       fecha_fin: null,
       prueba: 0,
-      asunto_dinamico: 0
+      asunto_dinamico: 0,
+      bbdd: 0
 
     }
     this.merges = []
@@ -481,7 +499,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
     this.actualizar_textarea();
     this.pre_validate_merges();
     this.actualizar_mensajes_dinamicos();
-
+    this.resetBBDD();
   }
 
   pre_validate_merges(mostrarAlerta = false) {
@@ -492,12 +510,18 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       } else if (this.merges[i].type == 2) {
         // MODELO
         if (this.merges[i].subtype == 1) {
-          let validate__tmp = true
+
+          let validate__tmp = true;
+
           for (let j = 0; j < this.merges[i].items.length; j++) {
 
-            this.merges[i].items[j].contenido = this.merges[i].items[j].nombre.modelo;
 
-            const contenido = this.merges[i].items[j].contenido
+            if (!this.merges[i].items[j].contenido) {
+              this.merges[i].items[j].contenido = this.merges[i].items[j].nombre.modelo;
+            }
+
+            var contenido = this.merges[i].items[j].contenido;
+
 
             if (!contenido) {
               if (mostrarAlerta) {
@@ -508,7 +532,6 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
               if (mostrarAlerta) {
                 return false
               }
-
             }
           }
 
@@ -556,6 +579,28 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
         this.merges[i].validate = true
       }  else if (this.merges[i].type == 12) {
         this.merges[i].validate = true
+      }  else if (this.merges[i].type == 13) {
+
+        var contenido = this.merges[i].link;
+
+        if (this.validateLink(contenido)) {
+          this.merges[i].validate = true; 
+        } else {
+          this.merges[i].validate = false; 
+
+        }
+
+      } else if (this.merges[i].type == 15) {
+
+        var contenido = this.merges[i].texto;
+
+        if (contenido) {
+          this.merges[i].validate = true; 
+        } else {
+          this.merges[i].validate = false; 
+
+        }
+
       }  else {
         // El resto
         this.merges[i].validate = true
@@ -565,6 +610,13 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
 
     return true
   }
+
+  validateLink(link: string): boolean {
+    const regex = /^(http:\/\/|https:\/\/)/;
+    return regex.test(link);
+  }
+  
+
 
   select_person(person) {
     this.changePreview(person)
@@ -761,39 +813,39 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
       switch (this.merges[i].type) {
         case 1:
           // NOMBRE
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.nombres)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.nombres)
           break
         case 2:
           // MODELO
           if (this.merges[i].subtype == 1) {
             var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
-            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), contenido)
           } else if (this.merges[i].subtype == 2) {
             var contenido = this.getMergeValueFromPersona(person, this.merges[i], true)
-            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), contenido)
           }
           break
         case 3:
           // TOKEN
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.oken)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.token)
           break
         case 5:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_modelo_banner)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_modelo_banner)
           break;
         case 6:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_vendedor)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_vendedor)
           break;
         case 7:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_jefepv)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_jefepv)
           break;
         case 8:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_dealer)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_dealer)
           break;
         case 9:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_modelo_eleccion)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_modelo_eleccion)
           break;
         case 10:
-          this.template_preview = this.template_preview.replace(this.merges[i].name, person.bienvenida_has_sensing)
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), person.bienvenida_has_sensing)
           break;
         case 11:
 
@@ -821,7 +873,7 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
           break;
        
           case 4:
-            this.template_preview = this.template_preview.replace(this.merges[i].name, this.campaign.encuesta_id)
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), this.campaign.encuesta_id)
             break;
           case 12:
 
@@ -839,33 +891,44 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
                 case 2:
                   enlace = "https://autos.honda.com.pe/recompra-honda/?sms_param="+person.token;
                 break;
+                case 7:
+                  enlace = "https://autos.honda.com.pe/evento-honda-mensual/?sms_param="+person.token;
+                break;
                 case 8:
                   enlace = "https://autos.honda.com.pe/sms/?sms_param="+person.token;
                 break;
               }
               
-            this.template_preview = this.template_preview.replace(this.merges[i].name, enlace)
-          break;
-          case 13: 
-
-            var link = "";
-            if (this.merges[i].link) {
-              link = this.merges[i].link;
-            }
-
-            this.template_preview = this.template_preview.replace(this.merges[i].name, link)
-
-
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), enlace)
           break;
 
           case 14: 
 
+              // MENSAJE DINÁMICO POR MODELO
+
             var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
-            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), contenido)
             this.template_preview = this.changePreview_dinamico_message(person, this.template_preview );
-           
 
+          break;
 
+          case 13: 
+
+          var link = "";
+          if (this.merges[i].link) {
+            link = this.merges[i].link;
+          }
+
+          this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), link)
+          break;
+
+          case 15: 
+            var texto = "";
+            if (this.merges[i].texto) {
+              texto = this.merges[i].texto;
+            }
+
+            this.template_preview = this.template_preview.replace(new RegExp(this.merges[i].name, 'g'), texto)
           break;
       }
     }
@@ -963,10 +1026,21 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
                 case 8:
                   enlace = "https://autos.honda.com.pe/sms/?sms_param="+person.token;
                 break;
+                case 7:
+                  enlace = "https://autos.honda.com.pe/evento-honda-mensual/?sms_param="+person.token;
+                break;
               }
               
             this.template_preview = this.template_preview.replace(this.merges[i].name, enlace)
           break;
+  
+          case 14: 
+
+            var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
+            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
+           
+          break;
+
           case 13: 
 
             var link = "";
@@ -975,16 +1049,18 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
             }
 
             this.template_preview = this.template_preview.replace(this.merges[i].name, link)
-
-
           break;
 
-          case 14: 
+          case 15: 
 
-            var contenido = this.getMergeValueFromPersona(person, this.merges[i], false)
-            this.template_preview = this.template_preview.replace(this.merges[i].name, contenido)
-           
+            var texto = "";
+            if (this.merges[i].texto) {
+              texto = this.merges[i].texto;
+            }
+
+            this.template_preview = this.template_preview.replace(this.merges[i].name, texto)
           break;
+
       }
     }
 
@@ -1073,10 +1149,163 @@ export class LoyaltyCampaignsSmsAddComponent implements OnInit {
    
   }
 
-  
 
-  
+  // BBDD Invitaciones
 
+  bbdds;
+  async loadBBDDInvitaciones() {
+    const res = <any>await this.invitacionesService.get_bbdd_invitaciones()
+    if (res.success) {
+      this.bbdds = res.bbdds
+    }
+  }
+
+  module_dealers: any = [];
+  dealers: any = [];
+  selectedDealers: number[] = [];  // Variable para almacenar los dealers seleccionados
+  modulo_dealers: any = [];
+
+
+  async select_bbdd(event) {
+    console.log('Evento recibido:', event);  // Verifica la estructura del evento
+    
+    this.modulo_dealers = [];
+    this.selectedDealers = []; // Limpiar los dealers seleccionados cuando cambias de base de datos
+  
+    const selectedId = event.id;  // Esto te dará el ID del elemento seleccionado
+
+    this.campaign.bbdd = selectedId;
+    
+    const res = <any>await this.invitacionesService.get_dealers_bbdd_invitaciones(selectedId);
+    if (res.success) {
+      this.modulo_dealers = res.dealers_modulo;
+      this.dealers = res.dealers; // Todos los dealers disponibles para el select
+  
+      // Establecer los dealers seleccionados inicialmente
+      // Esto asegura que los dealers en modulo_dealers estén seleccionados por defecto
+      this.selectedDealers = this.modulo_dealers.map(dealer => dealer.id);
+    }
+  }
+  
+  
+  
+  async crear_bbdd() {
+    Swal.fire({
+      title: 'Crear Base de Datos',
+      html: `<input id="nombreBBDD" class="swal2-input" placeholder="Nombre de la base de datos">`,
+      confirmButtonText: 'Crear',
+      showCancelButton: true,
+      focusConfirm: false,
+      preConfirm: async () => {
+        const nombre = (document.getElementById('nombreBBDD') as HTMLInputElement).value;
+  
+        if (!nombre) {
+          Swal.showValidationMessage('El nombre es obligatorio');
+          return false;
+        }
+  
+        const valido = await this.validarBBDD(nombre);
+  
+        if (!valido) {
+          Swal.showValidationMessage('Nombre de base de datos inválido o ya existe');
+          return false;
+        }
+  
+        return nombre;
+      }
+    }).then(result => {
+      if (result.isConfirmed) {
+        const nombre = result.value;
+  
+        // Mostrar Swal de carga mientras se crea la base de datos
+        Swal.fire({
+          title: 'Creando base de datos...',
+          text: 'Esto puede tardar unos momentos.',
+          icon: 'info',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          }
+        });
+  
+        this.crearBBDD(nombre); // Llamamos a la función de crear base de datos
+      }
+    });
+  }
+  
+  async crearBBDD(nombre) {
+    const res = <any>await this.invitacionesService.insert_bbdd_invitacion(nombre);
+    console.log(res);
+  
+    if (res.success) {
+      this.loadBBDDInvitaciones();
+  
+      Swal.fire({
+        title: "¡Base de Datos Creada Exitosamente!",
+        text: "La base de datos y su módulo asociado han sido creados correctamente. Ahora está disponible en el selector de bases de datos.",
+        icon: "success"
+      });
+      return true;
+    } else {
+      Swal.fire({
+        title: "¡Ups! Algo salió mal",
+        text: "Hubo un problema al intentar crear la base de datos. Por favor, inténtalo más tarde o contacta al soporte si el problema persiste.",
+        icon: "error"
+      });
+      return false;
+    }
+  }
+  
+  async validarBBDD(nombre) {
+    const res = <any>await this.invitacionesService.validate_bddd(nombre);
+    console.log(res);
+  
+    if (res.success) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  
+  async guardarSeleccion() {
+    console.log('Entrando en guardarSeleccion()');
+    console.log('Dealers seleccionados:', this.selectedDealers);
+  
+    try {
+      const res = <any>await this.invitacionesService.update_dealers_modulo_by_id(this.campaign.bbdd, this.selectedDealers);
+  
+      if (res.success) {
+        Swal.fire({
+          title: '¡Actualización exitosa!',
+          text: 'Los permisos de visualización para los dealers se actualizaron correctamente.',
+          icon: 'success',
+          confirmButtonText: 'Perfecto'
+        });
+      } else {
+        Swal.fire({
+          title: 'Algo salió mal',
+          text: res.message || 'No fue posible guardar los cambios. Intenta nuevamente.',
+          icon: 'error',
+          confirmButtonText: 'Entendido'
+        });
+      }
+  
+    } catch (error) {
+      console.error('Error al guardar selección:', error);
+      Swal.fire({
+        title: 'Error inesperado',
+        text: 'Ocurrió un problema al conectar con el servidor. Por favor, verifica tu conexión e inténtalo más tarde.',
+        icon: 'error',
+        confirmButtonText: 'Cerrar'
+      });
+    }
+  }
+  
+  resetBBDD(){
+    this.campaign.bbdd = 0
+    this.selectedDealers = [];
+    this.dealers = [];
+  }
 
 
 

@@ -46,13 +46,95 @@ import { ImportBlackListComponent } from 'src/app/import-black-list/import-black
 import { LoyaltyCampaignsSmsComponent } from 'src/app/loyalty-campaigns-sms/loyalty-campaigns-sms.component';
 import { LoyaltyCampaignsSmsAddComponent } from 'src/app/loyalty-campaigns-sms-add/loyalty-campaigns-sms-add.component';
 import { ReporteConsumoComponent } from 'src/app/reporte-consumo/reporte-consumo.component';
+import { ModelosSemiNuevosComponent } from 'src/app/modelos-semi-nuevos/modelos-semi-nuevos.component';
+import { CreateModeloSemiNuevoComponent } from 'src/app/create-modelo-semi-nuevo/create-modelo-semi-nuevo.component';
+import { EditModeloSemiNuevoComponent } from 'src/app/edit-modelo-semi-nuevo/edit-modelo-semi-nuevo.component';
+import { TiendasModelosSemiNuevosComponent } from 'src/app/tiendas-modelos-semi-nuevos/tiendas-modelos-semi-nuevos.component';
+import { LeadsSemiNuevosComponent } from 'src/app/leads-semi-nuevos/leads-semi-nuevos.component';
+import { SelectTiendaLeadsSemiNuevosComponent } from 'src/app/select-tienda-leads-semi-nuevos/select-tienda-leads-semi-nuevos.component';
+import { LeadsDetalleSemiNuevosComponentComponent } from 'src/app/leads-detalle-semi-nuevos-component/leads-detalle-semi-nuevos-component.component';
+import { HistoryComunicationSemiNuevosComponent } from 'src/app/history-comunication-semi-nuevos/history-comunication-semi-nuevos.component';
 
+import { AjustesComponent } from 'src/app/components/ajustes/ajustes.component';
+
+import { SeminuevosModeloAddFromExcelComponent } from 'src/app/seminuevos-modelo-add-from-excel/seminuevos-modelo-add-from-excel.component';
+
+import { LogicGoteoTiendasComponent } from 'src/app/logic-goteo-tiendas/logic-goteo-tiendas.component';
+import { LogicGoteoComponent } from 'src/app/logic-goteo/logic-goteo.component';
 
 export const content: Routes = [
-  // {
-  //   path: 'dashboard',
-  //   loadChildren: () => import('../../components/dashboard/dashboard.module').then(m => m.DashboardModule)
-  // },
+
+  // MODELOS SEMI NUEVOS
+  {
+    path: 'ajustes',
+    component: AjustesComponent,
+  },
+
+  {
+    path: 'semi-nuevos-logica-goteo',
+    component: LogicGoteoTiendasComponent,
+  },
+
+  {
+    path: 'semi-nuevos-logica-goteo/:tienda_id',
+    component: LogicGoteoComponent,
+  },
+
+
+  {
+    path: 'tiendas-modelos-semi-nuevos',
+    component: TiendasModelosSemiNuevosComponent,
+  },
+
+
+  {
+    path: 'modelos-semi-nuevos-all',
+    component: ModelosSemiNuevosComponent,
+  },
+  {
+    path: 'create-modelo-semi-nuevo',
+    component: CreateModeloSemiNuevoComponent,
+  },
+
+    {
+    path: 'modelos-semi-nuevos-add-from-excel',
+    component: SeminuevosModeloAddFromExcelComponent,
+  },
+
+  {
+    path: 'modelos-semi-nuevos/:tienda_id',
+    component: ModelosSemiNuevosComponent,
+  },
+  {
+    path: 'modelos-semi-nuevos/:tienda_id/add-from-excel',
+    component: SeminuevosModeloAddFromExcelComponent,
+  },
+  {
+    path: 'create-modelo-semi-nuevo/:tienda_id',
+    component: CreateModeloSemiNuevoComponent,
+  },
+  {
+    path: 'edit-modelo-semi-nuevo/:tienda_id/:id',
+    component: EditModeloSemiNuevoComponent,
+  },
+  {
+    path: 'leads-modelo-semi-nuevo',
+    component: LeadsSemiNuevosComponent,
+  },
+  {
+    path: 'leads-modelo-semi-nuevo/:tienda_id',
+    component: SelectTiendaLeadsSemiNuevosComponent
+  },
+  {
+    path: 'leads-modelo-semi-nuevo/:tienda_id/:lead_id',
+    component: LeadsDetalleSemiNuevosComponentComponent
+  },
+  {
+    path: 'leads-modelo-semi-nuevo/:tienda_id/:lead_id/history',
+    component: HistoryComunicationSemiNuevosComponent
+  },
+
+  // FIN DE MODELOS SEMINUEVOS
   {
     path: '',
     component: ReportesComponent,
@@ -74,6 +156,10 @@ export const content: Routes = [
     component: ReportesComponent,
   },
 
+  {
+    path: 'leads/all-registros',
+    component: SelectTiendaComponent,
+  },
   {
     path: 'leads',
     component: LeadsComponent,

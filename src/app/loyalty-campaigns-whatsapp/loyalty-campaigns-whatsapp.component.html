@@ -1,298 +1,137 @@
 <app-breadcrumb [title]="'Campañas Whatsapp'" [items]="['Campañas']"></app-breadcrumb>
 
+<div *ngIf="reporte" class="card-body">
+    <table class="table table-bordered">
+      <thead  class="thead-honda">
+        <tr>
+          <th class="text-center" title="Nombre de la campaña"></th>
+          <th class="text-center" title="Cantidad de mensajes o correos enviados"  placement="top" 
+          [container]="'body'" ngbTooltip="Cantidad de envios realizados durante las fechas en cuestión (filtro)">Cantidad</th>
+          <th class="text-center" title="Audiencia total de la campaña"  placement="top" 
+          [container]="'body'" ngbTooltip="Total de la audiencia seleccionada al momento de generarla">Audiencia</th>
+          <th class="text-center" title="Mensajes enviados en la campaña"  placement="top" 
+          [container]="'body'" ngbTooltip="Total de envíos satisfactorios enviados">Enviados</th>
+          <th class="text-center" title="Mensajes que rebotaron"  placement="top" 
+          [container]="'body'" ngbTooltip="Total de rebotes ">Rebotes</th>
+          <th class="text-center" title="Número de aperturas">Leido N</th>
+          <th class="text-center" title="Porcentaje de aperturas">Leido %</th>
+          <th class="text-center" title="Número de clics">Click N</th>
+          <th class="text-center" title="Porcentaje de clics">Click %</th>
+          <th class="text-center" title="Número de leads generados">Leads</th>
+          <th class="text-center" title="Efectividad de la campaña">Efectividad</th>
+        </tr>    
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reporte" [ngClass]="{ 'table-danger': r.Nombre === 'Total' }">
+            <td class="text-center table-danger" >{{ r.Nombre }}</td>
+            <td class="text-center ">{{ r.Cantidad }}</td>
+          <td class="text-center">{{ formatNumber(r.Audiencia) }}</td>
+          <td class="text-center">{{ formatNumber(r.Enviados) }}</td>
+          <td class="text-center">{{ formatNumber(r.Rebotes) }}</td>
+          <td class="text-center">{{ formatNumber(r['Leido N']) }}</td>
+          <td class="text-center">{{ formatDecimal(r['Leido %']) }} %</td>
+          <td class="text-center">{{ formatNumber(r['Click N']) }}</td>
+          <td class="text-center">{{ formatDecimal(r['Click %']) }} %</td>
+          <td class="text-center">{{ formatNumber(r.Leads) }}</td>
+          <td class="text-center">{{ formatDecimal(r.Efectidad) }} %</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  
+
 <div class="row resumen-leads">
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        
-        <div class="card o-hidden">
-            <div class="bg-frio b-r-4 card-body text-white">
-                <div class="media static-top-widget">
 
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Remarketing</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.remarketing)}}</h5>
-                            </div>
-                            <div class="col-6  estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.remarketing)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
+  <!-- SALDO -->
+  <div class="col-4">
+    <div class="card o-hidden">
+      <div class="bg-saldo b-r-4 card-body text-white">
+        <div class="media static-top-widget">
+          <div class="media-body">
+            <span class="nombre-estado-cliente m-0">
+              {{ tituloSaldo }}
+            </span>
+
+            <!-- VALOR -->
+            <h5 class="number-saldo mb-0 counter" *ngIf="!loadingSaldo; else loadingSaldoTpl">
+              {{ formatDecimal(saldo) }} {{ moneda }}
+              <!-- Ojo visible -->
+              <i *ngIf="tituloSaldo == 'Saldo Actual Twilio'"
+                 class="fa fa-eye"
+                 (click)="verSaldoReal()"></i>
+
+              <!-- Ojo oculto -->
+              <i *ngIf="tituloSaldo == 'Saldo'"
+                 class="fa fa-eye-slash"
+                 (click)="verSaldoReal()"></i>
+            </h5>
+
+            <!-- LOADING -->
+            <ng-template #loadingSaldoTpl>
+              <h5 class="number-saldo mb-0">
+                <i class="fa fa-spinner fa-spin"></i> Cargando...
+              </h5>
+            </ng-template>
+
+          </div>
         </div>
-
-        
+      </div>
     </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-tibio b-r-4 card-body text-white">
-                <div class="media static-top-widget">
+  </div>
 
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Recompra</span>
+  <!-- COSTO -->
+  <div class="col-4">
+    <div class="card o-hidden">
+      <div class="bg-saldo b-r-4 card-body text-white">
+        <div class="media static-top-widget">
+          <div class="media-body">
+            <span class="nombre-estado-cliente m-0">
+              Cuánto vas gastando
+            </span>
 
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.recompra)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.recompra)}}</h5>
-                            </div>
-                        </div>
-                    </div>
+            <h5 class="number-saldo mb-0 counter" *ngIf="!loadingSaldo; else loadingCostoTpl">
+              {{ formatDecimal(costo_total) }} {{ moneda }}
+            </h5>
 
-                
-                </div>
-            </div>
+            <ng-template #loadingCostoTpl>
+              <h5 class="number-saldo mb-0">
+                <i class="fa fa-spinner fa-spin"></i> Cargando...
+              </h5>
+            </ng-template>
+
+          </div>
         </div>
+      </div>
     </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-caliente b-r-4 card-body text-white">
-                <div class="media static-top-widget">
+  </div>
 
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Referidos</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.referido)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.referido)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
+  <!-- SALDO MES -->
+  <div class="col-4">
+    <div class="card o-hidden">
+      <div class="bg-saldo b-r-4 card-body text-white">
+        <div class="media static-top-widget">
+          <div class="media-body row">
+            <span class="nombre-estado-cliente m-0">
+              Saldo del Mes
+            </span>
 
-                </div>
-            </div>
+            <h5 class="number-saldo mb-0 counter" *ngIf="!loadingSaldo; else loadingMesTpl">
+              {{ formatDecimal(saldo_mes) }} {{ moneda }}
+              <i class="fa fa-pencil" (click)="editarSaldo()"></i>
+            </h5>
+
+            <ng-template #loadingMesTpl>
+              <h5 class="number-saldo mb-0">
+                <i class="fa fa-spinner fa-spin"></i> Cargando...
+              </h5>
+            </ng-template>
+
+          </div>
         </div>
+      </div>
     </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-pendiente b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-              
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Encuesta</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.encuesta)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.encuesta)}}</h5>
-                            </div>
-                        </div>
-                    </div>
+  </div>
 
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-venta b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Bienvenida</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.bienvenida)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.bienvenida)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="btn-invitaciones b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Invitaciones</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.invitaciones)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.invitaciones)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="btn-planning b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Planning</span>
-
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.planning)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.planning)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-sm-6 col-xl-4 col-lg-6">
-        <div class="card o-hidden">
-            <div class="bg-total b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">0tros</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.otros)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.otros)}}</h5>
-                            </div>
-                        </div>
-                    </div>
-
-                    
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-        <div class="card o-hidden">
-            <div class="bg-reprogramado b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-               
-         
-
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">Total</span>
-                        <div class="row">
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Campañas</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_campaign.total)}}</h5>
-                            </div>
-                            <div class="col-6 estado-cliente-detalle">
-                                <p class="sub-tittle m-0">Usuarios</p>
-                                <h5 class="number-estado-cliente mb-0 counter" from="0" duration="1">{{formatNumber(detallado_envio.total)}}</h5>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-
-
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-4">
-        <div class="card o-hidden">
-            <div class="bg-saldo b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                    <div class="media-body">
-                        <span class="nombre-estado-cliente m-0">
-                            {{ tituloSaldo }}
-                        </span>
-                        <h5 class="number-saldo mb-0 counter" CountTo="" from="0" duration="1">
-                            {{ formatDecimal(saldo) }} {{ moneda }}  
-                            <!-- Icono de ojo visible cuando el título es 'Saldo Actual Twilio' -->
-                            <i *ngIf="tituloSaldo == 'Saldo Actual Twilio'" class="fa fa-eye" (click)="verSaldoReal()"></i>
-                            <!-- Icono de ojo tachado visible cuando el título es 'Saldo' -->
-                            <i *ngIf="tituloSaldo == 'Saldo'" class="fa fa-eye-slash" (click)="verSaldoReal()"></i>
-                        </h5>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    
-    
-    
-
-    <div class="col-4">
-        <div class="card o-hidden">
-            <div class="bg-saldo b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                    <div class="media-body"><span
-                        class="nombre-estado-cliente m-0"> Cuanto vas gastando </span>
-                        <h5 class="number-saldo mb-0 counter"
-                            CountTo="" from="0"
-                            duration="1">  {{formatDecimal(costo_total)}} {{moneda}}
-                        </h5>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-4">
-        <div class="card o-hidden">
-            <div class="bg-saldo b-r-4 card-body text-white">
-                <div class="media static-top-widget">
-                    <div class="media-body row ">
-                        <span class="nombre-estado-cliente m-0">Saldo del Mes</span>
-                        <h5 class="number-saldo mb-0 counter" CountTo="" from="0" duration="1">
-                             {{formatDecimal(saldo_mes)}} {{moneda}} <i  class="fa fa-pencil" (click)="editarSaldo()" ></i>
-
-                        </h5>
-                      
-                    </div>
-                   
-
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 
 <div id="mensaje-costo">
@@ -471,6 +310,8 @@
                                 <th class="text-center" scope="col">Estado</th>
                                 <th class="text-center" scope="col">Lanzamiento Programado</th>
                                 <th class="text-center" scope="col">Reporte</th>
+                                <th class="text-center" scope="col"  *ngIf="cancel_campaign_view" >Acción</th>
+
                             </tr>
                         </thead>
                         <tbody>
@@ -516,6 +357,18 @@
                                     </div>
 
                                 </td>
+
+
+                                <td class="text-center" *ngIf="cancel_campaign_view">
+                                    <button type="button" class="btn btn-primary-honda" (click)="desactivarCampaign(c.id, 'Cancelar')" *ngIf="c.status == 'Programada' || c.status == 'Creada' "> 
+                                        <span>Cancelar Envío <i class="fa fa-ban" aria-hidden="true"></i>  </span>
+                                    </button>
+  
+                                    <div *ngIf="c.status == 'Enviada' || c.status == 'Cancelada' || c.status == 'Cargando'" class="text-muted">
+                                        <i class="fa fa-info-circle" aria-hidden="true" ngbTooltip="No puedes realizar acciones en campañas enviadas o canceladas."></i>
+                                    </div>
+                                </td>
+
                             </tr>
                         </tbody>
                     </table>

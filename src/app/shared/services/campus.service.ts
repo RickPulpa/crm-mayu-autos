@@ -33,6 +33,7 @@ export class CampusService {
     if (!Array.isArray(this.list_of_campus)) {
       const data = new FormData()
       data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+      data.append('user_type_id', JSON.parse(localStorage.getItem("user")).user_type_id)
 
       if (JSON.parse(localStorage.user).user_type_id == 2) {
         data.append('tienda_id', localStorage.tienda_selected)

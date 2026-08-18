@@ -73,6 +73,7 @@
     "datatables.net-bs5": "^1.11.3",
     "date-fns": "^2.29.2",
     "feather-icons": "^4.29.0",
+    "file-saver": "^2.0.5",
     "firebase": "^9.9.3",
     "flatpickr": "^4.6.13",
     "font-awesome": "^4.7.0",
@@ -112,6 +113,7 @@
     "typescipt": "^1.0.0",
     "uniqid": "^5.4.0",
     "webrtc-adapter": "^8.2.0",
+    "xlsx": "^0.18.5",
     "zone.js": "~0.11.8"
   },
   "devDependencies": {

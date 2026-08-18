@@ -49,6 +49,8 @@
                     <div class="col-12">
                         <h5><u>Filtros</u></h5>
                     </div>
+
+
                     <div class="col-12 col-md-6">
                         <div class="form-group row">
                             <label class="col-sm-3 col-form-label">Fecha de
@@ -66,221 +68,392 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">¿Respondió llamada?</div>
-                            <ng-select [items]="default_values.respondio_llamada" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.respondio_llamada" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Estado del cliente</div>
-                            <ng-select [items]="default_values.estado_cliente" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.estado_cliente" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Modelo</div>
-                            <ng-select [items]="default_values.modelo" class="js-example-basic-multiple" placeholder=""
-                                [(ngModel)]="filtros.modelo" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Concesionarios</div>
-                            <ng-select [items]="default_values.tiendas" class="js-example-basic-multiple" bindValue="id"
-                                bindLabel="name" [(ngModel)]="filtros.tiendas" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
 
-                    <!-- Cambio -->
-
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Seleccione plataforma</div>
-                            <ng-select [items]="default_values.plataforma" [multiple]="true" bindLabel="name" [closeOnSelect]="false" bindValue="id" [(ngModel)]="filtros.plataforma">
-                                <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
-                                  <div>
-                                    <input (change)="toggleSelectPlataforma(item, $event.target.checked)" id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
-                                    {{ item }}
-                                  </div>
-                                </ng-template>
-                              </ng-select>
-                        </div>
-                    </div>
-
-
-
-                  
-                  
-                  
-            
-                    
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Seleccione formulario (Landing)
+                    <ng-container *ngIf="audiencia.type == 'Recompra' || audiencia.type == 'Recompra Preferencial'">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Dealers</div>
+                                <ng-select [items]="default_values.tiendas_recompra" 
+                                    
+                                    class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.tienda_recompra" [multiple]="true">
+                                </ng-select>
                             </div>
-
-                            
-                            <ng-select [items]="default_values.fuente" class="js-example-basic-multiple" placeholder=""
-                                [(ngModel)]="filtros.fuente" [multiple]="true">
-                            </ng-select>
                         </div>
-                    </div>
-                    
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Tipo de filtro</div>
-                            <ng-select [items]="default_values.tipo_filtro" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.tipo_filtro" [multiple]="false">
-                            </ng-select>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Respuesta genérica</div>
-                            <ng-select [items]="default_values.respuestas_genericas" class="js-example-basic-multiple"
-                                bindValue="id" bindLabel="name" [(ngModel)]="filtros.respuestas_genericas"
-                                [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">Solo documentos válidos</div>
-                            <ng-select [items]="default_values.doc" class="js-example-basic-multiple"
-                                bindValue="id" bindLabel="name" [(ngModel)]="filtros.doc"
-                                [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-
-
-
-                    <div class="col-12">
-                        <h5><u>Filtros UTMS</u></h5>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">UTM Source</div>
-                            <ng-select [items]="default_values.utm_source" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.utm_source" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">UTM Medium</div>
-                            <ng-select [items]="default_values.utm_medium" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.utm_medium" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">UTM Campaign</div>
-                            <ng-select [items]="default_values.utm_campaign" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.utm_campaign" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <div class="col-form-label">UTM Term/Content</div>
-                            <ng-select [items]="default_values.utm_term" class="js-example-basic-multiple"
-                                placeholder="" [(ngModel)]="filtros.utm_term" [multiple]="true">
-                            </ng-select>
-                        </div>
-                    </div>
-
-
-                    <div class="col-12">
-                        <h5><u>Filtros adicionales</u></h5>
 
                         <div class="col-12 col-md-6">
                             <div class="form-group">
-                                <div class="media">
-                                    <label class="col-form-label m-r-10">Quitar Leads de RMKT, Recompra y SMS de este mes</label>
-                                    <div class="media-body text-end icon-state">
-                                        <label class="switch">
-                                            <input [value]="default_values.rmkt"
-                                                [(ngModel)]="filtros.rmkt" type="checkbox"><span
-                                                class="switch-state"></span>
-                                        </label>
-                                    </div>
+                                <div class="col-form-label">Modelo cliente</div>
+                                <ng-select [items]="default_values.modelo_recompra" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.modelo_recompra" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Cantidad total de vehículos</div>
+                                <ng-select [items]="cantidades_vehiculos" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.cantidades_vehiculos" [multiple]="true">
+                                </ng-select>
+                            </div>        
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Último modelo Honda del cliente</div>
+                                <ng-select [items]="default_values.modelo_recompra" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.ultimo_modelo_recompra" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="inputTiempo" class="col-form-label">Ingrese tiempos de compra (en años):</label>
+                            <div class="form-group row">
+                                <div class="col-10">
+                                    <input id="inputTiempo" class="form-control" type="number" [(ngModel)]="nuevoTiempoGrupoCompra" placeholder="Ej: 5">
+                                </div>
+                                <div class="col-2 text-center">
+                                    <button class="btn btn-secondary w-100" (click)="agregarTiempoGrupoCompra()"> + </button>
                                 </div>
                             </div>
                         </div>
-
-
-
+                        
                         <div class="col-12 col-md-6">
-                            <div class="form-group">
-                                <div class="media">
-                                    <label class="col-form-label m-r-10">¿Es
-                                        financiamiento?</label>
-                                    <div class="media-body text-end icon-state">
-                                        <label class="switch">
-                                            <input [value]="default_values.financiamiento"
-                                                [(ngModel)]="filtros.financiamiento" type="checkbox"><span
-                                                class="switch-state"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
+                            <label for="selectTiempo" class="col-form-label">Años de Compra:</label>
+                            <ng-select id="selectTiempo" [items]="grupoComprasSeleccionados"
+                                       [(ngModel)]="filtros.grupo_compra"
+                                       [multiple]="true"
+                                       (change)="actualizarSeleccionVenta($event)"
+                                       class="js-example-basic-multiple"
+                                       placeholder="Tiempos Ingresados...">
+                            </ng-select>
+                            <small class="text-muted d-block mt-2">Desenmarque la seleccion de los elementos para eliminarlos de la lista.</small>
                         </div>
 
-                        <!-- Ternminos y condiciones -->
-
-                        <div class="col-12 col-md-6">
-                            <div class="form-group">
-                                <div class="media">
-                                    <label class="col-form-label m-r-10">¿Aceptó Política de Privacidad de datos?</label>
-                                    <div class="media-body text-end icon-state">
-                                        <label class="switch">
-                                            <input [value]="default_values.politica"
-                                                [(ngModel)]="filtros.politica" type="checkbox"><span
-                                                class="switch-state"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Datos -->
-
-                        <div class="col-12 col-md-6">
-                            <div class="form-group">
-                                <div class="media">
-                                    <label class="col-form-label m-r-10">¿Aceptó Fines Adicionales?</label>
-                                    <div class="media-body text-end icon-state">
-                                        <label class="switch">
-                                            <input [value]="default_values.datos"
-                                                [(ngModel)]="filtros.datos" type="checkbox"><span
-                                                class="switch-state"></span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6">
-                            <div class="form-group">
+                        <div class="col-12 col-md-12">
+                            <div class="col-12 col-md-6">
                                 <div class="form-group">
-                                    <div class="col-form-label">Por texto</div>
-                                    <input class="form-control" type="text" [(ngModel)]="filtros.texto" placeholder="">
+                                    <div class="form-group">
+                                        <div class="col-form-label">Por texto</div>
+                                        <input class="form-control" type="text" [(ngModel)]="filtros.texto" placeholder="">
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+
+                        
+                        
+                          
+                    </ng-container>
+
+                    <ng-container *ngIf="audiencia.type != 'Recompra' && audiencia.type != 'Recompra Preferencial'">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">¿Respondió llamada?</div>
+                                <ng-select [items]="default_values.respondio_llamada" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.respondio_llamada" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Estado del cliente</div>
+                                <ng-select [items]="default_values.estado_cliente" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.estado_cliente" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Modelo</div>
+                                <ng-select [items]="default_values.modelo" class="js-example-basic-multiple" placeholder=""
+                                    [(ngModel)]="filtros.modelo" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Concesionarios</div>
+                                <ng-select [items]="default_values.tiendas" class="js-example-basic-multiple" bindValue="id"
+                                    bindLabel="name" [(ngModel)]="filtros.tiendas" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+    
+                        <!-- Cambio -->
+    
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Seleccione plataforma</div>
+                                <ng-select [items]="default_values.plataforma" [multiple]="true" bindLabel="name" [closeOnSelect]="false" bindValue="id" [(ngModel)]="filtros.plataforma">
+                                    <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
+                                      <div>
+                                        <input (change)="toggleSelectPlataforma(item, $event.target.checked)" id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
+                                        {{ item }}
+                                      </div>
+                                    </ng-template>
+                                  </ng-select>
+                            </div>
+                        </div>
+                      
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Seleccione formulario (Landing)
+                                </div>
+    
+                                
+                                <ng-select [items]="default_values.fuente" class="js-example-basic-multiple" placeholder=""
+                                    [(ngModel)]="filtros.fuente" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Tipo de filtro</div>
+                                <ng-select [items]="default_values.tipo_filtro" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.tipo_filtro" [multiple]="false">
+                                </ng-select>
+                            </div>
+                        </div>
+    
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Respuesta genérica</div>
+                                <ng-select [items]="default_values.respuestas_genericas" class="js-example-basic-multiple"
+                                    bindValue="id" bindLabel="name" [(ngModel)]="filtros.respuestas_genericas"
+                                    [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+    
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Solo documentos válidos</div>
+                                <ng-select [items]="default_values.doc" class="js-example-basic-multiple"
+                                    bindValue="id" bindLabel="name" [(ngModel)]="filtros.doc"
+                                    [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+    
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Excluir a las personas que hayan sido contactadas mediante campañas</div>
+                                <ng-select [items]="default_values.campaign" bindValue="id" bindLabel="name" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.campanasAperturadas" [multiple]="true">
+                                </ng-select>
+                            </div>        
+                        </div>
+     
+                        <div class="col-12 col-md-6">
+                            <label for="inputTiempo" class="col-form-label">Ingrese tiempos de Primer Lead (en meses):</label>
+                            <div class="form-group row">
+                                <div class="col-10">
+                                    <input id="inputTiempo" class="form-control" type="number" [(ngModel)]="nuevoTiempo" placeholder="Ej: 6">
+                                </div>
+                                <div class="col-2 text-center">
+                                    <button class="btn btn-secondary w-100" (click)="agregarTiempo()"> + </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 col-md-6">
+                            <label for="selectTiempo" class="col-form-label">Tiempos Primer Lead:</label>
+                            <ng-select id="selectTiempo" [items]="mesesSeleccionados"
+                                       [(ngModel)]="filtros.tiempoPrimerLead"
+                                       [multiple]="true"
+                                       (change)="actualizarSeleccion($event)"
+                                       class="js-example-basic-multiple"
+                                       placeholder="Tiempos Ingresados...">
+                            </ng-select>
+                            <small class="text-muted d-block mt-2">Desenmarque la seleccion de los elementos para eliminarlos de la lista.</small>
+                        </div>
+                        
+                          
+                        
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">Cantidad total de leads</div>
+                                <ng-select [items]="cantidades_leads" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.cantidadLeads" [multiple]="true">
+                                </ng-select>
+                            </div>        
+                        </div>
+                      
+                        <div class="col-12">
+                            <h5><u>Filtros UTMS</u></h5>
+                        </div>
+    
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">UTM Source</div>
+                                <ng-select [items]="default_values.utm_source" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.utm_source" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">UTM Medium</div>
+                                <ng-select [items]="default_values.utm_medium" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.utm_medium" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">UTM Campaign</div>
+                                <ng-select [items]="default_values.utm_campaign" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.utm_campaign" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <div class="col-form-label">UTM Term/Content</div>
+                                <ng-select [items]="default_values.utm_term" class="js-example-basic-multiple"
+                                    placeholder="" [(ngModel)]="filtros.utm_term" [multiple]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+    
+    
+                        <div class="col-12">
+                            <h5><u>Filtros adicionales</u></h5>
+    
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">Quitar Leads de RMKT, Recompra y SMS de este mes</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.rmkt"
+                                                    [(ngModel)]="filtros.rmkt" type="checkbox"><span
+                                                    class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+    
+    
+    
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">¿Es
+                                            financiamiento?</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.financiamiento"
+                                                    [(ngModel)]="filtros.financiamiento" type="checkbox"><span
+                                                    class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <!-- Ternminos y condiciones -->
+    
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">¿Aceptó Política de Privacidad de datos?</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.politica"
+                                                    [(ngModel)]="filtros.politica" type="checkbox"><span
+                                                    class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Datos -->
+    
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">¿Aceptó Fines Adicionales?</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.datos"
+                                                    [(ngModel)]="filtros.datos" type="checkbox"><span
+                                                    class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <!-- Aceptó Información Sobre Producto -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">¿Aceptó Información Sobre Producto?</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.info_producto"
+                                                    [(ngModel)]="filtros.info_producto" type="checkbox">
+                                                <span class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Aceptó Envío de Publicidad -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">¿Aceptó Envío de Publicidad?</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.publicidad"
+                                                    [(ngModel)]="filtros.publicidad" type="checkbox">
+                                                <span class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Aceptó Perfilamiento -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="media">
+                                        <label class="col-form-label m-r-10">¿Aceptó Perfilamiento?</label>
+                                        <div class="media-body text-end icon-state">
+                                            <label class="switch">
+                                                <input [value]="default_values.perfilamiento"
+                                                    [(ngModel)]="filtros.perfilamiento" type="checkbox">
+                                                <span class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="form-group">
+                                        <div class="col-form-label">Por texto</div>
+                                        <input class="form-control" type="text" [(ngModel)]="filtros.texto" placeholder="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </ng-container>
+
+
+
                     <div class="col-12 col-md-6 div-button_filter">
                         <button id="make_filter" type="button" class="btn btn-primary" (click)="rerender()"
                             [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample"
@@ -289,35 +462,65 @@
                         </button>
                     </div>
                 </div>
+
                 <div class="row" id="result" *ngIf="leads.length > 0">
                     <h5>En total existen: {{total_filtered}} registro(s) en el criterio filtrado.</h5>
                     <hr>
                     <br>
                     <h6>Data de muestra <small>(últimos 10 registros)</small>:</h6>
-                    <table class="table table-concesionarios">
-                        <thead>
-                            <tr>
-                                <th scope="col">Nombre</th>
-                                <th scope="col">Correo electrónico</th>
-                                <th scope="col">Celular</th>
 
-                                <th scope="col">Fecha del lead</th>
-                                <th scope="col">Modelo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let lead of leads">
-                                <th scope="row">{{lead.nombres}}</th>
-                                <td>{{lead.correo_electronico}}</td>
-                                <td>{{lead.celular}}</td>
-                                <td>{{lead.created_time}}</td>
-                                <td>{{lead.modelo}}</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <ng-container *ngIf="audiencia.type == 'Recompra' || audiencia.type == 'Recompra Preferencial'">
+                        <table class="table table-concesionarios">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Correo electrónico</th>
+                                    <th scope="col">Celular</th>
+    
+                                    <th scope="col">Fecha de Venta</th>
+                                    <th scope="col">Modelo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let lead of leads">
+                                    <th scope="row">{{lead.cliente}}</th>
+                                    <td>{{lead.correo}}</td>
+                                    <td>{{lead.telefono}}</td>
+                                    <td>{{lead.fecha}}</td>
+                                    <td>{{lead.modelo}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </ng-container>
+                    
+                    <ng-container *ngIf="audiencia.type != 'Recompra' && audiencia.type != 'Recompra Preferencial'">
+                        <table class="table table-concesionarios">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Correo electrónico</th>
+                                    <th scope="col">Celular</th>
+    
+                                    <th scope="col">Fecha del lead</th>
+                                    <th scope="col">Modelo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let lead of leads">
+                                    <th scope="row">{{lead.nombres}}</th>
+                                    <td>{{lead.correo_electronico}}</td>
+                                    <td>{{lead.celular}}</td>
+                                    <td>{{lead.created_time}}</td>
+                                    <td>{{lead.modelo}}</td>
+                                </tr>
+                            </tbody>
+                        </table>  
+                    </ng-container>
+                    
+                    
                     <hr>
 
-                    <div class="row" *ngIf="audiencia.type == 'Remarketing'">
+                    <div class="row" *ngIf="audiencia.type == 'Remarketing' || audiencia.type == 'Remarketing Preferencial' ">
                         <h6>Rangos de fechas:</h6>
                         <br>
                         <table class="table table-concesionarios">
@@ -343,7 +546,34 @@
      
                     </div>
 
-                    <div class="row" *ngIf="audiencia.type == 'Remarketing' || audiencia.type == 'Referidos'">
+                    <div class="row m-5" *ngIf="audiencia.type == 'Recompra' || audiencia.type == 'Recompra Preferencial'">
+
+                        <h6 class="m-t-5">Tienda</h6>
+                        <table class="table table-concesionarios">
+                            <thead>
+                                <tr>
+                                    <th>Tienda</th>
+                                    <th>Dealer a comunicar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let dealer of dealers; let i = index;">
+                                    <td>{{dealer.dealer_nombre}}</td>
+                                    <td>
+                                        <ng-select [items]="posiblesDealers" class="js-example-basic-multiple"
+                                            bindValue="id" bindLabel="name" placeholder=""
+                                            [(ngModel)]="dealer.dealer_elegido">
+                                        </ng-select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+
+                    </div>
+
+                    <div class="row m-5" *ngIf="audiencia.type == 'Recompra' || audiencia.type == 'Recompra Preferencial' || audiencia.type == 'Remarketing' || audiencia.type == 'Remarketing Preferencial' || audiencia.type == 'Referidos'">
 
                         <h6 class="m-t-5">Modelos de comunicación</h6>
                         <table class="table table-concesionarios">
@@ -374,8 +604,13 @@
                     <button (click)="generar_audiencia()" [attr.disabled]="buttonGenerarAudiencia ? '' : null"
                         class="btn btn-success">Generar audiencia
                         ({{total_filtered}}
-                        registros)</button>
+                        registros)
+                    </button>
                 </div>
+
+                
+
+                
             </div>
         </div>
     </div>

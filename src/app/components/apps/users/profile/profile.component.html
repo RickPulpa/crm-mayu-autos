@@ -1,4 +1,4 @@
-<app-breadcrumb [title]="'Profile'" [items]="['Apps', 'User']" [active_item]="'Profile'"></app-breadcrumb>
+<app-breadcrumb [title]="'Perfil'" [items]="['Usuario']" [active_item]="'Perfil'"></app-breadcrumb>
 <!-- Container-fluid starts-->
 <div class="container-fluid">
   <div class="user-profile">
@@ -8,9 +8,15 @@
         <div class="card hovercard text-center">
           <div class="cardheader"></div>
           <div class="user-image">
-            <div class="avatar"><img alt="" [src]="url? url:'assets/images/user/1.jpg'"></div>
+
+            <div class="avatar"><img alt="" [src]="url? url:'assets/images/user/avatar.png'"></div>
+            <div class="icon-wrapper">
+              <i class="icofont icofont-pencil-alt-5" (click)="editName()" ></i>
+            </div>
+            <!--
             <div class="icon-wrapper"><i class="icofont icofont-pencil-alt-5"><input class="upload" type="file"
                   (change)="readUrl($event)" /></i></div>
+                   -->
           </div>
           <div class="info">
             <div class="row">
@@ -18,22 +24,49 @@
                 <div class="row">
                   <div class="col-md-6">
                     <div class="ttl-info text-start">
-                      <h6><i class="fa fa-envelope"></i>   Email</h6><span>Marekjecno@yahoo.com</span>
+                      <h6><i class="fa fa-envelope"></i>  Email</h6><span>{{user.email}}</span>
                     </div>
                   </div>
-                  <div class="col-md-6">
-                    <div class="ttl-info text-start">
-                      <h6><i class="fa fa-calendar"></i>   BOD</h6><span>02 January 1988</span>
-                    </div>
-                  </div>
+                 
                 </div>
               </div>
+           
               <div class="col-sm-12 col-lg-4 order-sm-0 order-xl-1">
                 <div class="user-designation">
-                  <div class="title"><a target="_blank" href="/user/profile">Mark jecno</a></div>
-                  <div class="desc mt-2">designer</div>
+                  <div class="title">
+                    <a *ngIf="!isEditing" target="_blank" href="/user/profile">{{ user.name }} {{ user.last_name }}</a>
+                    
+                <!-- Inputs para editar -->
+                <div *ngIf="isEditing" class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="desc mt-2" for="name">Nombre:</label>
+                      <input id="name" type="text" [(ngModel)]="editableUser.name" class="form-control" placeholder="Ingrese el nombre">
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="desc mt-2" for="last_name">Apellido:</label>
+                      <input id="last_name" type="text" [(ngModel)]="editableUser.last_name" class="form-control" placeholder="Ingrese el apellido">
+                    </div>
+                  </div>
+                </div>
+
+
+
+                  </div>
+              
+                  <div *ngFor="let rol of roles" class="desc mt-2">{{ rol.tipo_usuario }}</div>
+              
+                  <!-- Botones -->
+                  <button *ngIf="isEditing" class="btn btn-success m-2" (click)="saveName()">Guardar</button>
+                  <button *ngIf="isEditing" class="btn btn-secondary m-2" (click)="cancelEdit()">Cancelar</button>
                 </div>
               </div>
+              
+
+              <!--
               <div class="col-sm-6 col-lg-4 order-sm-2 order-xl-2">
                 <div class="row">
                   <div class="col-md-6">
@@ -48,8 +81,38 @@
                   </div>
                 </div>
               </div>
+               -->
             </div>
             <hr>
+
+            <!-- Botón para mostrar los campos de resetear contraseña -->
+            <button *ngIf="!isResettingPassword" class="btn btn-warning mt-3" (click)="resetPassword()">Resetear Contraseña</button>
+
+            <!-- Campos para cambiar la contraseña -->
+            <div *ngIf="isResettingPassword" class="row mt-3">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="desc mt-2" for="old_password">Ingrese Contraseña Antigua:</label>
+                  <input id="old_password" type="text" [(ngModel)]="password.old" class="form-control" placeholder="Contraseña antigua">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="desc mt-2" for="new_password">Ingrese Nueva Contraseña:</label>
+                  <input id="new_password" type="text" [(ngModel)]="password.new" class="form-control" placeholder="Nueva contraseña">
+                </div>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="col-12 mt-3">
+                <button class="btn btn-success m-2" (click)="savePassword()">Guardar</button>
+                <button class="btn btn-secondary m-2" (click)="cancelReset()">Cancelar</button>
+              </div>
+            </div>
+
+
+            <!--
             <div class="social-media">
               <ul class="list-inline">
                 <li class="list-inline-item"><a href="https://www.facebook.com/"><i class="fa fa-facebook"></i></a></li>
@@ -59,6 +122,7 @@
                 <li class="list-inline-item"><a href="https://dashboard.rss.com/auth/sign-in/"><i class="fa fa-rss"></i></a></li>
               </ul>
             </div>
+             
             <div class="follow">
               <div class="row">
                 <div class="col-6 text-md-end border-end">
@@ -70,12 +134,13 @@
                 </div>
               </div>
             </div>
+            -->
           </div>
         </div>
       </div>
       <!-- user profile first-style end-->
       <!-- user profile second-style start-->
-      <div class="col-sm-12">
+      <!-- <div class="col-sm-12">
         <div class="card">
           <div class="profile-img-style">
             <div class="row">
@@ -117,10 +182,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <!-- user profile second-style end-->
       <!-- user profile third-style start-->
-      <div class="col-sm-12">
+      <!-- <div class="col-sm-12">
         <div class="card">
           <div class="profile-img-style">
             <div class="row">
@@ -165,10 +230,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <!-- user profile third-style end-->
       <!-- user profile fourth-style start-->
-      <div class="col-sm-12">
+      <!-- <div class="col-sm-12">
         <div class="card">
           <div class="profile-img-style">
             <div class="row">
@@ -209,10 +274,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <!-- user profile fourth-style end-->
       <!-- user profile fifth-style start-->
-      <div class="col-sm-12">
+      <!--<div class="col-sm-12">
         <div class="card">
           <div class="profile-img-style">
             <div class="row">
@@ -261,7 +326,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <!-- user profile fifth-style end-->
     </div>
   </div>

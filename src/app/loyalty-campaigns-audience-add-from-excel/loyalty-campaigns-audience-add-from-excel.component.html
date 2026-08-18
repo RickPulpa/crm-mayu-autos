@@ -16,6 +16,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="col-12 col-md-6">
                         <div class="form-group row">
                             <label class="col-sm-3 col-form-label">Tipo de audiencia</label>
@@ -26,6 +27,24 @@
                             </div>
                         </div>
                     </div>
+
+                    <div *ngIf="audiencia.type == 'Bienvenida'" class="col-12 col-md-6">
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Tipo de Audiencia Bienvenida</label>
+                            <div class="col-sm-9">
+                                <ng-select 
+                                    [items]="['Regular', 'Híbrida']" 
+                                    class="js-example-basic-multiple" 
+                                    placeholder="Seleccione un tipo"
+                                    [(ngModel)]="audiencia.subtype">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+
+                    
                 </div>
 
                 <br>

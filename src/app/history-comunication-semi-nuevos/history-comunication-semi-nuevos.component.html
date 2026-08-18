@@ -1,0 +1,70 @@
+<app-breadcrumb [title]="'Historial de comunicaciones'" [items]="['Registros']" [active_item]="'Whatsapp'">
+</app-breadcrumb>
+<div class="go-back">
+    <a (click)="go_back()"><i class="fa fa-arrow-circle-left"></i></a>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col call-chat-body">
+     
+            <div class="card">
+                <div class="card-header bg-danger">
+                    <h5 class="text-uppercase"><i class="icofont icofont-ui-call"></i> Llamadas telefónicas ({{calls.length}})</h5>
+             
+                </div>
+                <div class="card-body" *ngIf="calls.length > 0">
+                    <ul class="list-group list-group-calls">
+                        <li (click)="show_info_call(call.id)" *ngFor="let call of calls"
+                            class="list-group-item d-flex justify-content-between align-items-center">Llamada hecha el:
+                            {{call.created_time}}<span
+                                class="badge badge-primary counter digits">{{call.diferencia_segundos ? call.diferencia_segundos  : 0}} segundos</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body" *ngIf="calls.length == 0">
+                    <b>No se encontraron llamadas telefónicas.</b>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-success">
+                    <h5 class="text-uppercase"><i class="icofont icofont-ui-message"></i> Mensajes ({{messages.length}})</h5>
+             
+                </div>
+                <div class="card-body" *ngIf="messages.length > 0">
+                    <ul class="list-group list-group-calls">
+                        <li (click)="show_info_call(message.id)" *ngFor="let message of messages"
+                            class="list-group-item d-flex justify-content-between align-items-center">Comunicación:
+                            {{message.created_time}}<span
+                                class="badge bg-success counter digits"> Mostrar </span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body" *ngIf="messages.length == 0">
+                    <b>No se encontraron Comunicaciones.</b>
+                </div>
+            </div>
+
+            <!-- 
+            <div class="card">
+                <div class="card-header bg-dark">
+                    <h5 class="text-uppercase"><i class="fa fa-envelope"></i> Correo electrónico</h5>
+                </div>
+                <div class="card-body" *ngIf="mails.length > 0">
+                    <ul class="list-group list-group-calls">
+                        <li (click)="show_info_mail(mail.id)" *ngFor="let mail of mails"
+                            class="list-group-item d-flex justify-content-between align-items-center">
+                            Asunto: {{mail.body.mailing_asunto}}
+                            <span class="badge badge-dark counter digits">{{mail.created_time}}</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body" *ngIf="mails.length == 0">
+                    <b>No se encontraron correos electrónicos enviados.</b>
+                </div>
+            </div>
+            -->
+        </div>
+    </div>
+</div>
+<!-- Container-fluid Ends -->

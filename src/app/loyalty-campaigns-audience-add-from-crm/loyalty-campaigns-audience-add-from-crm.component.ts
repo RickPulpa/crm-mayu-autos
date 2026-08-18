@@ -6,6 +6,7 @@ import { AudienceService } from '../shared/services/audience.service';
 import { Router, ActivatedRoute } from '@angular/router';
 
 import Swal from 'sweetalert2';
+import { Console } from 'console';
 
 
 @Component({
@@ -38,6 +39,8 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   modelosComunicacion = []
   posiblesModelos = []
 
+  dealers = []
+  posiblesDealers = []
 
   rangosFecha = [
     {
@@ -102,9 +105,17 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       "Email Marketing", "Whatsapp", "SMS"
     ]
     this.audienciaType = [
-      'Remarketing', 'Recompra', 'Encuesta', 'Referidos', 'Planning', 'Invitaciones'
+      'Remarketing', 'Recompra', 'Remarketing Preferencial', 'Recompra Preferencial', 'Encuesta', 'Referidos', 'Planning', 'Marketing'
     ]
   }
+
+  cantidades_leads = [
+    '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Más de 10 leads'
+  ]
+
+  cantidades_vehiculos = [
+    '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'
+  ]
 
   async ngAfterViewInit() {
     const res = <any>await this.leadService.lead_service_init_general()
@@ -127,7 +138,7 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
         this.titulo = 'Generar audiencia por Whatsapp'
         this.audiencia_type = 'Whatsapp'
 
-      } if (currentPath.includes('audiencias-sms')) {
+      } else if (currentPath.includes('audiencias-sms')) {
 
         this.titulo = 'Generar audiencia por SMS'
         this.audiencia_type = 'SMS'
@@ -143,22 +154,60 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
   }
 
   rerender(): void {
-
     this.buttonFiltrarTexto = `Cargando...`
-    console.log('clickeo filtros : ', this.filtros)
     this.make_filter()
   }
 
   generateModeloComunicacionForRemarketing() {
-    var new_modelo_comunicacion = []
+    var new_modelo_comunicacion = [];
+  
     this.modelosComunicacion.forEach(modeloComu => {
-      new_modelo_comunicacion.push({ ...modeloComu, 'modelo_comunicar': modeloComu.modelo })
+      let modelo_encontrado = "";
+      
+      let modelo_ingresado = modeloComu.modelo;
+
+      const equivalente = this.default_values.equivalentes_modelos.find(eq => eq.modelo === modeloComu.modelo);
+      if (equivalente) {
+        modelo_ingresado = equivalente.modelo_sistema;
+      }
+
+      const existeModelo = this.posiblesModelos.some(posible => posible.name === modelo_ingresado);
+
+      if (existeModelo) {
+         modelo_encontrado = modelo_ingresado;
+      } 
+
+      new_modelo_comunicacion.push({ ...modeloComu, 'modelo_comunicar': modelo_encontrado });
+
     });
-
-
+    
     this.modelosComunicacion = new_modelo_comunicacion
-    console.log('modelosComunicacion', this.modelosComunicacion)
+
   }
+
+  
+  generateDealerComunicacion() {
+    const dealers = [];
+  
+    this.dealers.forEach(dealer => {
+      console.log(dealer);
+      console.log(this.posiblesDealers);
+
+      var dealerId = "";
+      const equivalente = this.default_values.equivalentes_tiendas.find(eq => eq.tienda == dealer.dealer_nombre);
+
+      if (equivalente) {
+        dealerId = equivalente.concesionario_id;
+      }
+      
+      dealers.push({ ...dealer, dealer_elegido: dealerId });
+    });
+    
+    this.dealers = dealers;
+
+    console.log(this.dealers);
+}
+
 
   async make_filter() {
     this.filtros.start = 1
@@ -171,14 +220,30 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
 
     if(this.filtros.politica){
-      this.filtros.politica = ["on", "si", "true"];
+      this.filtros.politica = ["on", "si", "true", "sí"];
     } 
 
     if(this.filtros.datos){
-      this.filtros.datos = ["on", "si", "true"];
+      this.filtros.datos = ["on", "si", "true", "sí"];
     } 
 
-    res = <any>await this.leadService.make_filter_for_audience(this.filtros)
+
+    if(this.filtros.info_producto){
+      this.filtros.info_producto = ["on", "si", "true", "sí"];
+    } 
+
+
+    if(this.filtros.publicidad){
+      this.filtros.publicidad = ["on", "si", "true", "sí"];
+    } 
+
+
+       if(this.filtros.perfilamiento){
+      this.filtros.perfilamiento = ["on", "si", "true", "sí"];
+    } 
+
+
+    res = <any>await this.leadService.make_filter_for_audience(this.filtros, this.audiencia.type )
 
 
     Swal.close()
@@ -188,11 +253,16 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
       this.audiencia.filtros = this.filtros
 
 
-      if (["Remarketing", "Planning", "Invitaciones", "Referidos"].includes(this.audiencia.type)) {
+      if (["Recompra", "Recompra Preferencial", "Remarketing", "Remarketing Preferencial", "Planning", "Marketing", "Referidos"].includes(this.audiencia.type)) {
         this.modelosComunicacion = res.modelos
         this.posiblesModelos = res.posiblesModelos
-        console.log(this.posiblesModelos)
+
+        this.dealers = res.dealers;
+        this.posiblesDealers = res.posibles_dealers;
+     
+
         this.generateModeloComunicacionForRemarketing()
+        this.generateDealerComunicacion();
       }
 
       console.log(res.detallado_leads)
@@ -210,10 +280,53 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     const res = await this.validation()
   }
 
+  nuevoTiempo: number | null = null;
+  nuevoTiempoGrupoCompra: number | null = null;
+
+  mesesSeleccionados: number[] = []; // Array de números
+  grupoComprasSeleccionados: number[] = []; // Array de números
+
+  agregarTiempo() {
+    if (this.nuevoTiempo !== null) {
+      console.log(this.nuevoTiempo);
+      if (!this.mesesSeleccionados.includes(this.nuevoTiempo)) {
+        this.mesesSeleccionados = [...this.mesesSeleccionados, this.nuevoTiempo];
+      }
+      console.log(this.mesesSeleccionados);
+  
+      this.nuevoTiempo = null;
+      this.filtros.tiempoPrimerLead = this.mesesSeleccionados;
+    }
+  }
+
+  agregarTiempoGrupoCompra() {
+    if (this.nuevoTiempoGrupoCompra !== null) {
+      if (!this.grupoComprasSeleccionados.includes(this.nuevoTiempoGrupoCompra)) {
+        this.grupoComprasSeleccionados = [...this.grupoComprasSeleccionados, this.nuevoTiempoGrupoCompra];
+      }
+  
+      this.nuevoTiempoGrupoCompra = null;
+      this.filtros.grupo_compra = this.grupoComprasSeleccionados;
+    }
+  }
+
+
+  actualizarSeleccion(selecciones: number[]): void {
+    this.mesesSeleccionados = selecciones;
+    this.filtros.tiempoPrimerLead = this.mesesSeleccionados;
+
+  }
+
+  actualizarSeleccionVenta(selecciones: number[]): void {
+    this.grupoComprasSeleccionados = selecciones;
+    this.filtros.grupo_compra = this.grupoComprasSeleccionados;
+  }
+  
+
   async validation() {
     Swal.showLoading()
 
-    if (this.audiencia.type == "Remarketing") {
+    if (this.audiencia.type == "Remarketing" || this.audiencia.type == "Remarketing Preferencial") {
       if (!this.rangosFecha[0].finish_date) {
         Swal.fire('Debes elegir el criterio de rango de fechas', '', 'error')
         return null;
@@ -239,18 +352,22 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
 
   async generateAudience() {
 
-    if (this.audiencia.type == "Remarketing") {
+    if (this.audiencia.type == "Remarketing" || this.audiencia.type == "Remarketing Preferencial" ) {
       this.audiencia.rangos = this.rangosFecha
       this.audiencia.modelosComunicacion = this.modelosComunicacion
     } else if (this.audiencia.type == "Planning") {
       this.audiencia.modelosComunicacion = this.modelosComunicacion
-    } else if (this.audiencia.type == "Invitaciones") {
+    } else if (this.audiencia.type == "Marketing") {
       this.audiencia.modelosComunicacion = this.modelosComunicacion
-
-    }else if (this.audiencia.type == "Referidos") {
+    } else if (this.audiencia.type == "Referidos") {
       this.audiencia.modelosComunicacion = this.modelosComunicacion
+    } else if (this.audiencia.type == "Recompra" || "Recompra Preferencial") {
+      this.audiencia.modelosComunicacion = this.modelosComunicacion
+      this.audiencia.dealers = this.dealers;
 
+      
     }
+
 
     let res: any; // Declarar res fuera de los bloques if
 
@@ -259,7 +376,6 @@ export class LoyaltyCampaignsAudienceAddFromCrmComponent implements AfterViewIni
     } else if (this.audiencia_type == 'SMS') {
       res = <any>await this.audienceService.generateAudienceSMS(this.audiencia)
    } else {
-      // EMAIL
       res = <any>await this.audienceService.generateAudience(this.audiencia)
     }  
 

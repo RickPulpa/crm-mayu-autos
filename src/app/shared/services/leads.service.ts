@@ -33,15 +33,19 @@ export class LeadsService {
   async make_filter(filters: any) {
     const data = new FormData()
     filters.jwt = JSON.parse(localStorage.getItem("user")).jwt
+    data.append('user_type_id', JSON.parse(localStorage.getItem("user")).user_type_id)
+
     data.append('data', JSON.stringify(filters))
     const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}LeadAPI/get_leads_test_general`, data))
     return response
   }
 
-  async make_filter_for_audience(filters: any) {
+  async make_filter_for_audience(filters: any, audiencia_type:string) {
     const data = new FormData()
     filters.jwt = JSON.parse(localStorage.getItem("user")).jwt
     data.append('data', JSON.stringify(filters))
+    data.append('type', audiencia_type )
+
     const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_leads_test_general`, data))
     return response
   }

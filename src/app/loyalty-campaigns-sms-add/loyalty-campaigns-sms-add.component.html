@@ -47,6 +47,10 @@
                             </div>
                         </div>
 
+              
+                        
+                          
+
                         <div class="col-12 col-md-6" *ngIf="campaign.type == 3">
                             <div class="form-group">
                                 <label for="">Seleccione la encuesta</label>
@@ -56,21 +60,77 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-12">
-                            <div class="form-group">
-                                <div class="media">
-                                    <label class="col-form-label m-r-10"> Campaña de Prueba </label>
-                                    <div class="media-body text-end icon-state">
-                                        <label class="switch">
-                                            <input [(ngModel)]="prueba" (change)="onPruebaChange($event)" type="checkbox"><span class="switch-state"></span>
-                                        </label>
+                        <div class="col-12 col-md-12 m-2"  *ngIf="campaign.type == 7" >
+
+                            <hr>
+
+                            <h5> Almacenamiento de campaña Marketing </h5>
+
+                            <div class="row mt-3 mb-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                      <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <label class="mb-0">Dónde guardar los registros de la campaña</label>
+                                        <button (click)="crear_bbdd()" type="button" class="btn btn-danger btn-sm">Nuevo +</button>
+                                      </div>
+                                      <ng-select [(ngModel)]="campaign.bbdd" (change)="select_bbdd($event)" bindValue="id" bindLabel="nombre" [items]="bbdds" class="js-example-basic-multiple">
+                                      </ng-select>
                                     </div>
                                 </div>
+        
+                                
+                                <div class="col-12 col-md-6" >
+                                    <div class="form-group">
+    
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="mb-0">Concesionarios autorizados para ver los registros                                        </label>
+                                            <button *ngIf="dealers.length > 0"  (click)="guardarSeleccion()" type="button" class="btn btn-danger btn-sm">
+                                                Guardar
+                                              </button>
+                                        </div>
+    
+                                      
+                                      <!-- Desactivamos el ng-select si campaign.bbdd no está seleccionado -->
+                                      <ng-select 
+                                        [multiple]="true"
+                                        bindValue="id" 
+                                        bindLabel="name"
+                                        [items]="dealers" 
+                                        [(ngModel)]="selectedDealers" 
+                                        class="js-example-basic-multiple"
+                                        [disabled]="!campaign.bbdd"> <!-- Desactivar si no hay base de datos seleccionada -->
+                                      </ng-select>
+                                      
+                                      
+                                    </div>
+                                </div>
+
+                                <hr>
+
                             </div>
+
+                           
+
+                        </div>
+
+
+                        <div class="col-12 col-md-12">
+                            <div class="col-12 col-md-6">
+
+
+                                <div class="media-body icon-state">
+                                    <label class="switch">
+                                        <input [(ngModel)]="prueba" (change)="onPruebaChange($event)" type="checkbox">
+                                        <span class="switch-state"></span>
+                                    </label>
+                                    <label class="col-form-label m-r-10">Campaña de Prueba</label>
+                                </div>
+
+                            </div>    
                         </div>
                         
                         
-                        <div class="media-body icon-state">
+                        <div class="media-body icon-state mt-3 ">
                             <label class="switch">
                                 <input [(ngModel)]="asunto_dinamico" (change)="onAsuntoDinamicoChange($event)" type="checkbox">
                                 <span class="switch-state"></span>
@@ -219,6 +279,24 @@
                                                                 <input class="form-control"
                                                                         type="text" 
                                                                         [(ngModel)]="merges[i].link" 
+                                                                        (ngModelChange)="pre_validate_merges()" 
+                                                                        placeholder="">
+    
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+    
+                                                <div class="form-group" *ngIf="merges[i].type == 15">
+                                                    <div class="row">
+                                                        <div class="form-group row">
+                                                            <label class="col-12 col-md-12"
+                                                                for=""><u><b> Ingrese Texto </b></u>
+                                                            </label>
+                                                            <div class="col-12 col-md-9">
+                                                                <input class="form-control"
+                                                                        type="text" 
+                                                                        [(ngModel)]="merges[i].texto" 
                                                                         (ngModelChange)="pre_validate_merges()" 
                                                                         placeholder="">
     

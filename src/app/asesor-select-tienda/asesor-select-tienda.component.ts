@@ -28,6 +28,8 @@ export class AsesorSelectTiendaComponent implements OnInit {
   async ngOnInit() {
     const data = new FormData()
     data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+    data.append('user_type_id', JSON.parse(localStorage.getItem("user")).user_type_id )
+
     const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}ClientAPI/get_campus_assigned_by_user_id`, data))
     if(response.success){
       this.tiendas = response.campus

@@ -11,10 +11,25 @@ export class CampaignService {
 
     constructor(private http: HttpClient) { }
 
-    async campaign_service_init_general() {
+    async actualizarCantidad(modelo_id, modelo_cantidad, fecha, tipo) {
 
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('modelo_id', modelo_id)
+        data.append('modelo_cantidad', modelo_cantidad)
+        data.append('fecha', fecha)
+        data.append('tipo', tipo)
+
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/insert_proyectado_mes`, data))
+        return response
+    }
+
+    async campaign_service_init_general(type) {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt);
+        data.append('type', type)
+
         const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_payload_init_general`, data))
         return response
       }
@@ -49,7 +64,20 @@ export class CampaignService {
         return response
     }
 
+    // WhatsApp
+    
+    async campaign_service_gasto_whatsapp(filtros) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('filtros', JSON.stringify(filtros));
 
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_gasto_whatsapp`, data))
+        return response
+    } //
+
+
+
+    
 
     async campaign_service_saldo_whatsapp() {
 
@@ -75,6 +103,8 @@ export class CampaignService {
         const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/get_campaigns_by_filter`, data));
         return response
     }
+
+  
 
     async makeCampaign(campaign_data) {
         const data = new FormData()
@@ -109,6 +139,19 @@ export class CampaignService {
         data.append('tag', tag);
 
         const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/validar_tag_sms`, data))
+        return response
+    }
+
+    async desactivarCampaign(campaign_id, status, type) {
+
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('campaign_id', campaign_id);
+        data.append('status', status);
+
+        data.append('type', type);
+
+        const response = <any>await lastValueFrom(this.http.post(`${environment.url_api}CampaignAPI/desactivar_campaign`, data));
         return response
     }
 

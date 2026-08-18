@@ -37,6 +37,8 @@ import { NavService } from './services/nav.service';
 import { TableService } from './services/table.service';
 import { NgbdSortableHeader } from './directives/NgbdSortableHeader';
 import {DecimalPipe} from '@angular/common';
+import { RolChoiseComponent } from './components/rol-choise/rol-choise/rol-choise.component';
+import { RolComponent } from './components/header/rol/rol.component';
 
 @NgModule({
   declarations: [
@@ -62,7 +64,9 @@ import {DecimalPipe} from '@angular/common';
     CartComponent,
     MessageBoxComponent,
     MyAccountComponent,
-    NgbdSortableHeader
+    NgbdSortableHeader,
+    RolChoiseComponent,
+    RolComponent
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,21 @@
+.go-back {
+    font-size: 30px;
+    color: red;
+
+    a {
+        cursor: pointer;
+    }
+}
+
+.container-fluid {
+    margin-top: 25px;
+
+    .list-group-calls {
+        li {
+            cursor: pointer;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            font-size: 17px;
+        }
+    }
+}

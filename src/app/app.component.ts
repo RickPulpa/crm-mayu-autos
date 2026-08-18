@@ -49,6 +49,7 @@ export class AppComponent {
         localStorage.setItem('tienda_selected', response.tiendas[0].id)
         this.router.navigate(['/'])
       }else{
+        localStorage.setItem('tienda_selected', response.tiendas[0].id)
         this.router.navigate(['/asesor-select-tienda'])
       }
     }else{

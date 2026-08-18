@@ -1,0 +1,341 @@
+
+.table-lead  thead th {
+    border: 2px solid #000000 !important;
+}
+
+.table-lead {
+  margin: 20px;
+}
+
+
+
+
+.table-lead {
+
+    thead {
+        background-color: #ed1c24;
+
+        tr {
+            th {
+                color: white;
+                vertical-align: middle;
+                text-align: center;
+            }
+        }
+    }
+    
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 0px 40px;
+    width: 100%; /* Ajusta el porcentaje según sea necesario */
+}
+
+.table-lead th,
+.table-lead td {
+    /* Define anchos máximos y mínimos para las celdas */
+    min-width: 120px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+}
+
+/* Ajusta específicamente el ancho de la primera columna */
+.table-lead th:first-child,
+.table-lead td:first-child {
+    min-width: 120px;
+    max-width: 200px;
+}
+
+/* Ajusta el ancho de las columnas de acciones */
+.table-lead th:last-child,
+.table-lead td:last-child {
+    min-width: 80px;
+}
+
+.table-border {
+   /* border: 2px solid black;  Solo el borde superior */
+}
+
+
+.table-top {
+    border-top: 2px solid black; /* Solo el borde superior */
+}
+
+.table-right {
+    border-right: 2px solid black; /* Solo el borde derecho */
+}
+
+.table-bottom {
+    border-bottom: 2px solid black; /* Solo el borde inferior */
+}
+
+.table-left {
+    border-left: 2px solid black; /* Solo el borde izquierdo */
+}
+
+.table-lead table th, table td{
+    border: 2px solid black !important; /* Solo el borde inferior */
+}
+
+
+
+
+
+.crm-container {
+  padding: 20px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 1.5em;
+}
+
+.tables-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.table-section {
+  flex: 1;
+}
+
+.table-section table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table-section th,
+.table-section td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+  height: 40px;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estilos específicos para celdas con input */
+.table-section td input {
+  width: 100%;
+  height: 30px;
+  border: 1px solid #ddd;
+  padding: 0 8px;
+  margin: 0;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: inherit;
+  font-family: inherit;
+  background: transparent;
+}
+
+.table-section td input:focus {
+  outline: none;
+  border-color: #4a90e2;
+  background-color: #f8f9fa;
+}
+
+.table-section thead th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+  height: 50px;
+  padding: 4px;
+}
+
+/* Manejo de saltos de línea en encabezados */
+.table-section th br {
+  line-height: 1.2;
+}
+
+.table-section tfoot td {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.table-section tbody tr {
+  height: 40px;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  .tables-container {
+      flex-direction: column;
+  }
+  
+  .table-section {
+      width: 100%;
+      margin-bottom: 20px;
+  }
+}
+
+/* Asegurar consistencia en el número de filas */
+.table-section tbody {
+  min-height: 400px;
+}
+
+/* Ajustar ancho de columnas específicas si es necesario */
+.table-section table td:first-child {
+  width: 120px; /* Ajusta según necesites para la columna MODELO */
+}
+
+.bg-grease {
+  background-color: rgb(149, 149, 149) !important;
+  color: rgb(255, 245, 245); /* Asegura buena legibilidad */
+}
+
+
+.bg-yellow {
+  background-color: yellow;
+  color: black; /* Asegura buena legibilidad */
+}
+
+.bg-orange {
+  background-color: rgb(255, 119, 0);
+  color: white; /* Asegura buena legibilidad */
+}
+
+.bg-green {
+  background-color: rgb(8, 176, 8);
+  color: white; /* Asegura buena legibilidad */
+}
+
+
+.tables-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    font-size: 12px;
+
+    height: 400px; /* Altura específica */
+    overflow-y: auto; /* Permite el desplazamiento vertical */
+    overflow-x: hidden; /* Opcional: oculta el desplazamiento horizontal si no es necesario */
+    border: 1px solid #ccc; /* Opcional: un borde para delimitar visualmente */
+    padding: 10px; /* Opcional: espacio interior */
+    box-sizing: border-box; /* Asegura que el padding no sume a la altura total */
+    
+}
+
+.table-section {
+    flex: 1;
+}
+
+.table-section table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.table-section th,
+.table-section td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    height: 55px; /* Altura fija para todas las celdas */
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-section thead th {
+    background-color: #ed1c24;
+    font-weight: bold;
+    height: 50px; /* Altura específica para los encabezados */
+}
+
+.table-section tfoot td {
+    background-color: #f9f9f9;
+    font-weight: bold;
+}
+
+/* Asegurar que todas las tablas tengan la misma altura */
+.table-section tbody tr {
+    height: 40px;
+}
+
+/* Ajustar el espacio horizontal entre las tablas */
+.table-section:not(:last-child) {
+    margin-right: 20px;
+}
+
+/* Asegurar que las tablas mantengan su alineación */
+.table-section table {
+    height: 100%;
+}
+
+/* Mantener consistente el número de filas */
+.table-section tbody {
+    min-height: 400px; /* Ajusta este valor según tus necesidades */
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .tables-container {
+        flex-direction: column;
+    }
+    
+    .table-section {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .table-section:not(:last-child) {
+        margin-right: 0;
+    }
+}
+
+.crm-container {
+    margin: 20px;
+    font-family: Arial, sans-serif;
+  }
+
+  .title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+
+
+  .table-section {
+    flex: 1;
+  }
+
+  .table-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+  }
+
+  .table-section th, td {
+    border: 2px solid #000000 !important;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .table-section th {
+    background-color: #e74c3c;
+    color: white;
+  }
+
+  .table-section tfoot {
+    background-color: #f5f5f5;
+    font-weight: bold;
+  }
+
+  .logro-high {
+    background-color: #2ecc71;
+    color: white;
+  }
+
+  .logro-medium {
+    background-color: #e67e22;
+    color: white;
+  }

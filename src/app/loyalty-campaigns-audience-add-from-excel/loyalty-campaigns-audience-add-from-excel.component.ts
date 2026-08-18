@@ -55,23 +55,13 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
     this.audiencia = {
       name: '',
-      type: ''
+      type: '',
+      subtype: 'Regular'
     }
 
     this.audienciaType = [];
     
-    /*
-     this.audienciaType = [
-      'Remarketing',
-      'Recompra',
-      'Encuesta - Cotizaciones',
-      'Encuesta - Entrega',
-      'Referidos',
-      'Bienvenida',
-      'Encuesta - Planning',
-      'Invitaciones',
-      'Encuesta - Regalo',
-    ] */
+
   }
 
   ngOnInit(): void {
@@ -270,6 +260,7 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
 
         formData.append("fileToUpload", this.file)
         formData.append("tipo_audiencia", this.audiencia.type)
+        formData.append("subtipo_audiencia", this.audiencia.subtype)
 
 
         Swal.showLoading()
@@ -325,8 +316,8 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
             this.habilito_dealer_generico = true;
             this.traer_dealers();
 
-            console.log(this.rows_to_show);
-            this.dealer_genericos = Array.from(new Set(this.rows_to_show.map(row => row[nombre])));
+            console.log(this.rows);
+            this.dealer_genericos = Array.from(new Set(this.rows.map(row => row[nombre])));
 
             break;
           case 'NOMBRES':
@@ -398,7 +389,9 @@ export class LoyaltyCampaignsAudienceAddFromExcelComponent implements OnInit {
     if(selectedValue == "concesionario_nombre" ){
       this.habilito_dealer_generico = true;
       this.traer_dealers();
-      this.dealer_genericos = Array.from(new Set(this.rows_to_show.map(row => row[cabecera])));
+      this.dealer_genericos = Array.from(new Set(this.rows.map(row => row[cabecera])));
+
+      console.log(this.dealer_genericos);
     } 
     
     if (selectedValue) {

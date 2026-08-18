@@ -35,12 +35,14 @@ export class UsersService {
                 const response2 = <any>await lastValueFrom(this.http.post(`${environment.url_api}UserAPI/get_tiendas_asigned`, data))
                 console.log('responseeeeeee', response2)
                 if (response2.success) {
-                    if (response2.tiendas.length == 1) {
+                   if (response2.tiendas.length == 1) {
                         localStorage.setItem('tienda_selected', response2.tiendas[0].id)
                         this.router.navigate(['/'])
                     } else {
-                        this.router.navigate(['/asesor-select-tienda'])
+                        localStorage.setItem('tienda_selected', response2.tiendas[0].id)
+                        this.router.navigate(['/'])
                     }
+
                 } else {
                     console.log(response.message)
                 }

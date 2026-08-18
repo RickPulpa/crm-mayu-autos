@@ -29,7 +29,8 @@
                             <label class="col-sm-3 col-form-label">Ingrese el título de la encuesta
                             </label>
                             <div class="col-sm-9">
-                                <input class="form-control con_help digits" type="text" [(ngModel)]="encuesta.name">
+
+                                <textarea class="form-control con_help digits" [(ngModel)]="encuesta.name"></textarea>
                                 <div class="help" data-container="body" placement="left"
                                     ngbTooltip="Este será el nombre que se visualizará como título en la encuesta cuando el usuario ingrese">
                                     <i data-feather="info"></i>
@@ -79,6 +80,28 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label">
+                            Incluir consentimiento para uso de imagen y voz
+                        </label>
+
+                        <div class="col-sm-7">
+                            <div class="media-body text-start icon-state">
+                            <label class="switch">
+                                <input 
+                                type="checkbox"
+                                [(ngModel)]="encuesta.exoneracion"  
+                                name="incluirExoneracion"      
+                                >
+                                <span class="switch-state"></span>
+                            </label>
+                            </div>
+                        </div>
+                    </div>
+
+
+
                     <br><br>
                     <div class="col-12 col-md-12" *ngIf="encuesta.type > 1">
                         <div class="text-first">
@@ -161,20 +184,28 @@
                                         <button class="btn btn-success" (click)="moverPreguntaAbajo(i)"
                                             [disabled]="i === preguntas.length - 1">⬇</button>
                                     </div>
+
+                               
+                                    
+                                    
+                                    
                                 </div>
 
                                 <div class="row m-t-15">
                                     <label class="col-sm-3 col-form-label">Ingrese título (opcional)</label>
                                     <div class="col-sm-9">
-                                        <input class="form-control digits" type="text"
-                                            [(ngModel)]="preguntas[i].titulo">
+
+                                        <textarea class="form-control digits"  [(ngModel)]="preguntas[i].titulo" ></textarea>
+                                    
                                     </div>
                                 </div>
 
                                 <div class="row m-t-15">
                                     <label class="col-sm-3 col-form-label">Ingrese la pregunta</label>
                                     <div class="col-sm-7">
-                                        <input class="form-control digits" type="text" [(ngModel)]="preguntas[i].texto">
+
+                                        <textarea class="form-control digits" [(ngModel)]="preguntas[i].texto" ></textarea>
+
                                     </div>
                                     <div class="col-sm-2">
                                         <button class="btn btn-danger"
@@ -311,11 +342,6 @@
                                     </div>
                                 </div>
                                 
-                                
-                                
-                                
-                             
-
                                 <div class="row m-t-20" *ngIf="preguntas[i].tipo === 4  || preguntas[i].tipo === 5 ">
 
 
@@ -371,9 +397,9 @@
                                                             <td>
                                                                 <button class="btn btn-danger btn-sm"
                                                                     (click)="eliminarOpcion(i, j, opcion.id)">Eliminar</button>
-                                                                <button class="m-l-25 btn btn-success btn-sm d-inline-block"
-                                                                    (click)="agregarSubPregunta(i, j, opcion.id)">Agregar
-                                                                    subpregunta</button>
+
+                                                                <button   *ngIf="!pregunta.parent.has_parent" class="m-l-25 btn btn-success btn-sm d-inline-block"
+                                                                    (click)="agregarSubPregunta(i, j, opcion.id)">Agregar subpregunta</button>
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -383,6 +409,40 @@
 
                                     </div>
                                 </div>
+
+
+                                <div class="row m-t-15">
+                                    <label class="col-sm-3 col-form-label">¿Es obligatorio?</label>
+                                    <div class="col-sm-7">
+                                        <div class="media-body text-start icon-state">
+                                            <label class="switch">
+                                                <input 
+                                                    [value]="preguntas[i].required"
+                                                    [(ngModel)]="preguntas[i].required"
+                                                    type="checkbox">
+                                                <span class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row m-t-15">
+                                    <label class="col-sm-3 col-form-label">Finalizar encuesta</label>
+                                    <div class="col-sm-7">
+                                        <div class="media-body text-start icon-state">
+                                            <label class="switch">
+                                                <input 
+                                                    [(ngModel)]="preguntas[i].finish"
+                                                    type="checkbox">
+                                                <span class="switch-state"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                              
+                                
                             </div>
                         </div>
                     </div>
@@ -401,17 +461,30 @@
             </div>
         </div>
 
-        <div class="col-4" id="preview">
-            <div class="card">
-                <div class="card-body">
+<div class="col-4" id="preview">
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Vista previa de la encuesta</h5>
 
-                    <button class="btn btn-danger" (click)="logPreview()"> ↻ Actualizar Preview </button>
-                    <iframe [src]="iframeUrl" width="100%" height="900px"></iframe>
+      <div class="d-flex gap-2 mb-3">
+        <!-- Botón rojo -->
+        <button class="btn btn-danger" (click)="logPreview()">
+          ↻ Actualizar vista previa
+        </button>
 
+        <!-- Botón negro -->
+        <a class="btn btn-dark" [href]="encuestaUrl" target="_blank">
+          🔗 Ver Preview en modo web
+        </a>
+      </div>
 
-                </div>
-            </div>
-        </div>
+      <div class="ratio ratio-4x3" style="height: 500px;">
+        <iframe [src]="iframeUrl" class="w-100 h-100 border rounded"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
 
     </div>
 </div>

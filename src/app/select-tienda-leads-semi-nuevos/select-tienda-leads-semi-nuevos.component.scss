@@ -1,0 +1,234 @@
+.custom-datatable button {
+
+    color: #ffffff;
+
+}
+svg.feather{
+    width: 50px;
+    height: 50px;
+}
+
+.static-top-widget div.align-self-center svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Todos en una sola línea */
+.resumen-leads.single-line {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0rem;
+}
+
+/* Todas las tarjetas del mismo tamaño */
+.resumen-leads.single-line > div {
+    width: 14.2%;
+    flex-shrink: 0;
+    margin: 0px;
+    padding: 5px
+}
+
+
+.bg-car-total {
+    padding: 10px !important;
+}
+
+
+.number-estado-cliente {
+    font-size: 12px;
+}
+
+.nombre-estado-cliente {
+    font-size: 14px;
+}
+
+
+.table-responsive {
+    width: 100% !important;
+    overflow-x: auto;
+}
+
+.row-click {
+    cursor: pointer;
+}
+
+.row-click:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+/* CONTENEDOR SCROLL */
+.custom-datatable {
+  max-height: 70vh;        /* altura visible de la tabla */
+  overflow-y: auto;
+  position: relative;
+}
+
+/* HEADER STICKY */
+.pulpa-datatable-responsive thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: red;         /* mismo color que ya usas */
+  color: #fff;
+}
+
+
+/* --- CONTENEDOR GENERAL --- */
+.custom-datatable {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+/* --- TABLA --- */
+.pulpa-datatable-responsive {
+    width: 100% !important;
+    table-layout: fixed;  /* columnas del mismo tamaño */
+    border-collapse: collapse;
+}
+
+/* --- HEADERS --- */
+.pulpa-datatable-responsive thead th {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* --- CELDAS --- */
+.pulpa-datatable-responsive td,
+.pulpa-datatable-responsive th {
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;       /* evita desbordes internos */
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 8px;
+}
+
+/* --- IMÁGENES --- */
+.imagen-container, 
+.imagen-moto-desktop {
+    max-width: 100px;
+}
+
+.imagen-moto, .imagen-moto-desktop {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* --- MODO MOBILE (fila tipo card) --- */
+@media (max-width: 768px) {
+    .pulpa-datatable-responsive {
+        display: block;
+        width: 100%;
+    }
+
+    .pulpa-datatable-responsive table,
+    .pulpa-datatable-responsive tbody,
+    .pulpa-datatable-responsive tr,
+    .pulpa-datatable-responsive th {
+        display: block;
+        width: 100% !important;
+    }
+
+    .tr-mobile {
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        padding: 12px;
+        border-radius: 10px;
+        background-color: #fff;
+    }
+
+    /* título del campo */
+    .descripcion {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 3px;
+    }
+
+    /* valor */
+    .mobile-detail {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* botón acciones */
+    .acciones button {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+
+    
+    
+}
+
+.table th, .table tr {
+    font-size: 13px !important;
+}
+
+.mobile-detail{
+        font-size: 13px !important;
+        font-weight: 400;
+
+}
+
+/* Reducir tamaño del texto dentro de la columna Acciones */
+.acciones {
+  font-size: 16px !important;
+  line-height: 1.2;
+}
+
+/* Botón Ver Detalle */
+.acciones .btn-venta {
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+}
+
+/* Botón Eliminar */
+.acciones .btn-primary-honda {
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+}
+
+/* Iconos más pequeños */
+.acciones i {
+  font-size: 16px !important;
+}
+
+
+/* Evita que el texto se corte con "..." */
+table.pulpa-datatable-responsive th,
+table.pulpa-datatable-responsive td,
+.mobile-detail {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+
+thead {
+    background: red;
+    color: white !important;
+
+    th {
+        color: white;
+    }
+}
+
+
+.mobile-check {
+  display: flex;
+  align-items: center;     // centra verticalmente
+  width: 100%;             // ocupa todo el ancho
+  min-height: 32px;        // fuerza altura para centrar
+  gap: 8px;
+}
+
+.mobile-check input[type="checkbox"] {
+  margin: 0;               // elimina empujes raros
+  flex-shrink: 0;          // evita que se aplaste
+}

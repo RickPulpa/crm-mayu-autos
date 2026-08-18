@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { lastValueFrom, Subscription } from 'rxjs';
 import { CampusService } from 'src/app/shared/services/campus.service';
 import { LeadsService } from 'src/app/shared/services/leads.service';
 import { environment } from '../../../environments/environment';
@@ -8,6 +8,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import { DataTableDirective } from 'angular-datatables';
 import { Subject } from 'rxjs';
+import { ChangeDetectorRef } from '@angular/core';
 
 
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
@@ -42,6 +43,13 @@ export class SelectTiendaComponent implements OnInit, OnDestroy, AfterViewInit {
 
   dtOptions: DataTables.Settings = {};
   dtTrigger: Subject<void> = new Subject();
+
+
+
+
+
+  dtOptionsCampus: DataTables.Settings = {};
+  dtTriggerCampus: Subject<void> = new Subject();
 
   spanish_datatable
 
@@ -80,10 +88,14 @@ export class SelectTiendaComponent implements OnInit, OnDestroy, AfterViewInit {
 
 
   constructor(private campus: CampusService,
+        private chRef: ChangeDetectorRef,
+    
     private route: ActivatedRoute,
     private leadService: LeadsService,
     private http: HttpClient,
     private modalService: NgbModal,
+        private router: Router
+    
   ) {
     this.user_type_id = JSON.parse(localStorage.user).user_type_id
 
@@ -225,8 +237,6 @@ export class SelectTiendaComponent implements OnInit, OnDestroy, AfterViewInit {
 
     const to_send = new FormData()
 
-
-
     this.dtOptions = {
       pagingType: 'full_numbers',
       pageLength: 10,
@@ -244,7 +254,7 @@ export class SelectTiendaComponent implements OnInit, OnDestroy, AfterViewInit {
         )
 
         to_send.append('data', JSON.stringify(info))
-
+        to_send.append('user_type_id', JSON.parse(localStorage.getItem("user")).user_type_id)
 
         that.http
           .post<DataTablesResponse>(
@@ -293,18 +303,42 @@ export class SelectTiendaComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   async ngOnInit() {
+
     window.scrollTo({ top: 0, behavior: 'smooth' })
 
 
     this.tienda_seleccionada = -1
-    this.routeSub = this.route.params.subscribe(params => {
-      this.tienda_seleccionada = params['tienda_id']
-    })
 
+    console.log(this.router.url)
+    
 
+    if (this.router.url === '/leads/all-registros') {
+      this.tienda_seleccionada = 0;
+    }  else {
+      this.routeSub = this.route.params.subscribe(params => {
+        this.tienda_seleccionada = params['tienda_id']
+      })
+    }
+
+  
     if (this.tienda_seleccionada === undefined) {
+
+      this.dtOptionsCampus = {
+        pagingType: 'full_numbers',
+        pageLength: 25,
+        lengthMenu: [5, 10, 25, 50, 100],
+        responsive: true,
+        ordering: true,
+        order: [[0, 'asc']], // Orden por primera columna (Nombres)
+      };
+
       this.tiendas = <any>await this.campus.get_list_of_campus()
+    
+      this.chRef.detectChanges(); // Asegura que Angular detecta los cambios
+      this.dtTriggerCampus.next(); 
+
     } else {
+      
       this.showTabla(this.tienda_seleccionada)
       const res = <any>await this.leadService.lead_service_init(this.tienda_seleccionada)
 
@@ -358,17 +392,71 @@ export class SelectTiendaComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    // Aquí inicializas el DataTable
     this.dtTrigger.next();
   }
 
   ngOnDestroy(): void {
-    // Do not forget to unsubscribe the event
-    // this.dtTrigger.unsubscribe();
+    // Si se destruye el componente, destruyes el DataTable para evitar el error
+    this.dtTriggerCampus.unsubscribe();
   }
 
-  exportar() {
-    console.log('exportar')
-  }
+  async exportar() {
+    const jwt = JSON.parse(localStorage.getItem("user")).jwt;
+    const length = 50000; 
+    let start = 0; 
+    let enlacesDescarga: string[] = [];
+
+    
+        const data = new FormData();
+        data.append('jwt', jwt);
+
+        // Parámetros de paginación
+        const info = Object.assign({ start, length }, this.filtros);
+        data.append('data', JSON.stringify(info));
+
+        try {
+            const response: any = await lastValueFrom(
+                this.http.post(`${environment.url_api}LeadAPI/exportar`, data)
+            );
+
+            if (response?.success && response.rutas?.length) {
+                // Guardar los enlaces generados
+                enlacesDescarga.push(...response.rutas);
+
+                // Actualizar el índice de inicio para la siguiente petición
+                start = response.next_start;
+            }
+        } catch (error) {
+          
+        }
+
+        // Mostrar SweetAlert con los enlaces generados
+        if (enlacesDescarga.length > 0) {
+          const htmlLinks = enlacesDescarga.map((ruta, i) => 
+              `<p><a href="${ruta}" target="_blank">
+                  Descargar ${enlacesDescarga.length > 1 ? 'Parte ' + (i + 1) : 'archivo'}
+                  <app-feather-icons [icon]="'file-text'"></app-feather-icons>
+              </a></p>`
+          ).join('');
+      
+          Swal.fire({
+              title: 'Reportes Generados',
+              html: htmlLinks,
+              icon: 'success',
+              confirmButtonText: 'Aceptar'
+          });
+      } else {
+          Swal.fire({
+              title: 'Error',
+              text: 'No se generaron archivos para descargar.',
+              icon: 'error',
+              confirmButtonText: 'Cerrar'
+          });
+      }
+      
+}
+
 
   reasignar() {
 

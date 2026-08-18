@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CampaignService } from '../shared/services/campaign.service';
-import { lastValueFrom } from 'rxjs'
+import { lastValueFrom, BehaviorSubject} from 'rxjs'
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbTooltipModule} from '@ng-bootstrap/ng-bootstrap';
 import { DecimalPipe } from '@angular/common';
 
 
@@ -31,14 +31,16 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
   constructor(
     private campaignService: CampaignService,
     private http: HttpClient,
-    private decimalPipe: DecimalPipe
+    private decimalPipe: DecimalPipe,
+    private NgbTooltipModule: NgbTooltipModule,
+    private cdr: ChangeDetectorRef
 
   ) { 
 
     this.filtros = {}
 
-    if (localStorage.getItem("campaigns_filtros")) {
-      this.filtros = JSON.parse(localStorage.getItem("campaigns_filtros"))
+    if (localStorage.getItem("campaigns_sms_filtros")) {
+      this.filtros = JSON.parse(localStorage.getItem("campaigns_sms_filtros"))
     }
   
     this.default_values = {}
@@ -57,7 +59,7 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
 
 
   detallado_campaign = {
-    invitaciones: 0,
+    marketing: 0,
     planning:0,
 
     remarketing: 0,
@@ -65,19 +67,20 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
     referido: 0,
     encuesta: 0,
     bienvenida: 0,
+    brochure: 0,
     total: 0,
     otros: 0,
   }
 
   detallado_envio = {
-    invitaciones: 0,
+    marketing: 0,
     planning:0,
-
     remarketing: 0,
     recompra: 0,
     referido: 0,
     encuesta: 0,
     bienvenida: 0,
+    brochure: 0,
     total: 0,
     otros: 0,
   }
@@ -143,6 +146,8 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
     this.setearFechas();
   }
 
+  isCollapsedDeatils: boolean = true;
+
   updateDateInputs() {
     const inputs = document.querySelectorAll('input[type="date"]');
     inputs.forEach(input => {
@@ -155,7 +160,7 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
   rerender(): void {
 
 
-    localStorage.setItem("campaigns_filtros", JSON.stringify(this.filtros))
+    localStorage.setItem("campaigns_sms_filtros", JSON.stringify(this.filtros))
 
 
     this.buttonFiltrarTexto = `Cargando...`
@@ -169,7 +174,7 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
 
   async load_values() {
 
-    const res = <any>await this.campaignService.campaign_service_init_general();
+    const res = <any>await this.campaignService.campaign_service_init_general('SMS');
 
     if (res.success) {
 
@@ -182,17 +187,61 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
   }
   costo_total ;
 
+  reporte;
+
+  
+  reporte_leads;
+  reporte_leads_recompra;
+  reporte_leads_brochure;
+  reporte_leads_modelos;
+  reporte_leads_recompra_modelos;
+  reporte_leads_brochure_modelos;
+
+  protected Object = Object;
+
+  private resetData(): void {
+    this.campaigns = [];
+    this.reporte_leads = [];
+    this.reporte_leads_recompra = [];
+    this.reporte_leads_brochure = [];
+    this.reporte_leads_modelos = [];
+    this.reporte_leads_recompra_modelos = [];
+    this.reporte_leads_brochure_modelos = [];
+  }
+
+  private updateCampaignData(res: any): void {
+  
+    // Actualizar datos de reportes
+    this.reporte_leads = res.datos_rmkt.data;
+    this.reporte_leads_recompra = res.datos_recompra.data;
+    this.reporte_leads_brochure = res.datos_brochure.data;
+    this.reporte_leads_modelos = res.datos_rmkt.modelos;
+    this.reporte_leads_recompra_modelos = res.datos_recompra.modelos;
+    this.reporte_leads_brochure_modelos = res.datos_brochure.modelos;
+
+  }
+
+  reporte_view: boolean = false;
+  cancel_campaign_view: boolean = false;
 
   async load_campaigns() {
     Swal.showLoading()
+    this.resetData();
+
 
     const res = <any>await this.campaignService.get_campaign_filter(this.filtros, "SMS");
 
     if (res.success) {
 
       this.campaigns = res.campaigns;
+      this.cancel_campaign_view = res.cancel_campaign_view;
+
+      this.reporte_view = res.reporte_view;
 
       this.costo_total = parseFloat(res.costo_total).toFixed(2) ;
+
+      this.updateCampaignData(res);
+
 
       const response_saldo = <any>await this.campaignService.campaign_service_saldo_by_filter(this.filtros, "sms");
 
@@ -204,39 +253,19 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
         this.saldo = calculo_saldo.toFixed(2) 
       }
    
-   
+      this.reporte = res.reporte.por_tipo;
 
-      this.detallado_campaign = {
+      // Marca cambios en la vista
+      this.cdr.detectChanges();
 
-        invitaciones:res.detallado_leads.invitaciones  ? res.detallado_leads.invitaciones  : 0 ,
-        planning:res.detallado_leads.planning  ? res.detallado_leads.planning  : 0 ,
-
-        remarketing: res.detallado_leads.remarketing  ? res.detallado_leads.remarketing  : 0 ,
-        recompra: res.detallado_leads.recompra ? res.detallado_leads.recompra  : 0 ,
-        referido: res.detallado_leads.referidos ? res.detallado_leads.referidos  : 0 ,
-        encuesta: res.detallado_leads.encuesta ? res.detallado_leads.encuesta  : 0 ,
-        bienvenida: res.detallado_leads.bienvenida ? res.detallado_leads.bienvenida  : 0 ,
-        total: res.detallado_leads.total ? res.detallado_leads.total  : 0 ,
-        otros: res.detallado_leads.otro ? res.detallado_leads.otro  : 0 ,
-      }
-
-      this.detallado_envio = {
-
-        invitaciones:res.detallado_envios.invitaciones  ? res.detallado_envios.invitaciones  : 0 ,
-        planning:res.detallado_envios.planning  ? res.detallado_envios.planning  : 0 ,
-        
-        remarketing: res.detallado_envios.remarketing  ? res.detallado_envios.remarketing  : 0 ,
-        recompra: res.detallado_envios.recompra ? res.detallado_envios.recompra  : 0 ,
-        referido: res.detallado_envios.referidos ? res.detallado_envios.referidos  : 0 ,
-        encuesta: res.detallado_envios.encuesta ? res.detallado_envios.encuesta  : 0 ,
-        bienvenida: res.detallado_envios.bienvenida ? res.detallado_envios.bienvenida  : 0 ,
-        total: res.detallado_envios.total ? res.detallado_envios.total  : 0 ,
-        otros: res.detallado_envios.otro ? res.detallado_envios.otro  : 0 ,
-      }
 
     }
     Swal.close()
   }
+
+
+
+
 
 
   editarSaldo() {
@@ -276,4 +305,47 @@ export class LoyaltyCampaignsSmsComponent implements OnInit {
       return false;
     }
   }
+
+
+    async desactivarCampaign(campaignId: number, status: string) {
+      console.log("inicia función");
+    
+      const result = await Swal.fire({
+        title: '¿Está seguro?',
+        text: 'Desea desactivar esta campaña',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, desactivar',
+        cancelButtonText: 'Cancelar'
+      });
+    
+      if (result.isConfirmed) {
+        try {
+          const res = await this.campaignService.desactivarCampaign(campaignId, status, "SMS");
+          
+          if (res.success) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Campaña desactivada',
+              text: res.message || 'La campaña se desactivó correctamente'
+            });
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: res.message || 'No se pudo desactivar la campaña'
+            });
+          }
+        } catch (error) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Ocurrió un error al desactivar la campaña'
+          });
+        }
+      }
+    }
+
 }

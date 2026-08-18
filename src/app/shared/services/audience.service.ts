@@ -72,6 +72,14 @@ export class AudienceService {
         const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_all_audiences_whatsapp_disponibles`, data));
         return response
     }
+    async get_all_audiences_by_type(type) {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        data.append('type', type)
+
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_audiences_by_type`, data));
+        return response;
+    }
 
     async get_all_audiences_by_type_disponibles(type) {
         const data = new FormData()
@@ -125,7 +133,6 @@ export class AudienceService {
         const data = new FormData()
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
         data.append('audience', JSON.stringify(audience))
-
         console.log('audience', audience)
 
 
@@ -169,6 +176,13 @@ export class AudienceService {
         data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
         data.append('audiencia', JSON.stringify(audience))
         const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/generate_and_uploadAudienceSMSFromExcel`, data));
+        return response
+    }
+
+    async get_equipo_honda() {
+        const data = new FormData()
+        data.append('jwt', JSON.parse(localStorage.getItem("user")).jwt)
+        const response = await lastValueFrom(this.http.post(`${environment.url_api}Audience/get_equipo_honda_audiencia`, data));
         return response
     }
 
